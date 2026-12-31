@@ -1,4 +1,4 @@
-/* SuperPlugin v2.9 — единый плагин Lampa. Автор: magikarpus.
+/* SuperPlugin v2.9.2 — единый плагин Lampa. Автор: magikarpus.
    Основано на: head_source (magikarpus), head_filter (@and7ey), no-mic (@pavelpikta),
    notrailer (llpp.in), etor/lgbt (CUB), cub-rating (@rootu), seasons/vote_colour/dorama/tmdb_mod (tvigl),
    rezka comments (@BDV_Burik), ts-preload (@rootu), pubtorr (LME), surs (Roman V),
@@ -93,15 +93,25 @@
   return 'more_' + String(title || '').toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_').replace(/^_+|_+$/g, '');
  }
 
- var CSS = ".head .sp-head-hidden{display:none!important}.sp-panel{background:rgba(0,0,0,.3);border-radius:1em;padding:1em}.sp-title{font-size:1.4em;font-weight:600;line-height:1.3}.sp-muted{opacity:.6}.sp-headline{font-size:1.1em;margin-bottom:.4em}.sp-meta{font-size:1.1em;margin-top:.4em}.sp-btn{display:inline-flex;align-items:center;padding:.8em 1.4em;border-radius:.3em;background:rgba(255,255,255,.1);font-size:1.1em;font-weight:600}.sp-btn.focus{background:#fff;color:#1d1f20}.sp-head-source{display:inline-flex;align-items:center;padding:.4em .8em;border-radius:.3em;font-size:1.1em;font-weight:600}.sp-head-source.focus{background:#fff;color:#1d1f20}.sp-head-source__arrow{width:1em;height:1em;margin-left:.3em}.sp-head-picker{width:2.2em;height:2.2em;padding:.3em}.sp-head-picker.focus{background:#fff;color:#1d1f20;border-radius:.3em}.sp-react-row{cursor:pointer;border-radius:1em}.sp-react-row.focus{box-shadow:0 0 0 .3em #fff}.sp-more-btn svg{width:1.4em;height:1.4em;margin-right:.5em;flex-shrink:0}.sp-season{position:absolute;left:0;bottom:.5em;z-index:12;padding:.3em .5em;border-radius:0 .8em .8em 0;background:rgba(0,0,0,.6);color:#fff;font-weight:600;font-size:1em;line-height:1}.sp-revrow{display:flex;overflow-x:auto;margin:.8em 0}.sp-revcard{flex:0 0 22em;margin-right:.8em;background:rgba(255,255,255,.05);border-radius:1em;padding:1.2em}.sp-revcard.focus{background:#fff;color:#1d1f20}.sp-revcard__text{opacity:.9;line-height:1.35;max-height:6.5em;overflow:hidden}.sp-revcard__user{display:flex;align-items:center;margin-top:1em}.sp-revcard__ava{width:2.5em;height:2.5em;border-radius:100%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-weight:600;margin-right:.8em;flex-shrink:0}.sp-revcard__name{font-weight:600;font-size:1.05em}.sp-revcard__date{font-size:.9em;margin-top:.2em}.sp-phead{padding:1em 1.5em 1.1em}.sp-phead .sp-muted{font-size:1.1em}.sp-pgrid{display:flex;flex-wrap:wrap;padding:0 .9em}.sp-pitem{box-sizing:border-box;width:16.6666%;padding:0 .6em 1.4em}.sp-pitem .card{width:100%;margin:0;padding:0}.sp-pitem .card__title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.6em;line-height:1.3}.sp-pactions{display:flex;flex-flow:row nowrap;align-items:stretch;margin-top:.7em}.sp-pactions .full-start__button{display:flex;box-sizing:border-box;align-items:center;justify-content:center;flex:1 1 auto;min-width:0;height:2.9em;font-size:1em;padding:0 .25em;margin:0}.sp-pactions .full-start__button span{display:block;margin:0;white-space:nowrap}.sp-pactions .sp-refresh{flex:0 0 2.9em;margin-left:.5em;padding:0}.sp-pactions .sp-refresh span{font-size:1.75em;line-height:1;font-family:inherit}@media(max-aspect-ratio:6/5){.sp-pitem{width:33.333%}}@media(max-aspect-ratio:3/4){.sp-pitem{width:50%}}.sp-pfooter{display:flex;flex-wrap:wrap;padding:0 1.5em 3em}.sp-pfooter .full-start__button{font-size:1.1em;padding:.9em 1.4em;margin:0 .6em .6em 0}body.sp-torr-color .torrent-item__seeds{color:#33cc33}body.sp-torr-color .torrent-item__bitrate{color:#ff9933}body.sp-torr-color .torrent-item__ffprobe .m-audio{background:rgba(60,160,240,.3);color:#fff;border-radius:.3em}body.sp-torr-color .torrent-item__ffprobe .m-channels{background:rgba(70,200,130,.3);color:#fff;border-radius:.3em}body.sp-torr-color .torrent-item__size{opacity:.7}body.sp-normalize .pkr-btn,body.sp-normalize .random-movie-rate{font-family:inherit;border-radius:.3em}body.sp-normalize .pkr-btn--primary{background:rgba(255,255,255,.1);color:#fff}body.sp-normalize .pkr-btn.focus{background:#fff;color:#1d1f20}";
+ var CSS = ".head .sp-head-hidden{display:none!important}.sp-panel{background:rgba(0,0,0,.3);border-radius:1em;padding:1em}.sp-title{font-size:1.4em;font-weight:600;line-height:1.3}.sp-muted{opacity:.6}.sp-headline{font-size:1.1em;margin-bottom:.4em}.sp-meta{font-size:1.1em;margin-top:.4em}.sp-btn{display:inline-flex;align-items:center;padding:.8em 1.4em;border-radius:.3em;background:rgba(255,255,255,.1);font-size:1.1em;font-weight:600}.sp-btn.focus{background:#fff;color:#1d1f20}.sp-head-source{display:inline-flex;align-items:center;padding:.4em .8em;border-radius:.3em;font-size:1.1em;font-weight:600}.sp-head-source.focus{background:#fff;color:#1d1f20}.sp-head-source__arrow{width:1em;height:1em;margin-left:.3em}.sp-head-picker{width:2.2em;height:2.2em;padding:.3em}.sp-head-picker.focus{background:#fff;color:#1d1f20;border-radius:.3em}.sp-react-row{cursor:pointer;border-radius:1em}.sp-react-row.focus{box-shadow:0 0 0 .3em #fff}.sp-more-btn svg{width:1.4em;height:1.4em;margin-right:.5em;flex-shrink:0}.sp-season{position:absolute;left:0;bottom:.5em;z-index:12;padding:.3em .5em;border-radius:0 .8em .8em 0;background:rgba(0,0,0,.6);color:#fff;font-weight:600;font-size:1em;line-height:1}.sp-phead{padding:1em 1.5em 1.1em}.sp-phead .sp-muted{font-size:1.1em}.sp-pgrid{display:flex;flex-wrap:wrap;padding:0 .9em}.sp-pitem{box-sizing:border-box;width:16.6666%;padding:0 .6em 1.4em}.sp-pitem .card{width:100%;margin:0;padding:0}.sp-pitem .card__title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:1.25em;line-height:1.25}.sp-pitem .card__age{margin-top:.18em;line-height:1.25;min-height:1.25em}.sp-pactions{display:flex;flex-flow:row nowrap;align-items:stretch;margin-top:.7em}.sp-pactions .full-start__button{display:flex;box-sizing:border-box;align-items:center;justify-content:center;flex:1 1 auto;min-width:0;height:2.9em;font-size:1em;padding:0 .25em;margin:0}.sp-pactions .full-start__button span{display:block;margin:0;white-space:nowrap}.sp-pactions .sp-refresh{flex:0 0 2.9em;margin-left:.5em;padding:0}.sp-pactions .sp-refresh span{font-size:1.75em;line-height:1;font-family:inherit}@media(max-aspect-ratio:6/5){.sp-pitem{width:33.333%}}@media(max-aspect-ratio:3/4){.sp-pitem{width:50%}}.sp-pfooter{display:flex;flex-wrap:wrap;padding:0 1.5em 3em}.sp-pfooter .full-start__button{font-size:1.1em;padding:.9em 1.4em;margin:0 .6em .6em 0}body.sp-torr-color .torrent-item__seeds{color:#33cc33}body.sp-torr-color .torrent-item__bitrate{color:#ff9933}body.sp-torr-color .torrent-item__ffprobe .m-audio{background:rgba(60,160,240,.3);color:#fff;border-radius:.3em}body.sp-torr-color .torrent-item__ffprobe .m-channels{background:rgba(70,200,130,.3);color:#fff;border-radius:.3em}body.sp-torr-color .torrent-item__size{opacity:.7}body.sp-normalize .pkr-btn,body.sp-normalize .random-movie-rate{font-family:inherit;border-radius:.3em}body.sp-normalize .pkr-btn--primary{background:rgba(255,255,255,.1);color:#fff}body.sp-normalize .pkr-btn.focus{background:#fff;color:#1d1f20}";
  // Отступы ограничены стартовым блоком.
  CSS += '.sp-layout .full-start-new__right>.full-start-new__head{margin:0 0 .35em}' +
   '.sp-layout .full-start-new__right>.full-start-new__title{margin:0;line-height:1.12}' +
   '.sp-layout .full-start-new__right>.full-start-new__tagline{margin:.35em 0 0;line-height:1.3}' +
-  '.sp-layout .full-start-new__right>.sp-meta{font-size:1.12em;line-height:1.35;margin:.8em 0 0;opacity:.85}' +
+  '.sp-layout .full-start-new__right>.full-start-new__details>span{position:relative;margin:0;line-height:1.35;max-width:100%;overflow-wrap:anywhere}' +
+  '.sp-layout .full-start-new__right>.full-start-new__details{column-gap:1.45em;overflow:hidden;row-gap:.22em}' +
+  '.sp-layout .full-start-new__details .sp-unit{white-space:nowrap}' +
+  '.sp-layout .full-start-new__details>span+span:before{content:"·";opacity:.65;position:absolute;left:-.87em}' +
+  '.sp-layout .sp-off{display:none!important}' +
+  '.sp-layout .full-start-new__reactions{flex-wrap:wrap;row-gap:.35em}' +
+  '.sp-rev-initial{display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(127,127,127,.23);font-weight:600}' +
+  '.sp-review-list .full-review{white-space:normal;overflow-wrap:anywhere;max-width:100%;margin:0 0 1.2em;min-width:0}' +
+  '.sp-review-list .full-review__user-email{max-width:none;white-space:normal}' +
+  '.sp-review-list .full-review__user{min-width:0}' +
+  '.sp-review-list .full-review__text{display:block;max-height:none;white-space:pre-line;overflow:visible}' +
   '.sp-layout .full-start-new__right>.full-start-new__details{margin:.65em 0 0;padding:0;min-height:0;height:auto;flex-wrap:wrap;row-gap:.4em}' +
   '.sp-layout .full-start-new__details>span:first-child{margin-left:0}' +
-  '.sp-layout .full-start-new__right>.full-start-new__rate-line{margin:1em 0 0;flex-wrap:wrap;row-gap:.5em}' +
+  '.sp-layout .full-start-new__right>.full-start-new__rate-line{padding-top:0;margin:.8em 0 0;flex-wrap:wrap;row-gap:.5em}' +
   '.sp-layout .full-start-new__right>.full-start-new__reactions{margin:1em 0 0;padding:0;max-width:100%;width:fit-content}' +
   '.sp-layout .full-start-new__reactions>.reaction:first-child{margin-left:0}' +
   '.sp-layout .full-start-new__right>.full-start-new__buttons{margin:1.25em 0 0;flex-wrap:wrap;row-gap:.65em}';
@@ -233,6 +243,22 @@
  }
 
  /* ── Визард ── */
+ var PLAYLISTS = [
+  {id:'loganettv',name:'LoganetTV · Все каналы',url:'https://loganettv.github.io/playlists/all.m3u'},
+  {id:'ngrch',name:'NGRCH · Русские каналы',url:'https://ngrch.github.io/iptv/ru.m3u'}
+ ];
+ function addPlaylist(p) {
+  var key = 'iptv_playlist_custom', list = S.get(key,[]);
+  if (!Array.isArray(list)) return 'Неизвестный формат списка IPTV';
+  if (list.some(function (item) { return item && String(item.url || '').trim() === p.url; })) return 'Уже добавлен';
+  var next = list.concat([{id:Lampa.Utils.uid(),custom:true,url:p.url,name:p.name}]);
+  try {
+   S.set(key,next);
+   if (localStorage.getItem(key) === JSON.stringify(next)) return 'Добавлен в локальные плейлисты IPTV';
+  } catch (err) { console.warn('[super] IPTV',err); }
+  return 'Не удалось подтвердить сохранение';
+ }
+
  var STEPS = [
   {id:'preset', title:'Как настроить?', items:[{t:'По умолчанию',v:'rec'},{t:'Настрою сам',v:'full'}]},
   {id:'online', title:'Онлайн-источники', multi:true, source:function(){ return CATALOG.filter(function(e){return e.group==='online';}); }},
@@ -242,7 +268,9 @@
   {id:'cards', title:'Карточка фильма', multi:true, items:[{t:'Рейтинг CUB',v:'cub',checked:true},{t:'Цвета рейтингов',v:'color',checked:true},{t:'Бейджи сезонов',v:'seasons',checked:true},{t:'Трейлеры',v:'trailer',checked:true},{t:'Комментарии Rezka',v:'rezka',checked:true}]},
   {id:'discover', title:'Что посмотреть', multi:true, items:[{t:'Подборщик',v:'on',checked:true},{t:'Учитывать оценки',v:'ai',checked:true}]},
   {id:'ui', title:'Интерфейс', multi:true, items:[{t:'Скрыть микрофон',v:'nomic',checked:true},{t:'Кнопка источника в шапке',v:'source',checked:true}]},
-  {id:'tv', title:'ТВ и коллекции', multi:true, items:[{t:'IPTV от CUB',v:'iptv',id:'iptv',checked:false},{t:'Коллекции CUB',v:'collections',checked:true}]}
+  {id:'tv', title:'ТВ и коллекции', multi:true, items:[{t:'IPTV от CUB',v:'iptv',id:'iptv',checked:false},{t:'Коллекции CUB',v:'collections',checked:true}].concat(PLAYLISTS.map(function (p) {
+   return {t:p.name,v:p.id,descr:'Бесплатный плейлист · ' + p.url + ' · Для просмотра включите IPTV от CUB'};
+  }))}
  ];
  function recAnswers() { return {
   preset:'rec', online:['modss','bwa'], extra:['surs'],
@@ -336,6 +364,7 @@
   var onlineIds = Array.isArray(a.online) ? a.online : ['modss','bwa'];
   var extraIds = a.extra || [], tvIds = a.tv || [];
   var chosen = [];
+  var selected = PLAYLISTS.filter(function (p) { return tvIds.indexOf(p.id) >= 0; });
   CATALOG.forEach(function (e) {
    if (e.id === 'hub') return;
    if (e.id === 'tmdb_proxy') { chosen.push(e); return; }
@@ -355,6 +384,11 @@
    else if (r === 'enabled') { rows.push({name: e.name, st: '✓ включён'}); needReboot = true; }
    else rows.push({name: e.name, st: r === 'failed' ? 'Не удалось сохранить' : 'Уже установлен'});
   });
+  selected.forEach(function (p) { rows.push({name:p.name,st:addPlaylist(p)}); });
+  if (selected.length) {
+   var iptv = findInstalled({url:'https://cub.best/plugin/iptv',mirrors:['https://cub.black/plugin/iptv']});
+   if (!iptv || !iptv.status) rows.push({name:'IPTV от CUB',st:'Для просмотра включите расширение'});
+  }
   var html = $('<div class="sp-panel" style="max-height:60vh;overflow:auto"></div>');
   rows.forEach(function (r) {
    html.append('<div style="padding:.3em 0;border-bottom:1px solid rgba(255,255,255,.1)">' + r.st + ' · ' + r.name + '</div>');
@@ -568,7 +602,7 @@
    var r = (e.data && e.data.reactions && e.data.reactions.result) || [];
    var sum = 0, cnt = 0;
    r.forEach(function (x) { if (COEF[x.type] === undefined) return;
-    sum += (x.counter || 0) * COEF[x.type]; cnt += (x.counter || 0); });
+    sum += (x.counter || 0) * COEF[x.type]; cnt += Number(x.counter || 0); });
    if (cnt < 20) return;
    var isTv = e.object.method === 'tv';
    var avg = isTv ? 7.436 : 6.584, m = isTv ? 69 : 274;
@@ -586,6 +620,18 @@
    var el = $('<div class="full-start__rate rate--cub hide"><div></div><div class="source--name">CUB</div></div>');
    anchor.after(el); fillCub(el, e);
   }
+  // Сводка CUB иногда содержит несколько записей одного типа. Счётчик уже общий.
+  Lampa.Listener.follow('full',function (e) {
+   if (e.type !== 'start' || !e.data || !e.data.reactions || !Array.isArray(e.data.reactions.result)) return;
+   var unique = [];
+   e.data.reactions.result.forEach(function (item) {
+    if (!item || !item.type) return;
+    var old = unique.filter(function (r) { return r.type === item.type; })[0];
+    if (!old) unique.push(item);
+    else if (Number(item.counter) > Number(old.counter)) unique[unique.indexOf(old)] = item;
+   });
+   e.data.reactions.result = unique;
+  });
   function buildHeadline(body, movie) {
    if (!movie) return;
    var title = body.find('.full-start-new__title').first();
@@ -613,57 +659,45 @@
    if (quality && !chips.find('.sp-quality').length)
     $('<div class="full-start__status sp-quality">').text(String(quality).replace(/^качество\s*:?\s*/i,'').toUpperCase()).appendTo(chips);
   }
+  function quantity(n, forms) {
+   var end = n % 10, tens = n % 100;
+   return n + ' ' + forms[tens >= 11 && tens <= 14 ? 2 : end === 1 ? 0 : end >= 2 && end <= 4 ? 1 : 2];
+  }
+  function nextEpisode(value) {
+   if (!/^\d{4}-\d\d-\d\d$/.test(value)) return '';
+   var now = new Date(), today = Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+   var days = (Date.parse(value + 'T00:00:00Z') - today) / 86400000;
+   if (!(days >= 0)) return '';
+   if (days === 0) return 'Новая серия сегодня';
+   if (days === 1) return 'Новая серия завтра';
+   return 'До выхода ' + quantity(days,['день','дня','дней']);
+  }
   function buildMeta(body, movie, details) {
-   var curEp = '';
-   var lang = Lampa.Lang;
-   var labels = ['title_seasons','title_episodes','player_quality','full_next_episode'].map(function (k) { return lang.translate(k) + ':'; });
-   details.children('span:not(.full-start-new__split)').each(function () {
-    var text = this.textContent.trim();
-    if (!text || labels.some(function (label) { return text.indexOf(label) === 0; })) $(this).remove();
-   });
-   details.children('.full-start-new__split').each(function () {
-    if (!$(this).prev('span:not(.full-start-new__split)').length || !$(this).nextAll('span:not(.full-start-new__split)').length) $(this).remove();
-   });
-   if (movie && !movie.runtime && movie.episode_run_time && Number(movie.episode_run_time[0]) > 0 && !details.find('.sp-runtime').length) {
-    if (details.children().length) details.prepend('<span class="full-start-new__split">●</span>');
-    $('<span class="sp-runtime">').text(movie.episode_run_time[0] + ' мин').prependTo(details);
-   }
-   body.find('.full-start-new div').each(function () {
-    var el = this;
-    if (el === details[0] || $(el).closest('.full-start-new__buttons').length) return;
-    if ($(el).hasClass('sp-meta') || el.getAttribute('data-sp-meta')) return;
-    var t = (el.textContent || '');
-    if (!/Серия из|Сезоны:|Серии:|Следующая:|Осталось дней/.test(t)) return;
-    var deep = false;
-    qa(el, 'div').forEach(function (c) { if (/Серия из|Сезоны:|Серии:|Следующая:|Осталось дней/.test(c.textContent || '')) deep = true; });
-    if (deep) return;
-    var m = t.match(/(\d+)\s*Серия из\s*(\d+)\s*-\s*S(\d+)/);
-    if (m && !curEp) { curEp = 'Сейчас: S' + m[3] + 'E' + m[1]; body.data('sp-episode', curEp); }
-    qa(el, 'div,span').forEach(function (ch) {
-     var ct = (ch.textContent || '').trim();
-     if (/^\d+\+$/.test(ct) || /^(Выпущенный|Онгоинг|Завершён|Завершен|В производстве)/.test(ct)) {
-      if (details.length) { $(ch).attr('data-sp-chip', '1'); details.append(ch); }
-     }
+   if (!movie || !details.length) return;
+   var parts = [], show = get('card_details',true);
+   var mins = Number(movie.runtime || (movie.episode_run_time || [])[0]);
+   if (show && mins > 0) parts.push(Lampa.Utils.secondsToTime(mins * 60,true));
+   if (get('card_meta',true)) {
+    if (movie.number_of_seasons > 0) parts.push(quantity(movie.number_of_seasons,['сезон','сезона','сезонов']));
+    if (movie.number_of_episodes > 0) parts.push(quantity(movie.number_of_episodes,['серия','серии','серий']));
+    var episode = body.data('sp-episode');
+    body.find('.full-start-new__right>div').not('.full-start-new__title,.full-start-new__details,.full-start-new__buttons').each(function () {
+     var m = this.textContent.match(/(\d+)\s*Серия из\s*\d+\s*-\s*S(\d+)/);
+     if (m) { episode = 'S' + m[2] + 'E' + m[1]; body.data('sp-episode',episode); $(this).addClass('hide'); }
     });
-    el.setAttribute('data-sp-meta', '1');
-    $(el).addClass('hide');
-   });
-   if (!movie) return;
-   var parts = [];
-   if (movie.number_of_seasons) parts.push('Сезоны: ' + movie.number_of_seasons);
-   if (movie.number_of_episodes) parts.push('Серии: ' + movie.number_of_episodes);
-   if (curEp || body.data('sp-episode')) parts.push(curEp || body.data('sp-episode'));
-   var nx = movie.next_episode_to_air;
-   if (nx && nx.air_date) parts.push('Следующая: ' + fmtDate(nx.air_date));
-   if (!parts.length) return;
-   var m2 = body.find('.sp-meta');
-   if (!m2.length) {
-    m2 = $('<div class="sp-meta sp-muted"></div>');
-    var anchor = details.length ? details : body.find('.full-start-new__tagline').first();
-    if (!anchor.length) anchor = body.find('.full-start-new__title').first();
-    if (anchor.length) anchor.after(m2); else return;
+    if (episode) parts.push(episode);
+    var next = nextEpisode((movie.next_episode_to_air || {}).air_date);
+    if (next) parts.push(next);
    }
-   m2.text(parts.join(' • '));
+   var genres = show && Array.isArray(movie.genres) ? movie.genres.slice(0,5).map(function (g) {
+    var name = g && g.name || '';
+    return name.charAt(0).toUpperCase() + name.slice(1);
+   }).filter(Boolean).join(', ') : '';
+   if (genres) parts.push(genres);
+   var signature = JSON.stringify(parts);
+   if (details.data('spLine') === signature) return;
+   details.data('spLine',signature).empty().removeClass('hide');
+   parts.forEach(function (text) { $('<span>').toggleClass('sp-unit',text !== genres).text(text).appendTo(details); });
   }
   function bindReactions(body) {
    var row = findReactionsRow(body);
@@ -856,11 +890,13 @@
   var VIS = [
    ['card_headline', true, 'Шапка: дата, страны, бюджет', function (b) { var h = b.find('.full-start-new__head').first(); if (!h.length) h = b.find('.sp-headline'); return h; }],
    ['card_chips', true, 'Возраст, статус и качество', function (b) { return b.find('.sp-chips'); }],
-   ['card_details', true, 'Длительность и жанры', function (b) { return b.find('.full-start-new__details, .full-start__details'); }],
-   ['card_meta', true, 'Сезоны и серии', function (b) { return b.find('.sp-meta'); }],
+   ['card_details', true, 'Длительность и жанры'],
+   ['card_meta', true, 'Сезоны и серии'],
    ['card_rates', true, 'Рейтинги', function (b) { var r = b.find('.rate--tmdb').first(); if (!r.length) r = b.find('.rate--kp').first(); return r.length ? r.parent() : $(); }],
    ['card_reactions', true, 'Реакции', function (b) { return findReactionsRow(b); }],
    ['card_buttons', true, 'Кнопки просмотра', function (b) { return b.find('.full-start-new__buttons, .full-start__buttons'); }],
+   ['card_book', true, 'Избранное', function (b) { return b.find('.full-start-new__buttons>.button--book'); }, 'sp-off'],
+   ['card_subscribe', true, 'Подписаться', function (b) { return b.find('.full-start-new__buttons>.button--subscribe'); }, 'sp-off'],
    ['card_comments', true, 'Комментарии', function (b) { return spSecTitle(b, 'Комментарии'); }],
    ['card_descr', true, 'Подробнее', function (b) { return spSecTitle(b, 'Подробнее'); }],
    ['card_director', true, 'Режиссёр', function (b) { var s = spSecTitle(b, 'Режиссер'); if (!s.length) s = spSecTitle(b, 'Режиссёр'); return s; }],
@@ -876,8 +912,9 @@
   ];
   function applyVisibility(body) {
    VIS.forEach(function (v) {
+    if (!v[3]) return; // Строку длительности и серий собирает buildMeta.
     var el = v[3](body);
-    if (el && el.length) el.toggleClass('hide', !get(v[0], v[1]));
+    if (el && el.length) el.toggleClass(v[4] || 'hide', !get(v[0], v[1]));
    });
 
   }
@@ -893,7 +930,7 @@
    var rateLine = body.find('.rate--tmdb').first().parent();
    if (!rateLine.length) rateLine = body.find('.rate--kp').first().parent();
    if (details.length && !details.prev().hasClass('full-start-new__head')) body.find('.full-start-new__head').first().after(details);
-   if (details.length && body.find('.sp-meta').length && !details.next().hasClass('sp-meta')) details.after(body.find('.sp-meta').first());
+
    ensureCub(body, e);
    if (rateLine.length) {
     rateLine.children().toArray().sort(function (a, b) { return rank(a) - rank(b); })
@@ -904,6 +941,7 @@
     rateLine.after(reactions);
 
    }
+
    bindReactions(body);
    syncPlay(body);
    surfaceMore(body);
@@ -915,6 +953,11 @@
     .forEach(function (t) { var s = spSecTitle(body, t); if (s.length) root.append(s); });
    placeComments(body);
    applyVisibility(body);
+   var start = body.find('.full-start-new').first();
+   if (start.find('.sp-off.focus').length && Lampa.Controller.enabled().name === 'full_start') {
+    Lampa.Controller.collectionSet(start,false,true);
+    Lampa.Controller.collectionFocus(false,start,true);
+   }
   }
   function openVis() {
    var items = VIS.map(function (v) {
@@ -989,7 +1032,7 @@
 
  /* ── Карточки: цвета, сезоны, Rezka — один раз, без перезагрузок ── */
  function cardsModule() {
-  var rezCache = {}, rezPending = {};
+  var rezCache = {}, rezPending = {}, rezWait = {};
   var scache = get('seasons_cache', {});
   function colorVote(el) {
    var v = parseFloat(el.textContent); if (isNaN(v)) return;
@@ -1052,6 +1095,8 @@
   function fetchRezka(movie, cb) {
    var key = rezKey(movie);
    if (rezCache[key]) return cb(rezCache[key]);
+   if (!rezWait[key]) rezWait[key] = [];
+   rezWait[key].push(cb);
    if (rezPending[key] > Date.now()) return;
    rezPending[key] = Date.now() + 45000;
    var cfg = rezkaSettings(), net = new Lampa.Reguest();
@@ -1064,7 +1109,9 @@
     rezPending[key] = 0;
     rezCache[key] = list || [];
     rezStatus = reason || (list.length ? 'Загружено комментариев — ' + list.length : 'Нет комментариев');
-    cb(list);
+    var callbacks = rezWait[key] || [];
+    delete rezWait[key];
+    callbacks.forEach(function (fn) { fn(list || []); });
    }
    function failed() { done(null, 'Нет ответа от зеркала или прокси'); }
    function denied(text) { return /Anubis|Доступ запрещён|Проверяем, что вы не бот/i.test(text); }
@@ -1119,100 +1166,124 @@
     html: $('<div class="sp-panel"><div class="sp-muted">' + esc(c.date) + '</div><div style="margin-top:.6em;line-height:1.45">' + esc(c.text) + '</div></div>'),
     onBack: function () { Lampa.Modal.close(); Lampa.Controller.toggle('content'); }});
   }
-  function nativeTpl(body) {
-   var sec = spSecTitle(body, 'Комментарии');
-   if (!sec.length) return null;
-   var cards = sec.find('.full-review.selector').filter(function () {
-    var $t = $(this);
-    return $t.find('img').length && ($t.text() || '').trim().length > 10 && !$t.attr('data-sp-rev');
+  // У отзыва Rezka нет идентификатора CUB. Не подключаем к нему голосование CUB.
+  function reviewItem(c, full) {
+   var item = Lampa.Maker.make('Discuss',{comment:' ',params:{line:{full_text:full}}},function (m) { return m.only('Line'); });
+   item.use({onCreate:function () {
+    var el = $(this.render()).attr('data-sp-rev','1');
+    var user = c.user || 'Аноним';
+    el.find('.full-review__text').text(!full && c.text.length > 120 ? c.text.slice(0,120) + '…' : c.text);
+    var who = $('<div class="full-review__user loaded">');
+    $('<div class="full-review__user-icon sp-rev-initial">').text(user.slice(0,1).toUpperCase()).appendTo(who);
+    $('<div class="full-review__user-email">').text(user + ' · Rezka' + (full && c.date ? ' · ' + c.date : '')).appendTo(who);
+    el.find('.full-review__footer').empty().append(who);
+    el.on('hover:enter',function () { showRev(c); });
+   }});
+   return item;
+  }
+  function cleanComments(list) {
+   var seen = Object.create(null);
+   return list.filter(function (c) {
+    var key = c.user + '\n' + c.text;
+    if (!c.text || seen[key]) return false;
+    seen[key] = true; return true;
    });
-   return cards.length ? cards.last() : null;
   }
-  var revState = {bodyEl: null, movieId: null, nodes: null, wrap: null, injected: false, tries: 0, fallback: null};
-  function resetRev(body, movie) {
-   revState.bodyEl = body[0];
-   revState.movieId = movie ? movie.id : null;
-   revState.nodes = null; revState.wrap = null; revState.injected = false; revState.tries = 0; revState.fallback = null;
+  function copyCub(list) {
+   return list.filter(function (c) { return c && (c.comment || c.text); }).map(function (c) {
+    var entry = $.extend({},c); delete entry.params; return entry;
+   });
   }
-  function buildNodes(list, tpl) {
-   var nodes = [];
-   list.slice(0, 12).forEach(function (c) {
-    var cl = tpl.clone().removeClass('focus');
-    cl.find('.full-review__text').text((c.text || '').slice(0, 300));
-    cl.find('.full-review__user-email').text((c.user || 'Аноним') + (c.date ? ' · ' + c.date : ''));
-    cl.find('.full-review__like').remove();
-    cl.on('hover:focus', function () {
-     var controller = Lampa.Controller.enabled().controller;
-     var line = controller && controller.link;
-     if (line && line.scroll && line.render && $.contains($(line.render())[0], this)) {
-      line.last = this;
-      line.scroll.update($(this), true);
-     } else if (this.scrollIntoView) this.scrollIntoView({block:'nearest', inline:'nearest'});
+  // Штатный переход «Ещё» начинается со второй страницы. Сначала показываем
+  // уже загруженную первую страницу и Rezka, затем запрашиваем продолжение CUB.
+  function CommentsPage(object) {
+   object.params = {items:{mapping:'list'}};
+   var page = Lampa.Maker.make('Category',object,function (m) { return m.only('Explorer','Next','Empty','Items'); });
+   page.use({
+    onCreate:function () {
+     var self = this;
+     $(this.body).addClass('sp-review-list');
+     function render(list) {
+      if (self.destroyed) return;
+      var extra = cleanComments(list).map(function (c) { return {spReview:c,params:{}}; });
+      self.build({results:copyCub(object.first).concat(extra),total_pages:object.pages,page:1});
+     }
+     if (object.includeRezka && get('rezka_on',true)) fetchRezka(object.card,render);
+     else render([]);
+    },
+    onNext:function (resolve,reject) {
+     Lampa.Api.sources.cub.discussGet({id:object.id,method:object.method,page:object.page},function (data) {
+      resolve({results:copyCub(data.result || [])});
+     },function () { object.page--; reject(); });
+    },
+    onCreateAndAppend:function (entry) {
+     entry.params = {line:{full_text:true}};
+     var item = entry.spReview ? reviewItem(entry.spReview,true) :
+      Lampa.Maker.make('Discuss',entry,function (m) { return m.only('Line','Read'); });
+     this.emit('instance',item,entry);
+     item.create();
+     $(item.render()).addClass('type--vertical');
+     this.emit('append',item,entry);
+    }
+   });
+   return page;
+  }
+  function wireLine(line,movie) {
+   if (line.spWired) return;
+   line.spWired = true;
+   var first = copyCub(line.data.results), pages = Number(line.data.total_pages) || 1;
+   var dead = false, include = !!get('rezka_on',true);
+   function openAll() {
+    Lampa.Activity.push({component:'sp_comments',url:'',title:'Комментарии',card:movie,
+     method:movie.name || movie.first_air_date ? 'tv' : 'movie',id:movie.id,page:1,
+     pages:pages,first:first,includeRezka:include});
+   }
+   line.use({onlyMore:openAll,onDestroy:function () { dead = true; }});
+   if (!include || !get('card_comments',true)) return;
+   fetchRezka(movie,function (list) {
+    if (dead || !get('rezka_on',true) || !list.length) return;
+    list = cleanComments(list);
+    if (!list.length) return;
+    var sec = $(line.render()), head = sec.find('.items-line__head');
+    if (pages <= 1 && !head.find('.items-line__more').length) {
+     $('<div class="items-line__more selector">').text(Lampa.Lang.translate('more')).on('hover:enter',openAll).appendTo(head);
+    }
+    // Добавляем в данные ряда, чтобы прокрутка Lampa знала обо всех карточках.
+    if (line.more && line.items[line.items.length-1] === line.more) {
+     line.items.pop(); $(line.more.render()).remove(); line.more = null;
+    }
+    list.slice(0,12).forEach(function (c) {
+     line.data.results.push({params:{createInstance:function () { return reviewItem(c,false); }}});
     });
-    var img = cl.find('img').first();
-    if (img.length) img.replaceWith($('<div style="width:100%;height:100%;border-radius:100%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-weight:600">' +
-      esc((c.user || 'А').slice(0, 1).toUpperCase()) + '</div>'));
-    cl.attr('data-sp-rev', '1');
-    cl.on('hover:enter', function () { showRev(c); });
-    nodes.push(cl);
+    line.emit('scroll');
+    var focus = sec.find('.focus').first();
+    if (focus.length && Lampa.Controller.own && Lampa.Controller.own(line)) {
+     Lampa.Controller.collectionSet(sec);
+     Lampa.Controller.collectionFocus(focus,sec);
+    }
    });
-   return nodes;
   }
-  function buildFallback(list) {
-   var row = $('<div class="sp-revrow" data-sp-rev="fallback"></div>');
-   list.slice(0, 12).forEach(function (c, idx) {
-    var card = $('<div class="sp-revcard selector" data-sp-rev="f' + idx + '"></div>');
-    card.append('<div class="sp-revcard__text">' + esc((c.text || '').slice(0, 260)) + '</div>');
-    var u = $('<div class="sp-revcard__user"></div>');
-    u.append('<div class="sp-revcard__ava">' + esc((c.user || 'А').slice(0, 1).toUpperCase()) + '</div>');
-    u.append('<div><div class="sp-revcard__name">' + esc(c.user || 'Аноним') + '</div>' +
-     '<div class="sp-muted sp-revcard__date">' + esc(c.date || '') + '</div></div>');
-    card.append(u);
-    card.on('hover:enter', function () { showRev(c); });
-    row.append(card);
+  if (Lampa.Maker && Lampa.Maker.make && Lampa.Component && Lampa.Component.add) {
+   Lampa.Component.add('sp_comments',CommentsPage);
+   Lampa.Listener.follow('full',function (e) {
+    if (e.type === 'build' && e.name === 'discuss' && e.item && e.data && e.data.movie) wireLine(e.item,e.data.movie);
+    if (e.type !== 'complite' || !e.data.movie || !get('rezka_on',true) || !get('card_comments',true)) return;
+    var movie = e.data.movie, page = e.link;
+    if (!page || !page.rows || movie.adult || page.rows.some(function (r) { return r[0] === 'discuss'; })) return;
+    if (window.lampa_settings && window.lampa_settings.disable_features && window.lampa_settings.disable_features.discuss) return;
+    fetchRezka(movie,function (list) {
+     if (!list.length || page.destroyed || !page.items || !page.rows || !get('rezka_on',true)) return;
+     if (page.rows.some(function (r) { return r[0] === 'discuss'; })) return;
+     page.rows.splice(page.items.length,0,['discuss',{movie:movie,title:Lampa.Lang.translate('title_comments'),results:[],total_pages:1}]);
+     if (page.items.length === page.rows.length - 1) {
+      page.fragment = document.createDocumentFragment();
+      page.emit('createAndAppend',page.rows[page.items.length]);
+      page.scroll.append(page.fragment);
+      Lampa.Layer.visible(page.scroll.render());
+     } else page.emit('scroll',0);
+    });
    });
-   return row;
   }
-  function ensureComments(body, movie) {
-   if (!get('rezka_on', true) || !get('card_comments', true) || !movie) return;
-   if (revState.bodyEl !== body[0] || revState.movieId !== movie.id) resetRev(body, movie);
-   if (!revState.nodes && body.find('.full-review[data-sp-rev]').length) return;
-   var list = rezCache[rezKey(movie)];
-   if (list && !list.length) return;
-   if (!list) { fetchRezka(movie, function (l) { if (l && revState.bodyEl === body[0] && revState.movieId === movie.id) ensureComments(body, movie); }); return; }
-   var tpl = nativeTpl(body);
-   if (tpl) {
-    if (revState.fallback) { revState.fallback.remove(); revState.fallback = null; }
-    if (!revState.nodes) { revState.nodes = buildNodes(list, tpl); revState.wrap = tpl.parent(); }
-    var present = revState.nodes.every(function (n) { return n.parent()[0] === tpl.parent()[0]; });
-    if (present) return;
-    revState.wrap = tpl.parent();
-    revState.nodes.forEach(function (n) { revState.wrap.append(n); });
-    revState.injected = true;
-    return;
-   }
-   if (revState.injected && revState.nodes && revState.nodes.length &&
-       $.contains(document.body, revState.nodes[0][0])) return;
-   if (revState.tries++ < 4) return;
-   if (!revState.fallback) revState.fallback = buildFallback(list);
-   if (!$.contains(document.body, revState.fallback[0])) {
-    var sec = spSecTitle(body, 'Комментарии');
-    if (sec.length) sec.append(revState.fallback);
-    else body.find('.full-start-new').first().after(revState.fallback);
-    revState.injected = true;
-   }
-  }
-  Lampa.Listener.follow('full', function (e) {
-   if (e.type !== 'complite') return;
-   var body = e.object.activity.render();
-   resetRev(body, e.data && e.data.movie);
-  });
-  setInterval(function () {
-   var act = Lampa.Activity.active();
-   if (!act || act.component !== 'full') return;
-   var body = act.activity && act.activity.render ? act.activity.render() : null;
-   if (body && body.length) ensureComments(body, act.card || (revState.movieId ? {id: revState.movieId} : null));
-  }, 1500);
 
   registerSetting({component:'superplugin', param:{name:'sp_cards_cub', type:'trigger', default:true},
    field:{name:'Рейтинг CUB в карточке', description:'Байесовский рейтинг из реакций'}});
@@ -1533,7 +1604,7 @@
    var card = item.find('.sp-pcard'), v = Number(m.vote_average) || 0;
    card[0].card_data = m;
    card.removeClass('card--loaded').removeAttr('data-sp-season').find('.sp-season').remove();
-   card.find('.card__title').text(m.title || m.name || '');
+   card.find('.card__title').text(m.title || m.name || '').attr('title',m.title || m.name || '');
    card.find('.card__age').text(String(m.release_date || m.first_air_date || '').slice(0, 4));
    if (v && !card.find('.card__vote').length) card.find('.card__view').append('<div class="card__vote"></div>');
    card.find('.card__vote').toggleClass('hide', !v).text(v ? v.toFixed(1) : '').css('color', get('cards_color', true) ?
@@ -1853,7 +1924,7 @@
  var flags = ('normalize nomic head_source head_arrow trailer cards_cub cards_color cards_seasons rezka_on ' +
   'torrents_use lgbt_flag ts_preload parsers_on torr_color torr_hidebd home_base home_stream home_dorama home_ru ' +
   'discover_on ai_on show_all more_hide card_react_click card_headline card_tagline card_chips play_hide card_details card_meta ' +
-  'card_rates card_reactions card_buttons card_comments card_descr card_director card_actors card_collection ' +
+  'card_rates card_reactions card_buttons card_book card_subscribe card_comments card_descr card_director card_actors card_collection ' +
   'card_recom card_similar card_seasons card_relrow card_tags card_mood card_metadata').split(' ');
  function configValue(k, v) {
   if (flags.indexOf(k) >= 0 || /^(mod_|head_show_|morebtn_more_)[а-яёa-z0-9_]{1,160}$/i.test(k)) return typeof v === 'boolean';
@@ -2045,7 +2116,7 @@
    field.component = id;
    api.addParam(field);
   }
-  title(root, 'Суперплагин 2.9');
+  title(root, 'Суперплагин 2.9.2');
   add(root, 'wizard');
   var groups = [
    ['ui','Интерфейс','header_open nomic normalize'],
@@ -2073,7 +2144,20 @@
     }});
   });
  }
+ function repairFolderIcons(body) {
+  $(body).find('.settings-folder__icon').each(function () {
+   if (!this.firstElementChild && /^\s*(undefined|null)\s*$/.test(this.textContent))
+    this.innerHTML = ICON_BOLT;
+  });
+ }
  function addSettings() {
+  var listener = Lampa.Settings && Lampa.Settings.listener;
+  if (listener && listener.follow) listener.follow('open', function (e) {
+   if (!e || !e.body) return;
+   repairFolderIcons(e.body);
+   // Other extensions may populate their folders later in the same event.
+   setTimeout(function () { repairFolderIcons(e.body); }, 0);
+  });
   Lampa.SettingsApi.addComponent({component:'superplugin', name:'Суперплагин', icon:ICON_BOLT});
   registerSetting({component:'superplugin', param:{name:'sp_wizard', type:'button'},
    field:{name:'Мастер настройки'},
@@ -2129,7 +2213,7 @@
       (xhr.status ? 'HTTP ' + xhr.status : 'Нет ответа с устройства'));
     }}));
   }
-  row('SuperPlugin 2.9', 'Lampa ' + ((Lampa.Manifest || {}).app_version || 'версия неизвестна'));
+  row('SuperPlugin 2.9.2', 'Lampa ' + ((Lampa.Manifest || {}).app_version || 'версия неизвестна'));
   var keys = Object.keys(localStorage), used = 0, mods = 0;
   keys.forEach(function (k) {
    var size = 2 * (k.length + (localStorage.getItem(k) || '').length);
@@ -2187,6 +2271,6 @@
  if (window.appready) boot();
  else Lampa.Listener.follow('app', function (e) { if (e.type === 'ready') boot(); });
 
- window.SuperPlugin = {version:'2.9.0', author:'magikarpus', wizard:function(){ wizard(0); },
+ window.SuperPlugin = {version:'2.9.2', author:'magikarpus', wizard:function(){ wizard(0); },
   catalog:CATALOG, ensure:ensurePlugin, picker:function(){ if (discoverModule) discoverModule.openPicker('content'); }};
 })();
