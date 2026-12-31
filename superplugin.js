@@ -508,45 +508,69 @@
   var btn = null;
   function applyHead() { HEAD.forEach(function (h) {
    $('.head').find(h[2]).toggleClass('sp-head-hidden', !get('head_show_' + h[0], true)); }); }
+  // Не каждый API каталога реализует главную страницу Lampa.
   function sources() {
-   var labels = (Lampa.Params && Lampa.Params.values && Lampa.Params.values.source) || {};
-   var out = [], seen = {};
-   Object.keys(labels).forEach(function (k) { seen[k] = 1; out.push({key:k, name:labels[k]}); });
-   Object.keys(Lampa.Api.sources || {}).forEach(function (k) {
-    if (seen[k]) return;
-    var s = Lampa.Api.sources[k];
-    if (s && (typeof s.main === 'function' || typeof s.list === 'function' || typeof s.full === 'function'))
-     out.push({key:k, name:k.toUpperCase()});
+   var labels = (Lampa.Params.values || {}).source || {}, api = Lampa.Api.sources || {};
+   var list = [], seen = [], keys = Object.keys(labels);
+   Object.keys(api).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
+   keys.forEach(function (key) {
+    var src = api[key];
+    if (!src || seen.indexOf(src) >= 0) return;
+    if (key === 'bwa_fovea' && api.fovea && typeof api.fovea.main === 'function') return;
+    var num = key.toLowerCase() === 'numparser';
+    var name = num ? S.get('numparser_source_name','NUMParser') :
+     (labels[key] || (key === 'bwa_fovea' ? 'Fovea' : key.toUpperCase()));
+    var route = typeof src.main === 'function' ? 'main' : '';
+    if (typeof src.category === 'function' && (num || !route)) route = 'category';
+    if (!route && key === 'bwa_fovea' && $('.menu [data-action="bwa_fovea"]').length) route = 'menu';
+    if (!route) return;
+    seen.push(src);
+    list.push({key:key,name:String(name),route:route,source:num && api[name] === src ? name : key});
    });
-   return out;
+   return list;
+  }
+  function currentSource() {
+   var page = Lampa.Activity.active() || {}, api = Lampa.Api.sources || {};
+   var key = /^(main|category|category_full)$/.test(page.component) && page.source || S.field('source');
+   if (api.numparser && api[key] === api.numparser) return 'numparser';
+   return key === 'bwa_fovea' && api.fovea ? 'fovea' : key;
   }
   function refresh() { if (!btn) return;
-   var names = (Lampa.Params.values && Lampa.Params.values.source) || {};
-   var cur = Lampa.Storage.field('source');
-   btn.find('.sp-head-source__name').text(names[cur] || cur || 'TMDB');
+   var cur = currentSource(), names = (Lampa.Params.values || {}).source || {};
+   var title = cur === 'numparser' ? S.get('numparser_source_name','NUMParser') :
+    (names[cur] || (cur === 'bwa_fovea' ? 'Fovea' : cur));
+   btn.find('.sp-head-source__name').text(title || 'TMDB');
    btn.find('.sp-head-source__arrow')[get('head_arrow', true) ? 'show' : 'hide']();
    btn[get('head_source', true) ? 'show' : 'hide'](); }
-  function switchSource(key, name) {
-   if (!(Lampa.Api.sources || {})[key]) return Lampa.Noty.show('Источник ещё не готов: ' + name);
-   try {
-    var labels = {};
-    var cur = (Lampa.Params.values || {}).source || {};
-    Object.keys(cur).forEach(function (k) { labels[k] = cur[k]; });
-    if (!labels[key]) labels[key] = name || key;
-    if (Lampa.Params.select) Lampa.Params.select('source', labels, key);
-   } catch (e) {}
-   S.set('source', key);
+  function switchSource(key) {
+   var entry = sources().filter(function (s) { return s.key === key; })[0];
+   if (!entry) {
+    Lampa.Controller.toggle('head');
+    return Lampa.Noty.show('Источник недоступен. Откройте список заново.');
+   }
+   if (entry.route === 'menu') {
+    Lampa.Controller.toggle('head');
+    $('.menu [data-action="bwa_fovea"]').first().trigger('hover:enter');
+    return;
+   }
+   var home = entry.route === 'main';
+   var page = {url:'',component:entry.route,title:entry.name,page:1,source:entry.source};
+   if (home && ((Lampa.Params.values || {}).source || {})[key]) S.set('source',key);
+   if (home && (Lampa.Activity.active() || {}).component === 'main') Lampa.Activity.replace(page,true);
+   else Lampa.Activity.push(page);
    refresh();
-   try { Lampa.Activity.replace({url:'', component:'main', title:name, page:1, source:key}); }
-   catch (e) { try { Lampa.Activity.push({url:'', component:'main', title:name, page:1, source:key}); } catch (e2) {} }
   }
-  function openList() { var hidden = get('head_hidden', []);
+  function openList() { var hidden = get('head_hidden', []), current = currentSource();
    var list = sources().filter(function (s) { return hidden.indexOf(s.key) < 0; });
    if (!list.length) return Lampa.Noty.show('Нет доступных источников');
    Lampa.Select.show({title:'Источник',
-    items: list.map(function (s) { return {title:s.name, key:s.key, selected:s.key === Lampa.Storage.field('source')}; }),
-    onSelect: function (a) { switchSource(a.key, a.title); },
+    items: list.map(function (s) { return {title:esc(s.name), key:s.key, selected:s.key === current}; }),
+    onSelect: function (a) { switchSource(a.key); },
     onBack: function () { try { Lampa.Controller.toggle('head'); } catch (e) { Lampa.Controller.toggle('content'); } }}); }
+  // Версия 3.0 могла сохранить служебный каталог вместо главной.
+  var savedSource = S.get('source','tmdb'), available = Lampa.Api.sources || {};
+  if (/^(numparser|bwa_fovea)$/i.test(savedSource) && !(available[savedSource] && typeof available[savedSource].main === 'function') &&
+      available.tmdb && typeof available.tmdb.main === 'function') S.set('source','tmdb');
   function addButton() {
    // В старой оболочке у нового значка меню иногда нет стилей и SVG занимает 300×150.
    var icon = $('.head .head__menu-icon svg').first();
@@ -560,7 +584,7 @@
   }
   function editSources() { var hidden = get('head_hidden', []).slice();
    Lampa.Select.show({title:'Источники в списке',
-    items: sources().map(function (s) { return {title:s.name, key:s.key, checkbox:true, checked:hidden.indexOf(s.key) < 0}; }),
+    items: sources().map(function (s) { return {title:esc(s.name), key:s.key, checkbox:true, checked:hidden.indexOf(s.key) < 0}; }),
     onCheck: function (a) { var i = hidden.indexOf(a.key);
      if (a.checked && i >= 0) hidden.splice(i, 1);
      if (!a.checked && i < 0) hidden.push(a.key);
@@ -586,9 +610,9 @@
    field:{name:'Верхняя панель', description:'Источники и кнопки'},
    onChange: openHeaderMenu});
   Lampa.Storage.listener.follow('change', function (e) {
-   if (e.name === 'activity') setTimeout(function () { applyHead(); addButton(); }, 500);
+   if (e.name === 'activity') setTimeout(function () { applyHead(); addButton(); refresh(); }, 100);
    else if (e.name.indexOf('sp_head_show_') === 0) applyHead();
-   else if (e.name === 'source') refresh(); });
+   else if (e.name === 'source' || e.name === 'numparser_source_name') refresh(); });
   addButton(); applyHead();
   setInterval(function () { addButton(); applyHead(); }, 5000);
  }
