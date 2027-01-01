@@ -151,6 +151,7 @@
   '';
  CSS += '.sp-original,.sp-layout .sp-hidden{display:none!important}.sp-summary{display:flex;align-items:center;flex-wrap:wrap;font-weight:600;margin-top:.65em}' +
   ' .sp-summary>div{padding:.55em .7em;margin-right:.45em;background:rgba(120,120,120,.24);border-radius:.5em;white-space:nowrap}.sp-summary .focus{background:white;color:#151921}' +
+  '.sp-votes img{display:inline-block;width:1.35em;height:1.35em;vertical-align:middle;object-fit:contain;margin:-.2em .35em 0 0}.sp-votes img,.sp-votes span{pointer-events:none}' +
   '.sp-star:first-letter{color:#ffbc37}.sp-early{position:fixed;z-index:9999999;bottom:12%;left:50%;transform:translateX(-50%);background:#147442;color:white;border-radius:.6em;padding:.9em 1.3em;white-space:nowrap}' +
   '.sp-layout .full-start-new__right>.full-start-new__head{opacity:.72;margin:0 0 .45em}.sp-layout .sp-chips{margin-bottom:.45em}';
  function injectCss() {
@@ -699,6 +700,19 @@
    });
    return {items:items,mean:items.length ? (sum/items.length).toFixed(1) : ''};
   }
+  function cubIcon(row,type,label) {
+   var original = row.find('.reaction--'+type+' img').first().attr('src');
+   var path = '/img/reactions/'+type+'.svg';
+   var host = (Lampa.Manifest || {}).cub_domain || 'cub.best';
+   var url = original || (Lampa.Utils.protocol ? Lampa.Utils.protocol() : 'https://')+host+path;
+   var img = $('<img>').attr('alt',label);
+   img.on('error',function () {
+    var fallback = 'https://cub.best'+path;
+    if (this.src !== fallback) this.src = fallback;
+    else img.replaceWith($('<span>').text(label+' '));
+   });
+   return img.attr('src',url);
+  }
   function compact(start,e) {
    var line = start.find('.full-start-new__rate-line').first(), row = findReactionsRow(start), btn = findReactionButton(start);
    if (!line.length || !e.data || !e.data.movie) return;
@@ -729,7 +743,15 @@
     if (bar.data('state') === key) return;
     bar.data('state',key).data('scores',s.items);
     bar.find('.sp-star').text('★ '+s.mean).toggle(!!s.mean && get('card_rates',true));
-    bar.find('.sp-votes').text('🔥 '+(v.fire+v.nice)+'  ·  💩 '+(v.shit+v.think+v.bore)).toggle(!!show).toggleClass('selector',click);
+    var votes = bar.find('.sp-votes').toggle(!!show).toggleClass('selector',click);
+    if (show) {
+     if (!votes.children().length) {
+      votes.append(cubIcon(row,'fire','За'),'<span class="sp-positive"></span> · ',
+       cubIcon(row,'shit','Против'),'<span class="sp-negative"></span>');
+     }
+     votes.find('.sp-positive').text(v.fire+v.nice);
+     votes.find('.sp-negative').text(v.shit+v.think+v.bore);
+    }
    }
    line.add(row).addClass('sp-original');
    refresh();
