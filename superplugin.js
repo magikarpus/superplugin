@@ -746,7 +746,7 @@
     var votes = bar.find('.sp-votes').toggle(!!show).toggleClass('selector',click);
     if (show) {
      if (!votes.children().length) {
-      votes.append(cubIcon(row,'fire','За'),'<span class="sp-positive"></span> · ',
+      votes.append(cubIcon(row,'fire','За'),'<span class="sp-positive"></span>&ensp;',
        cubIcon(row,'shit','Против'),'<span class="sp-negative"></span>');
      }
      votes.find('.sp-positive').text(v.fire+v.nice);
