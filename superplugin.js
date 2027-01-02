@@ -221,10 +221,14 @@
  CSS += '.sp-layout:not(.sp-classic) .full-start-new__head>span{display:inline!important;margin:0!important;padding:0!important}' +
   '.sp-layout:not(.sp-classic) .full-start-new__head>span:before,.sp-layout:not(.sp-classic) .full-start-new__head>span:after{content:none!important}' +
   '.cardify.sp-layout:not(.sp-classic) .full-start-new__head{display:block!important;white-space:normal!important;line-height:1.4;height:auto;margin:.45em 0 .18em}' +
-  '.cardify.sp-layout:not(.sp-classic) .full-start-new__details{display:flex;flex-wrap:wrap;line-height:1.4;height:auto;margin-bottom:.85em}' +
-  '.cardify.sp-layout:not(.sp-classic) .full-start-new__details>span{position:relative}' +
-  '.cardify.sp-layout:not(.sp-classic) .full-start-new__details>span+span{margin-left:1.55em}' +
-  '.cardify.sp-layout:not(.sp-classic) .full-start-new__right>.full-start-new__details{column-gap:0}' +
+  '.cardify.sp-layout:not(.sp-classic) .cardify__left{min-width:0}' +
+  '.cardify.sp-layout:not(.sp-classic) .cardify__left .full-start-new__head,.cardify.sp-layout:not(.sp-classic) .cardify__details,.cardify.sp-layout:not(.sp-classic) .full-start-new__details{margin-left:0!important;padding-left:0!important;text-indent:0!important;text-align:left}' +
+  '.cardify.sp-layout:not(.sp-classic) .cardify__details{display:block;margin-bottom:.85em}' +
+  '.cardify.sp-layout:not(.sp-classic) .full-start-new__details{display:block!important;margin:0!important;padding:0!important;line-height:1.4;height:auto;white-space:normal}' +
+  '.cardify.sp-layout:not(.sp-classic) .full-start-new__details>span{display:inline!important;position:static;margin:0!important;padding:0!important;vertical-align:baseline}' +
+  '.cardify.sp-layout:not(.sp-classic) .full-start-new__details>span:before,.cardify.sp-layout:not(.sp-classic) .full-start-new__details>span:after{content:none!important}' +
+  '.cardify.sp-layout:not(.sp-classic) .full-start-new__details>span+span:before{content:" · "!important;position:static!important;opacity:1}' +
+  '.cardify.sp-layout.sp-compact-rates:not(.sp-classic) .cardify__right .full-start-new__rate-line,.cardify.sp-layout.sp-compact-rates:not(.sp-classic) .cardify__right .full-start__rate{display:none!important}' +
   '.cardify.sp-layout .sp-badges{margin-bottom:.65em;font-size:.92em}' +
   '.sp-layout .sp-quality{ text-transform:none!important }' +
   '.sp-layout .sp-summary>div.focus,.sp-layout .sp-summary>div.hover{background:#fff!important;color:#151921!important}' +
@@ -850,7 +854,7 @@
   });
   function fmtDate(s) {
    var p = String(s || '').split('-'), months = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
-   return p.length === 3 && months[p[1]-1] && +p[2] ? +p[2]+' '+months[p[1]-1]+' '+p[0]+' года' : s;
+   return p.length === 3 && months[p[1]-1] && +p[2] ? +p[2]+' '+months[p[1]-1]+' '+p[0] : String(s || '').replace(/(\d{4})\s+год(?:а)?\s*$/i,'$1');
   }
   function money(n) {
    if (!(Number(n) > 0)) return '';
@@ -951,6 +955,7 @@
     }
    }
    line.add(row).addClass('sp-original');
+   if (start.hasClass('cardify')) start.addClass('sp-compact-rates');
    refresh();
    if (!btn.length) return;
    btn.toggleClass('hide',get('card_react_click',true) || !get('card_reactions',true));
@@ -1033,7 +1038,7 @@
     if (movie.number_of_seasons > 0) parts.push(quantity(movie.number_of_seasons,['сезон','сезона','сезонов']));
     if (movie.number_of_episodes > 0) parts.push(quantity(movie.number_of_episodes,['серия','серии','серий']));
     var episode = body.data('sp-episode');
-    body.find('.full-start-new__right>div').not('.full-start-new__title,.full-start-new__details,.full-start-new__buttons').each(function () {
+    body.find('.full-start-new__right>div,.cardify__left>div').not('.cardify__left,.cardify__right,.cardify__details,.full-start-new__title,.full-start-new__details,.full-start-new__buttons').each(function () {
      var m = this.textContent.match(/(\d+)\s*Серия из\s*\d+\s*-\s*S(\d+)/);
      if (m) { episode = 'S' + m[2] + 'E' + m[1]; body.data('sp-episode',episode); $(this).addClass('hide'); }
     });
