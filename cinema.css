@@ -146,3 +146,15 @@ body:has(nav.compact) :focus-visible,.phone :focus-visible{scroll-margin-bottom:
  .controls{position:sticky;bottom:0;background:#1d2124}
  #screen{height:255px}
 }
+@media(min-width:681px) and (max-width:1000px){
+ body:before{background-image:linear-gradient(to top,#101416 0%,transparent 42%),linear-gradient(90deg,#090f12ee,#090f1280 62%,transparent 94%),linear-gradient(#0b1014a8,transparent 23%),url(orbit.webp)}
+ #tip{max-width:33em}
+}
+@media(max-width:680px) and (max-height:740px){
+ header{gap:.65em;padding-block:.7em}
+ .hero{padding-top:clamp(42px,10vh,75px)}
+ .actions{margin:.8em 0;gap:.45em}
+ .actions button{padding:.68em}
+ .hero p{line-height:1.32}
+ body:before{height:365px}
+}
