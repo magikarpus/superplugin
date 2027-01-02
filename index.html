@@ -2,328 +2,69 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SuperPlugin 4.3 — один плагин для Lampa</title>
-<meta name="description" content="Как установить и настроить SuperPlugin в Lampa на телевизоре, компьютере или телефоне.">
-<meta name="theme-color" content="#101113">
-<meta property="og:image" content="https://magikarpus.github.io/superplugin/screenshots/cinema.jpg">
-<meta property="og:title" content="SuperPlugin 4.3 для Lampa">
-<meta property="og:description" content="Одна ссылка, несколько нажатий на пульте — и можно выбирать кино.">
-<link rel="canonical" href="https://magikarpus.github.io/superplugin/">
-<style>
-:root{color-scheme:dark;--accent:#ffda69;--soft:#bebfc4;--line:#ffffff21;--bg:#101113}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}
-body{margin:0;background:var(--bg);color:#faf9f5;font:17px/1.53 "Segoe UI",Arial,sans-serif}
-a{color:inherit;text-underline-offset:4px}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
-a:hover,button:hover{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-.wrap{width:min(90%,1380px);margin:auto}nav,header,footer,.brand,.controls,.copy,.counter,.toplink{display:flex;align-items:center}
-header,footer,.controls{justify-content:space-between}header{height:88px;border-bottom:1px solid var(--line)}
-.brand{font-weight:750;font-size:23px;letter-spacing:-.8px;gap:10px}.brand svg{width:34px;height:34px}
-nav{gap:clamp(16px,3vw,48px);font-size:15px;font-weight:500}nav a,.brand,.toplink{text-decoration:none}
-nav a{color:#d5d4d1}nav .repo{color:var(--accent)}
-.hero{display:grid;grid-template-columns:43fr 57fr;align-items:center;gap:4.5%;padding:clamp(48px,5.25vw,86px) 0}
-.intro,figure{min-width:0}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:1.75px;text-transform:uppercase}
-.eyebrow:before{content:"";width:27px;height:2px;background:currentColor}h1,h2,h3,p,figure{margin:0}
-h1,h2{font-weight:700;letter-spacing:-.048em;line-height:1.04;text-wrap:balance}
-h1{font-size:clamp(39px,4.12vw,65px);margin:19px 0 16px}
-em{font-style:normal;color:var(--accent)}.tag{font-weight:600;letter-spacing:-.025em;font-size:clamp(20px,1.75vw,27px);line-height:1.25}
-.lead{margin:18px 0 25px;color:var(--soft);max-width:39ch;font-size:clamp(17px,1.35vw,21px)}
-.copy{gap:11px;background:var(--accent);color:#1b170d;border-radius:13px;min-height:56px;padding:14px 22px;font-size:17px;font-weight:700;justify-content:center;transition:background .15s,transform .15s}
-.copy:hover{background:#ffe9a7;color:#111;transform:translateY(-2px)}.copy svg{width:21px;height:21px}
-.address{resize:none;overflow-wrap:anywhere;display:block;width:100%;margin-top:11px;border:0;outline-offset:2px;padding:0;background:none;color:#b5b6ba;font:13px/1.6 Consolas,monospace;letter-spacing:-.3px}
-#status{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;max-width:94%;width:max-content;padding:12px 19px;border-radius:12px;background:white;color:#101113;box-shadow:0 10px 55px #0008;font-weight:600;text-align:center}#status:empty{display:none}
-figure{position:relative;isolation:isolate}figure:before{content:"";position:absolute;inset:-22% -7% -17% -13%;background:radial-gradient(ellipse,#ad612c80,transparent 71%);z-index:-1;pointer-events:none}
-.screen{position:relative;width:100%;display:block;border:5px solid #252425;border-radius:18px;outline:1px solid #ffffff3b;overflow:hidden;box-shadow:0 26px 56px #0008;background:black}
-.screen img{display:block;aspect-ratio:16/9;width:100%;object-fit:contain}
-.zoom{position:absolute;right:13px;bottom:13px;display:grid;place-items:center;width:39px;height:39px;background:#141412ba;border:1px solid #ffffff38;border-radius:50%}
-.controls{margin-top:21px;gap:10px;position:relative}.counter{gap:14px;font-size:16px;font-weight:600}.counter span{color:var(--accent);font-size:13px;letter-spacing:1px;font-variant-numeric:tabular-nums}
-.arrows{display:flex;gap:9px}.arrows button,.close{border-radius:50%;width:43px;height:43px;border:1px solid #ffffff3b;display:grid;place-items:center;background:#1a1b1d}
-.arrows button:hover,.close:hover{background:#323335}svg{display:block;flex:none}
-section{border-top:1px solid var(--line);padding:56px 0 66px}h2{font-size:clamp(34px,3.55vw,52px)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:36px 0 26px;padding:0;list-style:none;counter-reset:step}
-.steps li{counter-increment:step;position:relative;padding-left:56px}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:40px;height:40px;line-height:40px;background:#ffda6915;color:var(--accent);border-radius:50%;font-weight:650;text-align:center}
-.steps h3{font-size:21px;letter-spacing:-.4px;margin-bottom:6px}.steps p,.note,.subtitle,footer{color:var(--soft)}
-.inline{color:var(--accent);text-decoration:underline;text-underline-offset:4px}.note{font-size:15px;margin-top:22px}.subtitle{margin:14px 0 30px}
-#features{display:grid;grid-template-columns:32fr 68fr;gap:6%}.side{align-self:start;position:sticky;top:40px}
-details{border-bottom:1px solid var(--line);min-width:0}summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 0;font-size:21px;font-weight:600;letter-spacing:-.4px;line-height:1.3}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";font:28px/1 Arial;color:var(--accent)}details[open]>summary:after{content:"−"}summary:hover,details[open]>summary{color:var(--accent)}
-.guide{min-width:0}.guide>details:first-child{border-top:1px solid var(--line)}.body{padding:0 0 20px;overflow-wrap:anywhere;color:#d6d7da;min-width:0}
-.body>*{margin:0 0 16px}.body a,.side a,footer a{color:var(--accent)}.body img{display:block;height:auto;max-width:100%;border-radius:9px;margin:12px auto}.body img[width]{display:inline-block;vertical-align:top}
-.body table{border-collapse:collapse;font-size:16px;width:100%;table-layout:fixed}.body td,.body th{text-align:left;padding:10px;vertical-align:top;border-bottom:1px solid var(--line)}.body th{background:#ffffff09}.body strong,.body h3,.body th{color:#fff}.body h3{margin-top:24px}.body ul,.body ol{padding-left:22px}.body li{margin:7px 0}.body code{font-size:.92em;color:#ffe4a3}
-footer{padding:29px 0 42px;border-top:1px solid var(--line);font-size:15px;gap:18px;flex-wrap:wrap}
-dialog{background:transparent;color:white;padding:0;border:none;max-width:96vw;overflow:visible}dialog::backdrop{background:#050506f2}dialog img{max-width:96vw;max-height:82vh;display:block}.close{position:absolute;right:0;top:-50px}
-@media(max-width:1050px){.hero{gap:3%;grid-template-columns:46fr 54fr}.address{font-size:12px}.steps{gap:2%}.steps li{padding-left:46px}.steps li:before{width:34px;height:34px;line-height:34px}.steps h3{font-size:19px}}
-@media(max-width:850px){.wrap{width:min(89%,660px)}header{height:70px}nav a:not(.repo){display:none}.brand{font-size:20px}.brand svg{width:29px;height:29px}.hero,#features,.steps{display:block}.hero{padding:38px 0}.lead{max-width:42ch}.intro{margin-bottom:38px}h1{font-size:clamp(35px,8.75vw,58px)}.tag{font-size:clamp(19px,4.65vw,24px)}.copy{width:100%}.address{font-size:14px;text-align:center}.side{position:static}.steps li{margin-bottom:25px;padding-left:50px}.counter{gap:8px;font-size:15px}.arrows button{width:40px;height:40px}.screen{border-width:3px;border-radius:12px}.controls{margin-top:15px}.zoom{width:32px;height:32px;right:7px;bottom:7px}.zoom svg{width:17px}section{padding:38px 0}summary{font-size:19px}.body table{font-size:14px}.body td,.body th{padding:7px 5px}.body table:has(img) tr,.body table:has(img) td,.body table:has(img) th{display:block;width:100%}.body table:has(img) thead{display:none}.body img[width]{display:block}footer{font-size:14px}.counter span{font-size:11px}figure:before{inset:-12% 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SuperPlugin 4.3 — как настроить Lampa для просмотра кино</title>
+<meta name="description" content="Ссылка для Lampa и пошаговая тренировка установки SuperPlugin на телефоне, компьютере и телевизоре.">
+<meta name="theme-color" content="#101416">
+<link rel="stylesheet" href="cinema.css">
+<script defer src="catalog.js"></script>
+<script defer src="cinema.js"></script>
 </head>
-<body id="top">
-<div class="wrap">
+<body id="home">
 <header>
-<a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffda69"/><path d="M23 4 8 23h10l-2 13 16-21H21z" fill="#181711"/></svg>SuperPlugin</a>
-<nav aria-label="Навигация"><a href="#start">Быстрый старт</a><a href="#features">Возможности</a><a href="#authors">Авторы</a><a class="repo" href="https://github.com/magikarpus/superplugin">GitHub ↗</a></nav>
+<a href="#home" class="brand"><svg viewBox="0 0 34 36" aria-hidden="true"><path fill="#ff7655" d="M17 1H32L19 15H31L5 35L13 20H2Z"/></svg>SuperPlugin</a>
+<nav>
+<a href="#home" data-icon="home">Главная</a>
+<button data-demo="0" data-icon="play">Установка</button>
+<a href="#guide" data-icon="grid">Возможности</a>
+<a href="#help" data-icon="help">Помощь</a>
+</nav>
+<div class="switch" role="group" aria-label="Где устанавливаем">
+<button data-device="phone" data-icon="phone">Телефон</button>
+<button data-device="tv" data-icon="tv">Компьютер и ТВ</button>
+</div>
 </header>
 <main>
-<div class="hero">
-<div class="intro">
-<div class="eyebrow">SuperPlugin 4.3</div>
-<h1>Настрой <em>Lampa</em> за три шага</h1><p class="lead">Скопируй адрес или введи его вручную в Lampa. На телевизоре можно воспользоваться пультом.</p>
-<button class="copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>Скопировать ссылку для Lampa</button>
-<textarea rows="2" class="address" aria-label="Адрес плагина для установки" readonly>https://magikarpus.github.io/superplugin/superplugin.js</textarea>
+<section class="hero">
+<div class="eyebrow"><i></i> SUPERPLUGIN &nbsp; 4.3</div>
+<h1>Настрой Lampa<br>и выбирай кино</h1>
+<p>SuperPlugin добавит подборки фильмов и поможет подключить сервисы для просмотра. Мастер проведёт тебя шаг за шагом.</p>
+<div class="actions">
+<button class="white" id="copy" data-icon="copy">Скопировать ссылку</button>
+<button data-demo="0" data-icon="play">Как установить</button>
 </div>
-<figure aria-label="Снимки интерфейса Lampa" tabindex="0">
-<button class="screen" aria-label="Увеличить скриншот"><img id="shot" src="screenshots/cinema.jpg" alt="Кинематографический стиль"><span class="zoom"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button>
-<figcaption class="controls"><div class="counter" aria-live="polite"><span id="num">01 / 06</span><b id="caption">Кинематографический стиль</b></div>
-<div class="arrows"><button aria-label="Предыдущий снимок" id="prev"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4 6 10l6 6"/></svg></button><button aria-label="Следующий снимок" id="next"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 4 6 6-6 6"/></svg></button></div></figcaption>
-</figure>
-</div>
-<section id="start"><span id="установка"></span>
-<h2>Быстрый старт</h2>
-<ol class="steps">
-<li><h3>Открой Lampa</h3><p>Выбери «Настройки» → «Расширения» → «Добавить плагин».</p></li>
-<li><h3>Введи адрес</h3><p>Вставь ссылку или набери её вручную. Проверь окончание <b>superplugin.js</b> и подтверди добавление.</p></li>
-<li><h3>Запусти настройку</h3><p>Выбери «По умолчанию», затем «Перезагрузить сейчас». Если уже есть расширения, выбери «Настрою сам».</p></li>
-</ol>
-<p class="note">Если мастер не открылся, зайди в «Настройки» → «Суперплагин» → «Мастер настройки». Для ручного выбора расширений нажми «Настрою сам».</p>
+<div class="url" tabindex="0">https://magikarpus.github.io/superplugin/superplugin.js</div>
+<div id="tip" role="status"></div>
 </section>
-<section id="features"><div class="side"><h2>После установки</h2><p class="subtitle">Все параметры находятся в Lampa → Настройки → Суперплагин.</p><a href="https://github.com/magikarpus/superplugin#readme">Подробная инструкция ↗</a></div>
-<div class="guide">
-<details id="оформление"><summary>Как включить «Панораму»?</summary><div class="body"><p>Выбери «Карточка фильма и сериала» → «Вид карточки» → «Панорама». Открой фильм заново. Название и кнопки появятся внизу большого кадра. Для возврата выбери «Рядом с постером».</p></div></details>
-<details><summary>Как изменить внешний вид?</summary><div class="body"><p>В разделе «Оформление» выбери «Стиль интерфейса». Классический сохраняет привычный вид Lampa, кинематографический показывает широкий кадр. Отдельно можно изменить обложки и панели.</p></div></details>
-<details><summary>Как выбрать, что посмотреть?</summary><div class="body"><p>Нажми на кубик в верхней панели или открой «Подбор» в боковом меню. Укажи жанр и год или доверь выбор приложению.</p></div></details>
-<details><summary>Что установит мастер?</summary><div class="body"><p>Готовая настройка добавит источники просмотра, подборки и оценки. Для просмотра используются сторонние расширения. Некоторые требуют учётную запись или подписку. Выбирай только те, которым доверяешь.</p></div></details>
-<details><summary>Как обновить плагин?</summary><div class="body"><p>Полностью закрой Lampa и открой снова. В разделе «Данные и диагностика» выбери «Диагностика» и проверь версию. Повторно добавлять тот же адрес не нужно.</p></div></details>
-<details id="authors"><summary>Авторы и исходные проекты</summary><div class="body"><table>
-<thead>
-<tr>
-<th>Модуль или идея</th>
-<th>Автор</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>SuperPlugin, head_source</td>
-<td>magikarpus</td>
-</tr>
-<tr>
-<td><a href="https://and7ey.github.io/lampa/head_filter.js">head_filter</a></td>
-<td>@and7ey</td>
-</tr>
-<tr>
-<td><a href="https://lampaplugins.github.io/store/no-mic.js">no-mic</a>, <a href="https://lampaplugins.github.io/store/torrent_styles_v2.js">torrent_styles</a></td>
-<td>@pavelpikta</td>
-</tr>
-<tr>
-<td>notrailer</td>
-<td>llpp.in</td>
-</tr>
-<tr>
-<td>etor, lgbt</td>
-<td>CUB</td>
-</tr>
-<tr>
-<td><a href="https://plugin.rootu.top/cub-rating.js">cub-rating</a>, <a href="https://plugin.rootu.top/ts-preload.js">ts-preload</a></td>
-<td>@rootu</td>
-</tr>
-<tr>
-<td>seasons, vote_colour, <a href="https://tvigl.github.io/plugins/dorama.js">dorama</a>, tmdb_mod</td>
-<td>tvigl</td>
-</tr>
-<tr>
-<td>Комментарии Rezka</td>
-<td>@BDV_Burik</td>
-</tr>
-<tr>
-<td><a href="https://lampame.github.io/main/pubtorr/pubtorr.js">pubtorr</a></td>
-<td>LME, @lampame</td>
-</tr>
-<tr>
-<td>SURS</td>
-<td>Roman V, aviamovie</td>
-</tr>
-<tr>
-<td><a href="https://github.com/timurmaltsev-cell/lampa-random-movie">random_movie</a></td>
-<td>timurmaltsev, timurmaltsev-cell</td>
-</tr>
-<tr>
-<td><a href="https://mragasferon.github.io/lampa-picker/picker.js">picker</a></td>
-<td>mragasferon, @MrAgasferon</td>
-</tr>
-<tr>
-<td>anti-dmca</td>
-<td>@levende</td>
-</tr>
-<tr>
-<td>Организация настроек</td>
-<td>sanprojects, lampa-hub</td>
-</tr>
-<tr>
-<td>Интерфейс и стили Lampa</td>
-<td>yumata, lampa-source</td>
-</tr>
-</tbody>
-</table>
-<h3>Авторы и контакты в каталоге расширений</h3>
-<p>В таблице приведены подписи из каталога SuperPlugin. У ряда сервисов указан контакт поддержки или команды. Это не всегда имя автора кода. Условия и доступность сервисов могут меняться.</p>
-<table>
-<thead>
-<tr>
-<th>Расширение</th>
-<th>Автор, команда или контакт из каталога</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>MODS's</td>
-<td>@modss_group</td>
-</tr>
-<tr>
-<td>BWA RC</td>
-<td>@bwa</td>
-</tr>
-<tr>
-<td>Showy</td>
-<td>@showybot</td>
-</tr>
-<tr>
-<td>Z01</td>
-<td>@z01support</td>
-</tr>
-<tr>
-<td>Skaz TV &amp; Online, Онлисказ 4K</td>
-<td>@helpiptv</td>
-</tr>
-<tr>
-<td>NetFix</td>
-<td>@netfix_party</td>
-</tr>
-<tr>
-<td>Filmix</td>
-<td>@filmix</td>
-</tr>
-<tr>
-<td>Amedia</td>
-<td>@byskaz</td>
-</tr>
-<tr>
-<td>Онлайн Stream</td>
-<td>В <a href="https://github.com/lampaplugins/store/blob/main/extensions.json">каталоге расширений</a> автор не указан</td>
-</tr>
-<tr>
-<td><a href="https://igorek1986.github.io/lampa-plugins/np.js">NUMParser</a></td>
-<td>igorek1986</td>
-</tr>
-<tr>
-<td><a href="https://aviamovie.github.io/surs.js">SURS</a></td>
-<td>Roman V, aviamovie</td>
-</tr>
-<tr>
-<td><a href="https://levende.github.io/lampa-plugins/anti-dmca.js">Anti-DMCA</a></td>
-<td>@levende</td>
-</tr>
-<tr>
-<td>TMDB Proxy, IPTV, Коллекции</td>
-<td>CUB / Lampa</td>
-</tr>
-<tr>
-<td><a href="https://github.com/sanprojects/lampa-hub">Хаб расширений</a></td>
-<td>sanprojects · мастер не устанавливает хаб автоматически</td>
-</tr>
-</tbody>
-</table>
-<h3>Дополнения и источники данных</h3>
-<table>
-<thead>
-<tr>
-<th>Проект</th>
-<th>Автор, команда или источник</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://lampame.github.io/main/tracks.js">Выбор дорожек</a></td>
-<td>@lampame</td>
-</tr>
-<tr>
-<td><a href="https://lampaplugins.github.io/store/pavelpikta/torrserver-settings.js">Настройки TorrServer</a></td>
-<td>@pavelpikta</td>
-</tr>
-<tr>
-<td><a href="https://ipavlin98.github.io/lmp-plugins/season-fix.js">Коррекция сезонов</a></td>
-<td>@ipavlin98</td>
-</tr>
-<tr>
-<td>Плейлисты IPTV</td>
-<td>LoganetTV и NGRCH</td>
-</tr>
-<tr>
-<td>Сведения о фильмах, постеры и фоны в примерах</td>
-<td><a href="https://www.themoviedb.org/">TMDB</a></td>
-</tr>
-<tr>
-<td>Реакции и их значки</td>
-<td>Lampa / CUB</td>
-</tr>
-</tbody>
-</table>
-<h3>Материалы, которые изучали при разработке</h3>
-<p>Изучение этих проектов не означает их автоматическую установку. Ссылки ведут к исходным материалам. Где имя автора не подтверждено, указан владелец публикации.</p>
-<ul>
-<li>Продолжение просмотра и перенос истории — <a href="https://arst113.github.io/log/ContinueWatching.js">ContinueWatching · arst113</a>, <a href="https://fikus-sup4ik.github.io/lampa-history-transfer/history-transfer.js">History Transfer · fikus-sup4ik</a>, <a href="https://yarikrazor-star.github.io/lmp/localbackup.js">Local Backup · yarikrazor-star</a>.</li>
-<li>Подбор и поиск — <a href="https://fovway.github.io/lampacJS/ai_search/ai_search.js">AI Search · fovway</a> и <a href="https://tvigl.info/">tvigl</a>. Встроенный подбор по описанию работает по ключевым словам.</li>
-<li>Парсеры и предзагрузка — <a href="https://cevamnelampaplagin.github.io/sharewithothers/dopparser.js">dopparser · cevamnelampaplagin</a> и <a href="https://plugin.rootu.top/ts-preload.js">ts-preload · @rootu</a>.</li>
-<li>Интерфейс и каталог — <a href="https://tvigl.github.io/plugins/shots.js">Shots · tvigl</a>, <a href="https://ko31k.github.io/LMP/plugins/menueditor.js">menueditor · ko31k</a>, <a href="https://bodya-elven.github.io/different/hide_content.js">hide_content · bodya-elven</a>.</li>
-</ul>
-<p>Если мы пропустили автора или неверно указали вклад, <a href="https://github.com/magikarpus/superplugin/issues">пришли ссылку на исходный проект</a>.</p>
-</div></details>
-</div></section>
+<section id="shows">
+<h2>Посмотри, как это работает</h2>
+<div id="rail"></div>
+</section>
+<section id="guide">
+<h2>Возможности SuperPlugin</h2>
+<p>В Lampa открой «Настройки» → «Суперплагин». Выбери раздел ниже, чтобы узнать, что можно изменить.</p>
+<div id="list"></div>
+</section>
+<section id="help">
+<h2>Если что-то не получается</h2>
+<details><summary>У меня ещё нет Lampa</summary>SuperPlugin работает внутри Lampa. Сначала открой приложение Lampa на устройстве для просмотра. Официальные сборки есть <a href="https://github.com/yumata/lampa/releases">на странице Lampa</a>. Затем вернись сюда и нажми «Как установить».</details>
+<details><summary>Как перенести адрес с телефона на телевизор?</summary>Буфер обмена телефона обычно недоступен на ТВ. Оставь эту страницу открытой и набери адрес пультом в Lampa через «Настройки» → «Расширения» → «Добавить плагин». Используй английские буквы без пробелов. Если поле уже содержит https://, не повторяй эту часть.</details>
+<details><summary>Мастер не появился</summary>Проверь окончание адреса — /superplugin/superplugin.js. В «Расширениях» убедись, что SuperPlugin включён. Перезапусти Lampa и открой «Настройки» → «Суперплагин» → «Мастер настройки».</details>
+<details><summary>Нет кнопки «Смотреть» или видео не начинается</summary>В «Суперплагине» открой «Расширения» → «Проверить плагины». Нужен хотя бы один работающий источник. Перезапусти Lampa, попробуй другой источник или открой «Данные и диагностика» → «Диагностика». Доступ зависит от сети, устройства и подписки сервиса. В браузере по HTTPS некоторые расширения по HTTP блокируются.</details>
+<details><summary>Как убрать лишние кнопки и расширения?</summary>Снятие галочки в мастере не удаляет ранее установленные расширения. В «Настройках» самой Lampa открой «Расширения», выбери ненужное дополнение и отключи его. Перезапусти приложение.</details>
+</section>
 </main>
-<footer><span>SuperPlugin 4.3 · <a href="https://github.com/magikarpus">magikarpus</a></span><a href="https://github.com/magikarpus/superplugin/issues">Сообщить об ошибке</a><a href="#top" class="toplink">Наверх ↑</a></footer>
+<footer>SuperPlugin 4.3 · magikarpus <a href="https://github.com/magikarpus/superplugin">GitHub и авторы ↗</a></footer>
+<dialog aria-labelledby="heading">
+<div class="bar"><span id="label"></span><button aria-label="Закрыть" data-icon="close" id="close"></button></div>
+<progress max="1"></progress>
+<div id="screen"></div>
+<div class="caption" aria-live="polite"><h2 id="heading"></h2><div id="hint"></div></div>
+<div class="controls">
+<button id="prev" data-icon="left">Назад</button>
+<button id="auto"></button>
+<button aria-label="Начать сначала" id="reset" data-icon="reset"></button>
+<button class="white" id="next">Далее</button>
 </div>
-<dialog aria-label="Увеличенный снимок"><button class="close" aria-label="Закрыть">✕</button><img alt=""></dialog>
-<div id="status" role="status"></div>
-<script>
-const $=q=>document.querySelector(q), url=$('.address'), statusBox=$('#status');
-let timeout;
-url.onclick=()=>url.select();
-document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=async()=>{
- let ok=false;
- try{await navigator.clipboard.writeText(url.value);ok=true}
- catch(e){url.focus();url.select();try{ok=document.execCommand('copy')}catch(e){}}
- statusBox.textContent=ok?'Ссылка скопирована. Вставь её в Lampa.':'Адрес выделен. Выбери «Копировать».';
- clearTimeout(timeout);timeout=setTimeout(()=>statusBox.textContent='',3600)
-});
-const shots=[['cinema','Кинематографический стиль'],['picker','Подбор кино'],['film','Карточка фильма'],['settings','Настройки'],['votes','Реакции CUB'],['preload','Предзагрузка']];
-let index=0;
-const modal=$('dialog'),shot=$('#shot');
-function show(n){
- index=(n+shots.length)%shots.length;
- const [key,title]=shots[index];
- shot.src='screenshots/'+key+'.jpg';shot.alt=title;
- $('#caption').textContent=title;$('#num').textContent='0'+(index+1)+' / 0'+shots.length;
- if(modal.open) enlarge(shot)
-}
-function enlarge(img){
- if(!modal.showModal){window.open(img.src,'_blank','noopener');return}
- $('dialog img').src=img.src;$('dialog img').alt=img.alt;
- if(!modal.open)modal.showModal()
-}
-$('#next').onclick=()=>show(index+1);$('#prev').onclick=()=>show(index-1);
-$('.screen').onclick=()=>enlarge(shot);
-modal.onclick=()=>modal.close();
-window.addEventListener('keydown',e=>{
- if(!$('figure').contains(e.target)&&!(modal.open&&$('dialog img').src===shot.src))return;
- if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1))}
-});
-let startX;
-$('figure').addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
-$('figure').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>50)show(index+(dx<0?1:-1))},{passive:true});
-function anchor(){
- let key;try{key=decodeURIComponent(location.hash.slice(1))}catch(e){return}
- const el=document.getElementById(key)||Array.from(document.querySelectorAll('summary')).find(s=>s.textContent.toLowerCase().replaceAll(' ','-')===key)?.parentElement;
- if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView()}
-}
-window.addEventListener('hashchange',anchor);anchor();
-document.querySelectorAll('a[href="#authors"]').forEach(a=>a.onclick=()=>$('#authors').open=true);
-</script>
+</dialog>
 </body></html>
