@@ -55,6 +55,7 @@ jobs:
                 await check();
                 await snap('home');
                 await p.click('.hero [data-demo]');
+                assert.equal(await p.getAttribute("#video","href"),width<=680?"setup-phone.mp4":"setup-TV.mp4");
                 for(let i=0;i<10;i++){
                   await check();
                   if(i===5)await p.click('[data-action=fill]');
@@ -101,6 +102,7 @@ jobs:
                 await app.keyboard.press('Enter');
                 await app.waitForTimeout(600);
                 await app.screenshot({path:'previews/lampa-online.jpg'});
+                await app.getByText("Шаг 2/9 · Онлайн-источники",{exact:true}).first().waitFor({state:"visible",timeout:5000});
               }
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exitCode=1});

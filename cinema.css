@@ -160,3 +160,15 @@ body:has(nav.compact) :focus-visible,.phone :focus-visible{scroll-margin-bottom:
 }
 #video{font-size:.87em;margin-left:auto;margin-right:1em;padding:.7em 0;white-space:nowrap}
 @media(max-width:510px){#label{max-width:45%;letter-spacing:.04em}#video{margin-right:.5em}}
+/* На широком экране Lampa открывает списки выбора у правого края. */
+@media(min-width:760px){
+ .tv #screen:has(.panel):not(:has(input[type=url])){padding:0;align-items:end}
+ .tv #screen:not(:has(input[type=url])) .panel{height:100%;width:43%;background:#242628fa;border-radius:0;padding:1.35em 0;gap:0;animation:slide-in .22s}
+ .tv #screen .panel:not(:has(input[type=url])) strong{font-size:1.22em;font-weight:400;padding:0 1em .95em}
+ .tv #screen .panel:not(:has(input[type=url])) :is(button,span){padding:.85em 1.25em;border-radius:0;font-weight:400;background:transparent;color:#fff}
+ .tv #screen .panel:not(:has(input[type=url])) :is(.focus,button:hover){background:#3d4143}
+ .tv #screen .panel .options{padding:0 .7em}
+ .tv #screen .panel button:focus-visible{outline-offset:-3px}
+}
+@keyframes slide-in{from{transform:translateX(15px);opacity:.8}}
+.panel{overflow:auto}.panel>:not(.options){flex-shrink:0}
