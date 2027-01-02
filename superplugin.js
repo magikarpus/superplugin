@@ -1,4 +1,4 @@
-/* SuperPlugin v3.1 — единый плагин Lampa. Автор: magikarpus.
+/* SuperPlugin v4.0 — единый плагин Lampa. Автор: magikarpus.
    Основано на: head_source (magikarpus), head_filter (@and7ey), no-mic (@pavelpikta),
    notrailer (llpp.in), etor/lgbt (CUB), cub-rating (@rootu), seasons/vote_colour/dorama/tmdb_mod (tvigl),
    rezka comments (@BDV_Burik), ts-preload (@rootu), pubtorr (LME), surs (Roman V),
@@ -89,15 +89,14 @@
  function moreKey(title) {
   return 'more_' + String(title || '').toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_').replace(/^_+|_+$/g, '');
  }
- var CSS = ".head .sp-head-hidden{display:none!important}.sp-panel{background:rgba(0,0,0,.3);border-radius:1em;padding:1em}.sp-title{font-size:1.4em;font-weight:600;line-height:1.3}.sp-muted{opacity:.6}.sp-headline{font-size:1.1em;margin-bottom:.4em}.sp-meta{font-size:1.1em;margin-top:.4em}.sp-btn{display:inline-flex;align-items:center;padding:.8em 1.4em;border-radius:.3em;background:rgba(255,255,255,.1);font-size:1.1em;font-weight:600}.sp-btn.focus{background:#fff;color:#1d1f20}.sp-head-source{display:inline-flex;align-items:center;padding:.4em .8em;border-radius:.3em;font-size:1.1em;font-weight:600}.sp-head-source.focus{background:#fff;color:#1d1f20}.sp-head-source__arrow{width:1em;height:1em;margin-left:.3em}.sp-head-picker{width:2.2em;height:2.2em;padding:.3em}.sp-head-picker.focus{background:#fff;color:#1d1f20;border-radius:.3em}.sp-react-row{cursor:pointer;border-radius:1em}.sp-react-row.focus{box-shadow:0 0 0 .3em #fff}.sp-more-btn svg{width:1.4em;height:1.4em;flex-shrink:0}.sp-season{position:absolute;left:0;bottom:.5em;z-index:12;padding:.3em .5em;border-radius:0 .8em .8em 0;background:rgba(0,0,0,.6);color:#fff;font-weight:600;font-size:1em;line-height:1}.sp-phead{padding:1em 1.5em 1.1em}.sp-phead .sp-muted{font-size:1.1em}.sp-pgrid{display:flex;flex-wrap:wrap;padding:0 .9em}.sp-pitem{box-sizing:border-box;width:16.6666%;padding:0 .6em 1.4em}.sp-pitem .card{width:100%;margin:0;padding:0}.sp-pitem .card__title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:1.25em;line-height:1.25}.sp-pitem .card__age{margin-top:.18em;line-height:1.25;min-height:1.25em} .sp-pitem{position:relative;margin-bottom:1.55em}.sp-pitem .sp-refresh{position:absolute;top:.55em;right:1.15em;z-index:2;display:flex;align-items:center;justify-content:center;width:2.6em;height:2.6em;border-radius:50%;background:rgba(12,16,22,.80);color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.24);cursor:pointer}.sp-refresh svg{width:1.5em;height:1.5em;pointer-events:none}.sp-pitem .sp-refresh.focus,.sp-pitem .sp-refresh.hover{background:#fff;color:#16191d;box-shadow:0 0 0 .22em #21252b}.sp-pitem .sp-pcard{z-index:0}@media(max-aspect-ratio:6/5){.sp-pitem{width:33.333%}}@media(max-aspect-ratio:3/4){.sp-pitem{width:50%}}.sp-ptools{display:flex;flex-wrap:wrap;padding:0 1.5em 1.1em}.sp-ptools .full-start__button{font-size:1.1em;padding:0 1.15em;margin:0 .6em .6em 0;justify-content:center}.sp-ptools .full-start__button:last-child{margin-right:0}@media(max-width:480px){body.sp-picker-open .head__title{visibility:hidden}}@media(max-width:580px){.sp-ptools .full-start__button{padding:0 .55em;flex-grow:1;margin-right:.35em}.sp-pitem .sp-refresh{width:3.5em;height:3.5em}.sp-ptools .full-start__button{font-size:1.08em;min-height:3em}.sp-phead .sp-muted{opacity:.85}}body.sp-normalize .pkr-btn,body.sp-normalize .random-movie-rate{font-family:inherit;border-radius:.3em}body.sp-normalize .pkr-btn--primary{background:rgba(255,255,255,.1);color:#fff}body.sp-normalize .pkr-btn.focus{background:#fff;color:#1d1f20}";
+ var CSS = ".head .sp-head-hidden{display:none!important}.sp-panel{background:rgba(0,0,0,.3);border-radius:1em;padding:1em}.sp-title{font-size:1.4em;font-weight:600;line-height:1.3}.sp-muted{opacity:.6}.sp-headline{font-size:1.1em;margin-bottom:.4em}.sp-meta{font-size:1.1em;margin-top:.4em}.sp-btn{display:inline-flex;align-items:center;padding:.8em 1.4em;border-radius:.3em;background:rgba(255,255,255,.1);font-size:1.1em;font-weight:600}.sp-btn.focus{background:#fff;color:#1d1f20}.sp-head-source{display:inline-flex;align-items:center;padding:.4em .8em;border-radius:.3em;font-size:1.1em;font-weight:600}.sp-head-source.focus{background:#fff;color:#1d1f20}.sp-head-source__arrow{width:1em;height:1em;margin-left:.3em}.head .sp-head-picker svg{width:1.75em;height:1.75em;flex:none}.sp-react-row{cursor:pointer;border-radius:1em}.sp-react-row.focus{box-shadow:0 0 0 .3em #fff}.sp-more-btn svg{width:1.4em;height:1.4em;flex-shrink:0}.sp-season{position:absolute;left:0;bottom:.5em;z-index:12;padding:.3em .5em;border-radius:0 .8em .8em 0;background:rgba(0,0,0,.6);color:#fff;font-weight:600;font-size:1em;line-height:1}.sp-phead{padding:1em 1.5em 1.1em}.sp-pgrid{display:flex;flex-wrap:wrap;padding:0 .9em}.sp-pitem{box-sizing:border-box;width:16.6666%;padding:0 .6em 1.4em}.sp-pitem .card{width:100%;margin:0;padding:0}.sp-pitem .card__title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:1.25em;line-height:1.25}.sp-pitem .card__age{margin-top:.18em;line-height:1.25;min-height:1.25em} .sp-pitem{position:relative;margin-bottom:1.55em}.sp-pitem .sp-refresh{position:absolute;top:.55em;right:1.15em;z-index:2;display:flex;align-items:center;justify-content:center;width:2.6em;height:2.6em;border-radius:50%;background:rgba(12,16,22,.80);color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.24);cursor:pointer}.sp-refresh svg{width:1.5em;height:1.5em;pointer-events:none}.sp-pitem .sp-refresh.focus,.sp-pitem .sp-refresh.hover{background:#fff;color:#16191d;box-shadow:0 0 0 .22em #21252b}.sp-pitem .sp-pcard{z-index:0}@media(max-aspect-ratio:6/5){.sp-pitem{width:33.333%}}@media(max-aspect-ratio:3/4){.sp-pitem{width:50%}}.sp-ptools{display:flex;flex-wrap:wrap;padding:0 1.5em 1.1em}.sp-ptools .full-start__button{font-size:1.1em;padding:0 1.15em;margin:0 .6em .6em 0;justify-content:center}.sp-ptools .full-start__button:last-child{margin-right:0}@media(max-width:480px){body.sp-picker-open .head__title{visibility:hidden}}@media(max-width:580px){.sp-ptools .full-start__button{padding:0 .55em;flex-grow:1;margin-right:.35em}.sp-pitem .sp-refresh{width:3.5em;height:3.5em}.sp-ptools .full-start__button{font-size:1.08em;min-height:3em}}body.sp-normalize .pkr-btn,body.sp-normalize .random-movie-rate{font-family:inherit;border-radius:.3em}body.sp-normalize .pkr-btn--primary{background:rgba(255,255,255,.1);color:#fff}body.sp-normalize .pkr-btn.focus{background:#fff;color:#1d1f20}";
  // Отступы ограничены стартовым блоком.
- CSS += '.sp-layout .full-start-new__right>.full-start-new__head{margin:0 0 .35em}' +
-  '.sp-layout .full-start-new__right>.full-start-new__title{margin:0;line-height:1.12}' +
+ CSS += '.sp-layout .full-start-new__right>.full-start-new__title{margin:0;line-height:1.12}' +
   '.sp-layout .full-start-new__right>.full-start-new__tagline{margin:.35em 0 0;line-height:1.3}' +
   '.sp-layout .full-start-new__right>.full-start-new__details>span{position:relative;margin:0;line-height:1.35;max-width:100%;overflow-wrap:anywhere}' +
-  '.sp-layout .full-start-new__right>.full-start-new__details{column-gap:1.45em;overflow:hidden;row-gap:.22em}' +
+  '.sp-layout .full-start-new__right>.full-start-new__details{column-gap:1.55em;overflow:hidden}' +
   '.sp-layout .full-start-new__details .sp-unit{white-space:nowrap}' +
-  '.sp-layout .full-start-new__details>span+span:before{content:"·";opacity:.65;position:absolute;left:-.87em}' +
+  '.sp-layout .full-start-new__details>span+span:before{content:"·";opacity:.65;position:absolute;left:-.76em}' +
   '.sp-layout .sp-off{display:none!important}' +
   '.sp-layout .full-start-new__reactions{flex-wrap:wrap;row-gap:.35em}' +
   '.sp-rev-initial{display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(127,127,127,.23);font-weight:600}' +
@@ -105,7 +104,7 @@
   '.sp-review-list .full-review__user-email{max-width:none;white-space:normal}' +
   '.sp-review-list .full-review__user{min-width:0}' +
   '.sp-review-list .full-review__text{display:block;max-height:none;white-space:pre-line;overflow:visible}' +
-  '.sp-layout .full-start-new__right>.full-start-new__details{margin:.65em 0 0;padding:0;min-height:0;height:auto;flex-wrap:wrap;row-gap:.4em}' +
+  '.sp-layout .full-start-new__right>.full-start-new__details{margin:.28em 0 0;padding:0;min-height:0;height:auto;flex-wrap:wrap;row-gap:.4em}' +
   '.sp-layout .full-start-new__details>span:first-child{margin-left:0}' +
   '.sp-layout .full-start-new__right>.full-start-new__rate-line{padding-top:0;margin:.8em 0 0;flex-wrap:wrap;row-gap:.5em}' +
   '.sp-layout .full-start-new__right>.full-start-new__reactions{margin:1em 0 0;padding:0;max-width:100%;width:fit-content}' +
@@ -122,9 +121,11 @@
   '.sp-layout .full-start-new__right{min-width:0}' +
   '.sp-layout .full-start-new__right>.full-start-new__title{display:block;overflow:visible;white-space:normal;overflow-wrap:anywhere;-webkit-line-clamp:unset}' +
   '.sp-layout .full-start-new__tagline,.sp-layout .sp-play-hidden,.sp-layout .sp-chips.sp-empty,.sp-layout .sp-chips:empty,.sp-layout .full-start-new__head:empty,.sp-layout .full-start-new__details:empty{display:none!important}' +
-  '.sp-layout .full-start-new__right>.full-start-new__head{display:flex;flex-wrap:wrap;gap:.3em 1em;margin:.6em 0 0;white-space:normal;height:auto;line-height:1.35}' +
-  '.sp-layout .sp-chips{display:flex;flex-wrap:wrap;gap:.55em;margin-bottom:.75em}' +
-  '.sp-layout .sp-chips>*{margin:0;line-height:1.1}' +
+  '.sp-layout .full-start-new__right>.full-start-new__head{display:flex;flex-wrap:wrap;gap:.22em 1em;margin:.55em 0 0;white-space:normal;height:auto;line-height:1.35}' +
+  '.sp-layout .full-start-new__head span{color:inherit}.sp-layout .full-start-new__right>.full-start-new__head{color:rgba(255,255,255,.78)}' +
+  '.sp-badges,.sp-chips,.sp-summary{display:flex;align-items:center;flex-wrap:wrap;gap:.5em}' +
+  '.sp-badges{margin-bottom:.8em}.sp-badges>.sp-chips>div,.sp-summary>div{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:1.1em;height:2em;margin:0;padding:0 .6em;border-radius:.28em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}' +
+  '.sp-badges .sp-chips>div{border:1px solid rgba(255,255,255,.55)}' +
   '.sp-layout .full-start-new__buttons{overflow:visible;gap:.6em}' +
   '.sp-layout .full-start-new__buttons>.full-start__button{margin:0;max-width:100%}' +
   '.sp-layout .full-start__button.focus span{white-space:normal;overflow-wrap:anywhere}' +
@@ -136,7 +137,7 @@
  function applyTints() {
   var colors = palette(get('tint_torrent','classic')), style = $('#sp-tints');
   if (!style.length) style = $('<style id="sp-tints">').appendTo('head');
-  style.text(['.torrent-item__seeds','.m-audio','.torrent-item__size'].map(function (sel,i) {
+  style.text(['.torrent-item__seeds','.m-audio'].map(function (sel,i) {
    return 'body.sp-torr-color .torrent-item:not(.focus) '+sel+'{color:'+colors[i]+';opacity:1}';
   }).join(''));
  }
@@ -146,14 +147,13 @@
  }
  CSS += 'body.sp-no-np .menu [data-action="numparser"],.sp-plain .snow-effects,.sp-plain .new-year,.sp-no-shots .shots-view-button,.sp-no-shots [data-action="shots"],.card.sp-seen{display:none!important}';
  CSS += '.sp-foot{padding-bottom:env(safe-area-inset-bottom)}.sp-hint{margin-top:.35em;line-height:1.35;font-size:.88em}' +
-  '.head .sp-head-source{flex-shrink:0;width:auto!important;display:flex;align-items:center}.head .sp-head-source__name{max-width:23vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}' +
+  '.head .sp-head-source{font-size:1em;flex-shrink:0;width:auto!important;display:flex;align-items:center}.head .sp-head-source__name{max-width:23vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}' +
   '.head .sp-head-source svg.sp-head-source__arrow{width:1.1em!important;height:1.1em!important;flex:0 0 1.1em;position:static;opacity:1}.head .sp-head-picker svg,[data-action="sp_discover"] svg{display:block;aspect-ratio:1;flex-shrink:0}' +
   '';
- CSS += '.sp-original,.sp-layout .sp-hidden{display:none!important}.sp-summary{display:flex;align-items:center;flex-wrap:wrap;font-weight:600;margin-top:.65em}' +
-  ' .sp-summary>div{padding:.55em .7em;margin-right:.45em;background:rgba(120,120,120,.24);border-radius:.5em;white-space:nowrap}.sp-summary .focus{background:white;color:#151921}' +
-  '.sp-votes img{display:inline-block;width:1.35em;height:1.35em;vertical-align:middle;object-fit:contain;margin:-.2em .35em 0 0}.sp-votes img,.sp-votes span{pointer-events:none}' +
-  '.sp-star:first-letter{color:#ffbc37}.sp-early{position:fixed;z-index:9999999;bottom:12%;left:50%;transform:translateX(-50%);background:#147442;color:white;border-radius:.6em;padding:.9em 1.3em;white-space:nowrap}' +
-  '.sp-layout .full-start-new__right>.full-start-new__head{opacity:.72;margin:0 0 .45em}.sp-layout .sp-chips{margin-bottom:.45em}';
+ CSS += '.sp-original,.sp-layout .sp-hidden{display:none!important}.sp-summary>div{background:rgba(255,255,255,.13);color:#fff;font-weight:600}.sp-summary .focus,.sp-summary .hover{background:white;color:#151921}' +
+  '.sp-summary svg,.sp-summary img{display:block;width:1.18em;height:1.18em;margin-right:.35em;object-fit:contain}.sp-summary>div>*{pointer-events:none}.sp-positive{margin-right:.75em}' +
+  '.sp-early{position:fixed;z-index:9999999;bottom:12%;left:50%;transform:translateX(-50%);background:#147442;color:white;border-radius:.6em;padding:.9em 1.3em;white-space:nowrap}' +
+  '.sp-layout .sp-badges.sp-empty{display:none}.sp-layout .full-start-new__right>.full-start-new__details>span{font-size:1.2em}';
  function injectCss() {
   if ($('#super-css').length) return;
   $('head').append('<style id="super-css">' + CSS + '</style>');
@@ -292,10 +292,10 @@
   {id:'preset', title:'Как настроить?', items:[{t:'По умолчанию',v:'rec'},{t:'Настрою сам',v:'full'}]},
   {id:'online', title:'Онлайн-источники', multi:true, source:function(){ return CATALOG.filter(function(e){return e.group==='online';}); }},
   {id:'extra', title:'Каталог и главная', multi:true, source:function(){ return CATALOG.filter(function(e){return e.group==='source' || e.group==='home';}); }},
-  {id:'torrents', title:'Торренты', multi:true, items:[{t:'Торренты в общем поиске',v:'search',checked:true},{t:'Открывать единственный файл',v:'one',checked:true},{t:'Включить торренты',v:'on',checked:true},{t:'Предзагрузка TorrServer',v:'preload',checked:true},{t:'Каталог парсеров',v:'parsers',checked:true},{t:'Цветные бейджи торрентов',v:'color',checked:true},{t:'Скрывать Blu-Ray диски',v:'hidebd'}]},
+  {id:'torrents', title:'Торренты', multi:true, items:[{t:'Включить торренты',v:'on',checked:true},{t:'Торренты в общем поиске',v:'search',checked:true},{t:'Сразу запустить видео, если в торренте оно одно',v:'one',checked:true},{t:'Предзагрузка TorrServer',v:'preload',checked:true},{t:'Каталог парсеров',v:'parsers',checked:true},{t:'Цветные бейджи торрентов',v:'color',checked:true},{t:'Скрывать Blu-Ray диски',v:'hidebd'}]},
   {id:'home', title:'Подборки главной', multi:true, items:[{t:'Премьеры и топы',v:'base',checked:true},{t:'Стриминги',v:'stream',checked:true},{t:'Дорамы и донхуа',v:'dorama',checked:true},{t:'Русское кино',v:'ru',checked:true}]},
-  {id:'cards', title:'Карточка фильма', multi:true, items:[{t:'Рейтинг CUB',v:'cub',checked:true},{t:'Цвета рейтингов',v:'color',checked:true},{t:'Бейджи сезонов',v:'seasons',checked:true},{t:'Трейлеры',v:'trailer',checked:true},{t:'Комментарии Rezka',v:'rezka',checked:true}]},
-  {id:'discover', title:'Что посмотреть', multi:true, items:[{t:'Подборщик',v:'on',checked:true},{t:'Учитывать оценки',v:'ai',checked:true}]},
+  {id:'cards', title:'Карточки фильмов и сериалов', multi:true, items:[{t:'Рейтинг CUB',v:'cub',checked:true},{t:'Цвета рейтингов',v:'color',checked:true},{t:'Бейджи сезонов',v:'seasons',checked:true},{t:'Трейлеры',v:'trailer',checked:true},{t:'Комментарии Rezka',v:'rezka',checked:true}]},
+  {id:'discover', title:'Подбор', multi:true, items:[{t:'Показывать кубик и пункт «Подбор»',v:'on',checked:true},{t:'Учитывать оценки',v:'ai',checked:true}]},
   {id:'ui', title:'Интерфейс', multi:true, items:[{t:'Скрыть микрофон',v:'nomic',checked:true},{t:'Кнопка источника в шапке',v:'source',checked:true}]},
   {id:'tv', title:'ТВ и коллекции', multi:true, items:[{t:'IPTV от CUB',v:'iptv',id:'iptv',checked:false},{t:'Коллекции CUB',v:'collections',checked:true}].concat(PLAYLISTS.map(function (p) {
    return {t:p.name,v:p.id,descr:'Бесплатный плейлист · ' + p.url + ' · Для просмотра включите IPTV от CUB'};
@@ -656,8 +656,47 @@
   var note = $('<div class="sp-early">Контент ещё не вышел</div>').appendTo('body');
   setTimeout(function () { note.remove(); },2600);
  }
+ function coverRating(card) {
+  var vote = parseFloat(card.cub_hundred_rating || card.vote_average || 0).toFixed(1);
+  return vote > 0 ? (vote >= 10 ? '10' : vote) : '';
+ }
  function cardLayoutModule() {
   var lastBody = null, lastEvent = null;
+  // После загрузки подробностей Lampa заменяет object.card на data.movie.
+  Lampa.Listener.follow('activity',function (e) {
+   if (e.type !== 'init' || e.component !== 'full') return;
+   var o = e.object, c = o.card;
+   if (c && (!c.id || !o.id || String(c.id) === String(o.id)))
+    o.activity.spCover = {rating:coverRating(c),quality:c.quality || c.release_quality};
+  });
+  // На ТВ Navigator иногда пропускает строку за высоким названием.
+  function badgeNavigation() {
+   var active = Lampa.Controller.enabled(), ctrl = active.controller;
+   if (active.name !== 'full_start' || !ctrl || ctrl.spBadges || !ctrl.link || !ctrl.link.render) return;
+   var start = $(ctrl.link.render());
+   if (!start.hasClass('sp-layout')) return;
+   ctrl.spBadges = true;
+   var lastButton;
+   ['up','down'].forEach(function (dir) {
+    var original = ctrl[dir];
+    if (typeof original !== 'function') return;
+    ctrl[dir] = function () {
+     var focus = start.find('.focus:visible').first(), up = dir === 'up';
+     if (focus.closest(up ? '.full-start-new__buttons' : '.sp-summary').length && ((!up && lastButton) || !Navigator.canmove(dir))) {
+      var target = start.find((up ? '.sp-summary' : '.full-start-new__buttons')+' .selector:visible');
+      if (target.length) {
+       if (up) lastButton = focus[0];
+       Lampa.Controller.collectionFocus(!up && target.is(lastButton) ? lastButton : target[0],start,true);
+       return;
+      }
+     }
+     return original.apply(this,arguments);
+    };
+   });
+  }
+  if (Lampa.Controller.listener) Lampa.Controller.listener.follow('toggle',function (e) {
+   if (e.name === 'full_start') badgeNavigation();
+  });
   function fmtDate(s) {
    var p = String(s || '').split('-'), months = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
    return p.length === 3 && months[p[1]-1] && +p[2] ? +p[2]+' '+months[p[1]-1]+' '+p[0]+' года' : s;
@@ -694,11 +733,14 @@
     var weight = tv ? 69 : 274;
     values.cub = ((tv ? 7.436 : 6.584)*weight + v.fire*10 + v.nice*7.5 + v.think*5 + v.bore*2.5)/(weight+n);
    }
-   var sum = 0, items = [];
+   var items = [];
    Object.keys(names).forEach(function (k) {
-    if (values[k]) { sum += values[k]; items.push({title:names[k]+' · '+(+values[k].toFixed(2))}); }
+    if (values[k]) { items.push({title:names[k]+' · '+(+values[k].toFixed(2))}); }
    });
-   return {items:items,mean:items.length ? (sum/items.length).toFixed(1) : ''};
+   var cover = e.object.activity.spCover;
+   var rating = (cover && cover.rating) || coverRating(e.data.movie);
+   if (rating) items.unshift({title:(cover && cover.rating ? 'На обложке' : 'Каталог')+' · '+rating});
+   return {items:items,rating:rating};
   }
   function cubIcon(row,type,label) {
    var original = row.find('.reaction--'+type+' img').first().attr('src');
@@ -718,7 +760,9 @@
    if (!line.length || !e.data || !e.data.movie) return;
    var bar = start.find('.sp-summary');
    if (!bar.length) {
-    bar = $('<div class="sp-summary"><div class="selector sp-star"></div><div class="sp-votes"></div></div>').insertAfter(line);
+    if (!start.find('.sp-badges').length) return;
+    start.data('spRefreshFocus',true);
+    bar = $('<div class="sp-summary"><div class="selector sp-star"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l3.25 6.63 7.32 1.06-5.3 5.16 1.25 7.29L12 18.2l-6.52 3.44 1.25-7.29-5.3-5.16 7.32-1.06z"/></svg><span></span></div><div class="sp-votes"></div></div>').appendTo(start.find('.sp-badges').first());
     bar.find('.sp-star').on('hover:enter',function () {
      function back() { Lampa.Controller.toggle('content'); }
      Lampa.Select.show({title:'Оценки из 10',items:bar.data('scores'),onSelect:back,onBack:back});
@@ -742,11 +786,13 @@
     var key = JSON.stringify([v,s,show,click,get('card_rates',true)]);
     if (bar.data('state') === key) return;
     bar.data('state',key).data('scores',s.items);
-    bar.find('.sp-star').text('★ '+s.mean).toggle(!!s.mean && get('card_rates',true));
-    var votes = bar.find('.sp-votes').toggle(!!show).toggleClass('selector',click);
+    var rated = !!s.rating && get('card_rates',true);
+    bar.toggleClass('hide',!rated && !show);
+    bar.find('.sp-star').toggleClass('hide',!rated).find('span').text(s.rating);
+    var votes = bar.find('.sp-votes').toggleClass('hide',!show).toggleClass('selector',!!show && click);
     if (show) {
      if (!votes.children().length) {
-      votes.append(cubIcon(row,'fire','За'),'<span class="sp-positive"></span>&ensp;',
+      votes.append(cubIcon(row,'fire','За'),'<span class="sp-positive"></span>',
        cubIcon(row,'shit','Против'),'<span class="sp-negative"></span>');
      }
      votes.find('.sp-positive').text(v.fire+v.nice);
@@ -780,7 +826,7 @@
    var handlers = $._data(el[0],'events')[type];
    handlers.splice(handlers.delegateCount || 0,0,handlers.pop());
   }
-  function buildHeadline(body, movie) {
+  function buildHeadline(body, movie, cover) {
    if (!movie) return;
    var title = body.find('.full-start-new__title').first();
    if (!title.length) return;
@@ -793,19 +839,20 @@
      countries = movie.production_countries.map(function (c) { return c.name; }).filter(Boolean).join(', ');
     head.data('spCountries', countries);
    }
-   var parts = [fmtDate(movie.release_date || movie.first_air_date), countries, money(movie.budget)].filter(Boolean);
+   var parts = [fmtDate(movie.release_date || movie.first_air_date), countries, movie.budget > 0 ? 'Бюджет '+money(movie.budget) : ''].filter(Boolean);
    if (head.data('spParts') !== JSON.stringify(parts)) {
     head.empty().data('spParts', JSON.stringify(parts));
     parts.forEach(function (part) { $('<span>').text(part).appendTo(head); });
    }
-   var chips = title.siblings('.sp-chips');
-   if (!chips.length) chips = $('<div class="sp-chips">').insertBefore(title);
-   if (title.prev()[0] !== head[0]) title.before(head);
+   var badges = title.siblings('.sp-badges');
+   if (!badges.length) badges = $('<div class="sp-badges"><div class="sp-chips"></div></div>').insertBefore(title);
+   if (title.next()[0] !== head[0]) title.after(head);
+   var chips = badges.children('.sp-chips');
    body.find('.full-start-new__rate-line .full-start__pg,.full-start-new__rate-line .full-start__status').appendTo(chips);
-   var quality = movie.release_quality;
-   chips.toggleClass('sp-empty',!quality && !chips.children(':not(.hide)').length);
+   var quality = (cover && cover.quality) || movie.quality || movie.release_quality;
    if (quality && !chips.find('.sp-quality').length)
-    $('<div class="full-start__status sp-quality">').text('Каталог · '+String(quality).replace(/^качество\s*:?\s*/i,'').toUpperCase()).appendTo(chips);
+    $('<div class="full-start__status sp-quality">').text(quality).appendTo(chips);
+   chips.toggleClass('sp-empty',!chips.children(':not(.hide)').length);
   }
   function quantity(n, forms) {
    var end = n % 10, tens = n % 100;
@@ -1130,11 +1177,11 @@
    syncSections(body);
   }
   var VIS = [
-   ['card_headline', true, 'Шапка: дата, страны, бюджет', function (b) { var h = b.find('.full-start-new__head').first(); if (!h.length) h = b.find('.sp-headline'); return h; }],
+   ['card_headline', true, 'Дата выхода, страны и бюджет', function (b) { var h = b.find('.full-start-new__head').first(); if (!h.length) h = b.find('.sp-headline'); return h; }],
    ['card_chips', true, 'Возраст, статус и качество', function (b) { return b.find('.sp-chips'); }],
    ['card_details', true, 'Длительность и жанры'],
    ['card_meta', true, 'Сезоны и серии'],
-   ['card_rates', true, 'Рейтинги', function (b) { var r = b.find('.rate--tmdb').first(); if (!r.length) r = b.find('.rate--kp').first(); return r.length ? r.parent() : $(); }],
+   ['card_rates', true, 'Звезда с оценкой', function (b) { var r = b.find('.rate--tmdb').first(); if (!r.length) r = b.find('.rate--kp').first(); return r.length ? r.parent() : $(); }],
    ['card_reactions', true, 'Реакции', function (b) { return findReactionsRow(b); }],
    ['card_buttons', true, 'Кнопки просмотра', function (b) { return b.find('.full-start-new__buttons, .full-start__buttons'); }],
    ['card_book', true, 'Избранное', function (b) { return b.find('.full-start-new__buttons>.button--book'); }, 'sp-off'],
@@ -1165,11 +1212,11 @@
    body.find('.full-start-new').addClass('sp-layout');
    var movie = e && e.data && e.data.movie;
    var root = spRoot(body);
-   buildHeadline(body, movie);
+   buildHeadline(body, movie, e.object.activity.spCover);
    var details = body.find('.full-start-new__details').first();
    buildMeta(body, movie, details);
-   var title = body.find('.full-start-new__title').first();
-   if (details.length && title.length && !title.closest('.cardify').length && details.prev()[0] !== title[0]) title.after(details);
+   var head = body.find('.full-start-new__head').first();
+   if (details.length && head.length && !head.closest('.cardify').length && details.prev()[0] !== head[0]) head.after(details);
    compact(body.find('.full-start-new').first(),e);
    syncPlay(body);
    surfaceMore(body);
@@ -1178,11 +1225,18 @@
     .forEach(function (t) { var s = spSecTitle(body, t); if (s.length) root.append(s); });
    placeComments(body);
    applyVisibility(body);
+   body.find('.sp-badges').each(function () {
+    $(this).toggleClass('sp-empty',!$(this).children(':not(.hide,.sp-empty)').length);
+   });
    buttonActions(body.find('.full-start-new__buttons').first());
    var start = body.find('.full-start-new').first();
-   if (start.find('.sp-off.focus').length && Lampa.Controller.enabled().name === 'full_start') {
+   var focus = start.find('.focus').first();
+   if ((start.data('spRefreshFocus') || focus.hasClass('sp-off')) && Lampa.Controller.enabled().name === 'full_start' && start.is(':visible')) {
+    start.removeData('spRefreshFocus');
+    badgeNavigation();
     Lampa.Controller.collectionSet(start,false,true);
-    Lampa.Controller.collectionFocus(false,start,true);
+    if (!focus.is(':visible')) focus = start.find('.full-start-new__buttons .selector:visible').first();
+    Lampa.Controller.collectionFocus(focus,start,true);
    }
   }
   function openVis() {
@@ -1252,7 +1306,7 @@
    field:{name:'Кнопки из меню «Ещё»', description:'Вынести пункты «…» в карточку и управлять ими'},
    onChange: openMoreMenu});
   registerSetting({component:'superplugin', param:{name:'sp_card_react_click', type:'trigger', default:true},
-   field:{name:'Реакции по нажатию на ряд', description:'Меню реакций открывается кликом по самим реакциям'},
+   field:{name:'Голосовать по нажатию на реакции', description:'Если выключить, для голосования появится отдельная кнопка'},
    onChange:function () { if (lastBody) { try { layout(lastBody, lastEvent); } catch (e) {} } }});
  }
  /* ── Карточки: цвета, сезоны, Rezka — один раз, без перезагрузок ── */
@@ -1281,12 +1335,16 @@
   var oldCount = Object.keys(scache).length;
   trimSeasons();
   if (oldCount !== Object.keys(scache).length) set('seasons_cache',scache);
+  registerSetting({component:'superplugin',param:{name:'sp_hide_seen',type:'trigger',default:false},
+   field:{name:'Скрывать просмотренное в каталоге',description:'По отметкам «Видел» из журнала подбора'},onChange:enhanceCards});
   colorSetting('home','Цвета оценок',enhanceCards);
   function colorVote(el) {
+   var card = $(el).closest('.card')[0];
+   if (card && card.card_data && card.card_data.cub_hundred_fire) return;
    var v = parseFloat(el.textContent); if (isNaN(v)) return;
    var colors = palette(get('tint_home','classic')), c = colors[v>=8 ? 0 : v>=6 ? 1 : v>3 ? 2 : 3];
    [el].concat(qa(el,'span,div')).forEach(function (ch) {
-    if (ch.spOldColor === undefined) ch.spOldColor = ch.style.color;
+    if (ch.spOldColor === undefined) ch.spOldColor = $(ch).closest('.sp-pcard').length ? '' : ch.style.color;
     ch.style.color = c;
    });
   }
@@ -1297,7 +1355,7 @@
    cardEl.setAttribute('data-sp-season', '1');
    var id = d.id, now = Date.now();
    function draw(info) {
-    if (!info || cardEl.card_data !== d) return;
+    if (!info || cardEl.card_data !== d || !get('cards_seasons',true)) return;
     var view = cardEl.querySelector('.card__view'); if (!view) return;
     if (view.querySelector('.sp-season')) return;
     var el = document.createElement('div');
@@ -1330,6 +1388,7 @@
     if (ch.spOldColor !== undefined) { ch.style.color = ch.spOldColor; delete ch.spOldColor; }
    });
    if (get('cards_seasons', true)) qa(document, '.card:not([data-sp-season])').forEach(seasonBadge);
+   else $('.card[data-sp-season]').removeAttr('data-sp-season').find('.sp-season').remove();
   }
   if (window.MutationObserver) {
    var obs = new MutationObserver(function () { try { enhanceCards(); } catch (e) {} });
@@ -1544,7 +1603,7 @@
    });
   }
   registerSetting({component:'superplugin', param:{name:'sp_cards_cub', type:'trigger', default:true},
-   field:{name:'Рейтинг CUB в карточке', description:'Байесовский рейтинг из реакций'}});
+   field:{name:'Оценка CUB в списке по звезде', description:'Рассчитывать по реакциям, если есть хотя бы 20 голосов'}});
   registerSetting({component:'superplugin', param:{name:'sp_cards_color', type:'trigger', default:true},
    field:{name:'Цветные рейтинги', description:'Красить цифры рейтинга на карточках'},
    onChange:function () { try { enhanceCards(); } catch (e) {} }});
@@ -1620,7 +1679,7 @@
     }});
   }
   registerSetting({component:'superplugin',param:{name:'sp_one_video',type:'trigger',default:true},
-   field:{name:'Сразу открыть единственный видеофайл'}});
+   field:{name:'Сразу запустить видео, если в торренте оно одно',description:'Пропустить выбор файла. Если видео несколько, откроется список.'}});
   registerSetting({component:'superplugin',param:{name:'parse_in_search',type:'trigger',default:false},
    field:{name:'Торренты в общем поиске',description:'Штатный поиск Lampa. Нужен TorrServer или Android.'}});
   function applyParser(id) {
@@ -1730,7 +1789,7 @@
   registerSetting({component:'superplugin', param:{name:'sp_ts_preload', type:'trigger', default:true},
    field:{name:'Предзагрузка TorrServer', description:'Окно с буфером и скоростью перед стартом'}});
   registerSetting({component:'superplugin', param:{name:'sp_torr_color', type:'trigger', default:true},
-   field:{name:'Цветные бейджи торрентов', description:'Звук, раздающие и размер файла'},
+   field:{name:'Цветные бейджи торрентов', description:'Звук и количество раздающих'},
    onChange: function (v) { $('body').toggleClass('sp-torr-color', !!v); }});
   registerSetting({component:'superplugin', param:{name:'sp_torr_hidebd', type:'trigger', default:false},
    field:{name:'Скрывать Blu-Ray диски', description:'Убирает BluRay/BDRemux/BDRip из списка'}});
@@ -1830,7 +1889,7 @@
   var scroll = new Lampa.Scroll({mask: true, over: true});
   scroll.height();
   var head = $('<div class="sp-phead">' +
-   '<div class="sp-muted">' + (object.type === 'tv' ? 'Сериалы' : 'Фильмы') + (object.answers && object.answers.query ? ' · по описанию' : object.answers ? ' · по вашим ответам' : ' · случайный подбор') + '</div></div>');
+   '<div class="items-line__title">' + (object.type === 'tv' ? 'Сериалы' : 'Фильмы') + (object.answers && object.answers.query ? ' · по описанию' : object.answers ? ' · по вашим ответам' : ' · случайный подбор') + '</div></div>');
    $('<div class="sp-hint">').text('Зажми постер, чтобы оценить '+(object.type === 'tv' ? 'сериал' : 'фильм')+'. Стрелка заменит один вариант, «'+(object.answers ? 'Ещё варианты' : 'Не удивил')+'» — все.').appendTo(head);
    var foot = $('<div class="sp-foot" aria-hidden="true">');
    var resizeTimer;
@@ -1946,15 +2005,18 @@
   }
   function paint(item, m) {
    item.removeClass('hide');
-   var card = item.find('.sp-pcard'), v = Number(m.vote_average) || 0;
+   var card = item.find('.sp-pcard'), v = coverRating(m);
    card[0].card_data = m;
    item.find('.sp-refresh').attr('aria-label','Заменить вариант — ' + (m.title || m.name || ''));
    card.removeClass('card--loaded').removeAttr('data-sp-season').find('.sp-season').remove();
    card.find('.card__title').text(m.title || m.name || '').attr('title',m.title || m.name || '');
    card.find('.card__age').text(String(m.release_date || m.first_air_date || '').slice(0, 4));
    if (v && !card.find('.card__vote').length) card.find('.card__view').append('<div class="card__vote"></div>');
-   card.find('.card__vote').toggleClass('hide', !v).text(v ? v.toFixed(1) : '').css('color', get('cards_color', true) ?
-    (v >= 8 ? '#33cc33' : v >= 6 ? '#3399ff' : v > 3 ? '#ff9933' : '#ff3333') : '');
+   card.find('.card__vote').toggleClass('hide', !v).text(v).css('color', get('cards_color', true) ?
+    palette(get('tint_home','classic'))[v >= 8 ? 0 : v >= 6 ? 1 : v > 3 ? 2 : 3] : '');
+   card.find('.card__quality').remove();
+   if ((m.quality || m.release_quality) && !m.original_name && S.field('card_quality'))
+    $('<div class="card__quality"><div></div></div>').appendTo(card.find('.card__view')).children().text(m.quality || m.release_quality);
    var img = card.find('.card__img')[0];
    if (img) {
     img.onload = function () { card.addClass('card--loaded'); };
@@ -2230,12 +2292,12 @@
   registerSetting({component:'superplugin', param:{name:'sp_discover_on', type:'trigger', default:true},
    field:{name:'Что посмотреть', description:'Кнопка в шапке, пункт меню и кнопка ниже'}});
   registerSetting({component:'superplugin', param:{name:'sp_discover_open', type:'button'},
-   field:{name:'Открыть подборщик', description:'Удиви меня или Давай уточним'},
+   field:{name:'Открыть подбор', description:'Случайный выбор, по описанию или по вашим ответам'},
    onChange: function () { openPicker('settings_component'); }});
   registerSetting({component:'superplugin',param:{name:'sp_ai_on',type:'trigger',default:true},
    field:{name:'Умный подбор',description:'Учитывать историю, жанры и оценки в режиме «Давай уточним»'}});
   registerSetting({component:'superplugin', param:{name:'sp_journal', type:'button'},
-   field:{name:'Журнал оценок', description:'Оценки из обоих режимов подбора'},
+   field:{name:'Журнал оценок', description:'Ваши оценки во всех режимах подбора'},
    onChange: openJournal});
   registerSetting({component:'superplugin', param:{name:'sp_github', type:'button'},
    field:{name:'GitHub проекта', description:'Ссылка на репозиторий суперплагина'},
@@ -2258,8 +2320,7 @@
   styleOptions();
   [['hide_np','Убрать NUMParser из бокового меню','При включённой кнопке источника в шапке'],
    ['plain_ui','Убрать новогоднее оформление','После перезапуска'],
-   ['no_shots','Отключить Shots','После перезапуска, если расширение загружается позже'],
-   ['hide_seen','Скрывать просмотренное в каталоге','По отметкам «Видел» из журнала подбора']].forEach(function (it) {
+   ['no_shots','Отключить Shots','После перезапуска, если расширение загружается позже']].forEach(function (it) {
    registerSetting({component:'superplugin',param:{name:'sp_'+it[0],type:'trigger',default:false},
     field:{name:it[1],description:it[2]},onChange:styleOptions});
   });
@@ -2282,30 +2343,40 @@
       Lampa.Noty.show(item.n ? 'Таймер на '+item.n+' мин' : 'Таймер отменён');
      },onBack:function () { Lampa.Controller.toggle('settings_component'); }});
    }});
-  registerSetting({component:'superplugin',param:{name:'sp_optional',type:'button'},field:{name:'Дополнительные расширения',description:'Cardify, LNUM, дорожки и настройки TorrServer'},
+  function toggleExtension(ext) {
+   var inst = findInstalled(ext), disable = inst && inst.status;
+   var address = inst ? inst.url : ext.url;
+   var message = disable ? 'Выключить '+ext.name+' после перезапуска?' :
+    'Включить '+ext.name+' после перезапуска? Lampa будет загружать сторонний код с '+address;
+   confirmAction(message,disable ? 'Выключить' : 'Включить',function () {
+    var result;
+    if (disable) {
+     var list = pluginsList();
+     list.forEach(function (p) { if (p && p.url === address) p.status = 0; });
+     result = savePlugins(list,'disabled');
+    } else result = ensurePlugin(ext);
+    Lampa.Noty.show(result === 'failed' ? 'Не удалось сохранить' : 'Перезапустите Lampa');
+   });
+  }
+  var cardify = {name:'Cardify',url:'https://cub.red/plugin/cardify',
+   mirrors:['https://bylampa.github.io/cardify.js','https://cub.best/plugin/cardify','https://cub.black/plugin/cardify']};
+  registerSetting({component:'superplugin',param:{name:'sp_cardify',type:'button'},
+   field:{name:'Оформление карточки · Cardify',description:'Включить или выключить после перезапуска. Для версии CUB нужны режим ТВ и CUB Premium.'},
+   onChange:function () { toggleExtension(cardify); }});
+  registerSetting({component:'superplugin',param:{name:'sp_optional',type:'button'},
+   field:{name:'Дополнительные расширения',description:'LNUM, дорожки, настройки TorrServer и коррекция сезонов'},
    onChange:function () {
     var opts = [
-     ['Cardify','https://cub.red/plugin/cardify'],
      ['LNUM','https://levende.github.io/lampa-plugins/lnum.js'],
      ['Выбор дорожек','https://lampame.github.io/main/tracks.js'],
      ['Настройки TorrServer','https://lampaplugins.github.io/store/pavelpikta/torrserver-settings.js'],
      ['Коррекция сезонов','https://ipavlin98.github.io/lmp-plugins/season-fix.js']
     ];
     Lampa.Select.show({title:'Сторонние расширения',items:opts.map(function (entry) {
-     var ext = {name:entry[0],url:entry[1],mirrors:entry[0]==='Cardify' ? ['https://cub.best/plugin/cardify','https://cub.black/plugin/cardify'] : []};
-     var inst = findInstalled(ext);
-     return {title:entry[0],subtitle:(inst && inst.status ? 'Выключить' : 'Включить')+' · '+entry[1],ext:ext};
-    }),onSelect:function (a) {
-     var inst = findInstalled(a.ext), disable = inst && inst.status;
-     confirmAction(disable ? 'Выключить '+a.title+' после перезапуска?' : 'Загружать сторонний код при запуске Lampa? '+a.ext.url,disable ? 'Выключить' : 'Включить',function () {
-      var list = pluginsList(), result;
-      if (disable) {
-       list.forEach(function (p) { if (p.url === inst.url) p.status = 0; });
-       result = savePlugins(list,'disabled');
-      } else result = ensurePlugin(a.ext);
-      Lampa.Noty.show(result === 'failed' ? 'Не удалось сохранить' : 'Перезапустите Lampa');
-     });
-    },onBack:function () { Lampa.Controller.toggle('settings_component'); }});
+     var ext = {name:entry[0],url:entry[1]}, inst = findInstalled(ext);
+     return {title:entry[0],subtitle:(inst && inst.status ? 'Выключить' : 'Включить')+' · '+ext.url,ext:ext};
+    }),onSelect:function (a) { toggleExtension(a.ext); },
+    onBack:function () { Lampa.Controller.toggle('settings_component'); }});
    }});
   function refocus(el) { try { var $kb = $(el), $inp = $kb.find('.simple-keyboard-input').first();
    Lampa.Controller.collectionSet($kb);
@@ -2586,16 +2657,16 @@
    field.component = id;
    api.addParam(field);
   }
-  title(root, 'Суперплагин 3.1');
+  title(root, 'Суперплагин 4.0');
   add(root, 'wizard');
   var groups = [
-   ['ui','Интерфейс','header_open hide_np sleep plain_ui no_shots hide_seen nomic normalize'],
-   ['home','Главная','cards_color tint_home home_base home_ru home_stream home_dorama'],
-   ['picker','Подбор','discover_on ai_on discover_open journal'],
-   ['film','Карточка фильма и сериала','card_vis_btn button_order_btn play_btn more_btn card_react_click trailer cards_cub cards_seasons'],
+   ['ui','Интерфейс','header_open cardify hide_np plain_ui no_shots nomic normalize sleep'],
+   ['home','Главная','hide_seen cards_color tint_home cards_seasons home_base home_ru home_stream home_dorama'],
+   ['picker','Подбор','discover_on discover_open ai_on journal'],
+   ['film','Карточка фильма и сериала','card_vis_btn button_order_btn play_btn more_btn card_react_click trailer cards_cub'],
    ['reviews','Комментарии Rezka','rezka_on rezka_status rezka_menu'],
    ['torrent','Торренты','torrents_use parsers_btn dual parse_in_search one_video ts_preload torr_color tint_torrent torr_hidebd'],
-   ['plugins','Расширения','optional check ext_btn order_btn season_clean mods_clean'],
+   ['plugins','Расширения','ext_btn optional order_btn check season_clean mods_clean'],
    ['modules','Модули',MODULES.map(function (m) { return 'mod_' + m.id; }).join(' ') + ' lgbt_flag'],
    ['history','История просмотра','history_on history_list history_export history_import history_restore'],
    ['data','Диагностика и данные','diagnose export export_full import restore github']
@@ -2638,7 +2709,7 @@
    ['export','Экспорт настроек','Скачать настройки и журнал оценок в JSON',exportConfig],
    ['export_full','Экспорт с интерфейсом Lampa','Оформление, карточки и стандартные пункты русского меню',function () { exportConfig(true); }],
    ['import','Импорт настроек','Выбрать файл JSON и перезапустить Lampa',importConfig],
-   ['season_clean','Очистить кеш значков сезонов','Только seasonBadgeCache, после подтверждения',function () { clearSeasonCache(); }],
+   ['season_clean','Очистить кеш значков сезонов','Кеш стороннего расширения seasonBadgeCache. История сохранится',function () { clearSeasonCache(); }],
    ['mods_clean',"Очистить кеш MODS's",'Удалить временные данные после подтверждения',cleanMods]
   ].forEach(function (item) {
    registerSetting({component:'superplugin', param:{name:'sp_' + item[0], type:'button'},
@@ -2684,7 +2755,7 @@
       (xhr.status ? 'HTTP ' + xhr.status : 'Нет ответа с устройства'));
     }}));
   }
-  row('SuperPlugin 3.1', 'Lampa ' + ((Lampa.Manifest || {}).app_version || 'версия неизвестна'));
+  row('SuperPlugin 4.0', 'Lampa ' + ((Lampa.Manifest || {}).app_version || 'версия неизвестна'));
   var keys = Object.keys(localStorage), used = 0, mods = 0;
   keys.forEach(function (k) {
    var size = 2 * (k.length + (localStorage.getItem(k) || '').length);
@@ -3015,6 +3086,6 @@
  }
  if (window.appready) boot();
  else Lampa.Listener.follow('app', function (e) { if (e.type === 'ready') boot(); });
- window.SuperPlugin = {version:'3.1', author:'magikarpus', wizard:function(){ wizard(0); },
+ window.SuperPlugin = {version:'4.0', author:'magikarpus', wizard:function(){ wizard(0); },
   catalog:CATALOG, ensure:ensurePlugin, picker:function(){ if (discoverModule) discoverModule.openPicker('content'); }};
 })();
