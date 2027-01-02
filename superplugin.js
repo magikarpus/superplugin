@@ -1,4 +1,4 @@
-/* SuperPlugin v4.2 — единый плагин Lampa. Автор: magikarpus.
+/* SuperPlugin v4.3 — единый плагин Lampa. Автор: magikarpus.
    Основано на: head_source (magikarpus), head_filter (@and7ey), no-mic (@pavelpikta),
    notrailer (llpp.in), etor/lgbt (CUB), cub-rating (@rootu), seasons/vote_colour/dorama/tmdb_mod (tvigl),
    rezka comments (@BDV_Burik), ts-preload (@rootu), pubtorr (LME), surs (Roman V),
@@ -8,7 +8,7 @@
  'use strict';
  if (window.__superplugin) return;
  window.__superplugin = true;
- var VERSION = '4.2';
+ var VERSION = '4.3';
  var S = Lampa.Storage, NS = 'sp_';
  function get(k, d) { var v = S.get(NS + k, d); return v === '' && (d === null || d === false) ? d : v; }
  function set(k, v) { try { S.set(NS + k, v); } catch (e) { console.warn('[sp] storage:', k, e); } }
@@ -215,6 +215,13 @@
   ".sp-framed .sp-scene img{object-position:center 20%}" +
   ".sp-framed .sp-scene:after{background:linear-gradient(0deg,#101216,rgba(12,16,21,.55) 25%,transparent 64%)}" +
   "}";
+ CSS += '.full-start-new.sp-panorama .full-start-new__body{display:flex;align-items:flex-end;min-height:60vh;padding:2em 3% 1.6em;box-sizing:border-box}' +
+  '.full-start-new.sp-panorama .full-start-new__left{display:none}' +
+  '.full-start-new.sp-panorama .full-start-new__right{width:100%;max-width:100%;min-width:0}' +
+  '.full-start-new.sp-panorama .full-start-new__title{max-width:24em;overflow-wrap:anywhere;text-shadow:0 2px 8px #0008}' +
+  '.sp-panorama .sp-scene img{object-position:center 25%}' +
+  '.sp-panorama .sp-scene:after{background:linear-gradient(0deg,#101216 0%,rgba(12,16,21,.85) 32%,rgba(12,16,21,.08) 95%)}' +
+  '@media(max-width:580px){.full-start-new.sp-panorama .full-start-new__body{min-height:48vh;padding:10em 1em 1em;flex-direction:column;justify-content:flex-end;align-items:stretch}}';
  CSS += '.sp-layout:not(.sp-classic) .full-start-new__head>span{display:inline!important;margin:0!important;padding:0!important}' +
   '.sp-layout:not(.sp-classic) .full-start-new__head>span:before,.sp-layout:not(.sp-classic) .full-start-new__head>span:after{content:none!important}' +
   '.cardify.sp-layout:not(.sp-classic) .full-start-new__head{display:block!important;white-space:normal!important;line-height:1.4;height:auto;margin:.45em 0 .18em}' +
@@ -268,9 +275,6 @@
   set('migrated', true);
  }
  var integrations = [
-  {group:'ui',id:'fluidity',name:'Интерфейс телефона · Fluidity',url:'https://werpenart.github.io/Fluidity/fluidity.js',descr:'Мобильная навигация, главная и карточки. После перезапуска открой Настройки → Fluidity.'},
-  {group:'cards',id:'cardify',name:'Оформление карточки · Cardify',url:'https://cub.red/plugin/cardify',
-   mirrors:['https://bylampa.github.io/cardify.js','https://cub.best/plugin/cardify','https://cub.black/plugin/cardify'],descr:'Для режима ТВ с CUB Premium. На телефоне используй Fluidity.'},
   {group:'cards',id:'season_fix',name:'Коррекция сезонов',url:'https://ipavlin98.github.io/lmp-plugins/season-fix.js'},
   {group:'torrents',id:'tracks',name:'Выбор дорожек',url:'https://lampame.github.io/main/tracks.js'},
   {group:'torrents',id:'ts_settings',name:'Настройки TorrServer',url:'https://lampaplugins.github.io/store/pavelpikta/torrserver-settings.js'}
@@ -278,14 +282,13 @@
  var CATALOG = [
   {id:'modss',group:'online',name:"MODS's",author:'@modss_group',url:'http://modss.tv',mirrors:['http://lampa.stream/modss','http://n.modss.tv'],badges:['free','vip','bot'],descr:'Озвучки и сезоны одним экраном, скип интро, пуши о сериях, ТВ+радио. VIP=4K.',def:'primary'},
   {id:'bwa',group:'online',name:'BWA RC',author:'@bwa',url:'https://bwa.ad/rc',mirrors:[],badges:['free'],descr:'Rezka, VideoCDN, HDVB, Filmix и др. Авто-зеркала.',def:'backup'},
-  {id:'online_mod',group:'online',name:'Онлайн Мод',author:'@t_anton',url:'https://nb557.github.io/plugins/online_mod.js',mirrors:['https://nb557.surge.sh/online_mod.js'],badges:['free','risk'],descr:'Lumex, HDrezka, FanSerials. Хаб помечает код: eval.',def:'off'},
+  {id:'amedia',group:'online',name:'Amedia',author:'@byskaz',url:'https://skaz.tv/amedia/a.js',mirrors:[],badges:['android'],descr:'Онлайн только для Android (apk 1.12.5+).',def:'off'},
   {id:'showy',group:'online',name:'Showy',author:'@showybot',url:'http://showwwy.com/m.js',mirrors:['http://showy.online/m.js'],badges:['free','bot','4k','unstable'],descr:'Кнопка Showy FREE. Условия просмотра зависят от сервиса.',def:'off'},
   {id:'z01',group:'online',name:'Z01',author:'@z01support',url:'http://z01.online/live',mirrors:[],badges:['free'],descr:'Фильмы и сериалы онлайн.',def:'off'},
   {id:'skaz_tv',group:'online',name:'Skaz TV & Online',author:'@helpiptv',url:'http://skaz.tv/tv.js',mirrors:['http://skaztv.online/tv.js'],badges:['free','tv'],descr:'1900+ каналов + онлайн 4K.',def:'off'},
   {id:'onlineskaz',group:'online',name:'Онлисказ 4K',author:'@helpiptv',url:'http://skaz.tv/onlines.js',mirrors:[],badges:['free','4k'],descr:'Онлайн 4K без ТВ.',def:'off'},
   {id:'netfix',group:'online',name:'NetFix',author:'@netfix_party',url:'https://netfix.cc/netfix.js',mirrors:[],badges:['free'],descr:'Кино и сериалы, высокое качество.',def:'off'},
   {id:'filmix',group:'online',name:'Filmix',author:'@filmix',url:'https://lampaplugins.github.io/store/fx.js',mirrors:[],badges:['account'],descr:'Каталог Filmix, нужен аккаунт.',def:'off'},
-  {id:'amedia',group:'online',name:'Amedia',author:'@byskaz',url:'https://skaz.tv/amedia/a.js',mirrors:[],badges:['android'],descr:'Онлайн только для Android (apk 1.12.5+).',def:'off'},
   {id:'stream',group:'online',name:'Онлайн Stream',author:'',url:'http://arkmv.ru/vod',mirrors:[],badges:['free'],descr:'Онлайн-просмотр, резерв.',def:'off'},
   {id:'np',group:'source',name:'NUMParser',author:'igorek1986',url:'https://igorek1986.github.io/lampa-plugins/np.js',mirrors:[],badges:['account'],descr:'Альтернативный каталог: непросмотренное, таймкоды на сервере, MyShows, аниме, 4K. Включайте отдельно.',def:'off'},
   {id:'surs',group:'home',name:'SURS',author:'Roman V (aviamovie)',url:'https://aviamovie.github.io/surs.js',mirrors:[],badges:['free'],descr:'Подборки на главной по жанрам, стримингам и сборам.',def:'on'},
@@ -299,7 +302,7 @@
  var notes = {
   modss:'Хаб предупреждает об HTTP и eval. Доступность не подтверждена.',
   bwa:'Хаб отмечает обфускацию.', showy:'HTTP. В веб-версии HTTPS загрузка может блокироваться.',
-  online_mod:'Риск по оценке хаба (eval, stealer).',np:'Риск по оценке хаба (stealer).',
+  np:'Риск по оценке хаба (stealer).',
   iptv:'В Lampa 3.5.8 канал на главной регистрируется без имени и заголовка.',
   z01:'Загрузчик HTTP.',skaz_tv:'HTTP. В проверенной версии кнопка не появилась.',
   onlineskaz:'Хаб отмечает HTTP, eval и загрузчик.',netfix:'Хаб отмечает обфускацию.',
@@ -388,7 +391,7 @@
  ];
  STEPS.forEach(function (step) {
   integrations.forEach(function (ext) {
-   if (step.id === ext.group) step.items.push({id:ext.id,name:ext.name,descr:(ext.descr || '')+' · '+ext.url});
+   if (step.id === ext.group) step.items.push({id:ext.id,name:ext.name,url:ext.url});
   });
  });
  function canAmedia() {
@@ -448,7 +451,12 @@
   var items = raw.map(function (it) {
    return {
     title: it.name || it.t,
-    subtitle: (it.author ? 'Автор: ' + it.author + ' · ' : '') + (it.descr || '') + (notes[it.id] ? ' ' + notes[it.id] : ''),
+    subtitle: it.id === 'amedia' && !canAmedia() ? 'Нужна Lampa для Android 1.12.5+' :
+     it.id === 'np' ? 'Предупреждение о возможной краже данных' :
+     it.id === 'modss' ? 'Незащищённое подключение и выполнение кода' :
+     it.id === 'bwa' || it.id === 'amedia' ? 'Код расширения скрыт' :
+     it.url && /^http:/.test(it.url) ? 'Незащищённое подключение' :
+     st.id === 'tv' && it.descr ? 'Нужен IPTV от CUB' : '',
     checkbox: !!st.multi, checked: defChecked(it, st), value: it.v || it.id
    };
   });
@@ -2936,10 +2944,10 @@
    ['data','Данные и диагностика']
   ];
   var sections = {
-   appearance:[['Общий вид','look_style look_motion'],['Панели','look_header look_mobile fluidity look_dice'],['Главная и обложки','look_corners look_rating look_quality'],['Фильмы и сериалы','look_layout look_background'],['Сброс','look_reset']],
+   appearance:[['Общий вид','look_style look_motion'],['Панели','look_header look_mobile look_dice'],['Главная и обложки','look_corners look_rating look_quality'],['Сброс','look_reset']],
    ui:[['Быстрый доступ','header_open sleep'],['Меню и ввод','order_btn hide_np nomic'],['Внешний вид','plain_ui no_shots normalize']],
    home:[['Подборки','home_base home_ru home_stream home_dorama'],['Обложки','hide_seen cards_seasons cards_color tint_home'],['Фильтры','lgbt_flag']],
-   film:[['Вид и оценки','card_vis_btn cardify season_fix cards_cub card_react_click'],['Кнопки','button_order_btn play_btn more_btn trailer'],['Комментарии Rezka','rezka_on rezka_menu rezka_status']],
+   film:[['Оформление','look_layout look_background'],['Вид и оценки','card_vis_btn season_fix cards_cub card_react_click'],['Кнопки','button_order_btn play_btn more_btn trailer'],['Комментарии Rezka','rezka_on rezka_menu rezka_status']],
    history:[['Просмотры','history_list history_on'],['Резервные копии','history_export history_import history_restore']],
    torrent:[['Поиск','torrents_use parsers_btn dual parse_in_search'],['Список раздач','torr_hidebd torr_color tint_torrent'],['Воспроизведение','one_video ts_preload tracks ts_settings']],
    data:[['Поддержка','diagnose github'],['Резервные копии','export export_full import restore'],['Очистка кеша','season_clean mods_clean']]
@@ -2974,8 +2982,6 @@
    var address = inst ? inst.url : ext.url;
    var message = disable ? 'Выключить '+ext.name+' после перезапуска?' :
     'Включить '+ext.name+' после перезапуска? Lampa будет загружать сторонний код с '+address;
-   if (ext.id === 'cardify' && !disable && Lampa.Platform && typeof Lampa.Platform.screen === 'function' && !Lampa.Platform.screen('tv'))
-    message = 'Сейчас Lampa в мобильном режиме. Cardify меняет карточку только в режиме ТВ. '+message;
    confirmAction(message,disable ? 'Выключить' : 'Включить',function () {
     var result;
     if (disable) {
@@ -3490,18 +3496,18 @@
    input.click();
   });
  }
- /* Оформление. Выбор стиля задаёт только значения «По стилю». */
+ /* Оформление. Выбор стиля задаёт только значения автоматических параметров. */
  var lookOptions = {
   style:['Стиль интерфейса',{super:'SuperPlugin',classic:'Классический',cinema:'Кинематографический'},'Классический сохраняет заголовок Lampa. Кинематографический использует широкий кадр. Откройте фильм заново после смены стиля.'],
-  background:['Фон фильма и сериала',{auto:'По стилю',native:'Как в Lampa',still:'Широкий кадр',slides:'Слайд-шоу',video:'Трейлер без звука'},'Слайд-шоу использует кадры TMDB. Трейлер загружается с YouTube. Если материала нет, останется кадр.'],
-  layout:['Расположение информации',{auto:'По стилю',poster:'Рядом с постером',wide:'На фоне кадра'},'На телефоне информация остаётся под обложкой. Внешняя тема Cardify управляет своей раскладкой.'],
-  corners:['Углы обложек',{auto:'По стилю',square:'Прямые',soft:'Скруглённые',round:'Круглее'}],
-  rating:['Рейтинг на обложках',{auto:'По стилю',hide:'Скрыть'},'Цвета оценок и значки сезонов настраиваются в разделе «Главная и каталог».'],
-  quality:['Качество на обложках',{auto:'По стилю',show:'Показывать',hide:'Скрыть'},'Метка появится, если каталог передал качество.'],
-  header:['Фон верхней панели',{auto:'По стилю',plain:'Как в Lampa',clear:'Прозрачный',dark:'Затемнённый'}],
-  dice:['Кубик в шапке',{auto:'По стилю',first:'Перед поиском',last:'После остальных кнопок'},'Видимость кубика меняется в разделе «Подбор».'],
-  mobile:['Нижняя панель телефона',{auto:'По стилю',native:'Как в Lampa',dock:'С кнопкой подбора'},'Крупные зоны касания. Кнопка подбора доступна, когда включён подбор.'],
-  motion:['Движение и нагрузка',{auto:'По стилю',calm:'Без автосмены',smooth:'Плавно',lite:'Лёгкий режим'},'Лёгкий режим отключает фоновые видео, слайд-шоу и эффекты оформления.']
+  background:['Фон фильма и сериала',{auto:'Как в выбранном стиле интерфейса',native:'Как в Lampa',still:'Широкий кадр',slides:'Слайд-шоу',video:'Трейлер без звука'},'Слайд-шоу использует кадры TMDB. Трейлер загружается с YouTube. Если материала нет, останется кадр.'],
+  layout:['Вид карточки',{auto:'Как в выбранном стиле интерфейса',poster:'Рядом с постером',wide:'На фоне кадра',panorama:'Панорама'},'Панорама показывает название и кнопки внизу большого кадра. После смены вида открой фильм или сериал заново.'],
+  corners:['Углы обложек',{auto:'Как в выбранном стиле интерфейса',square:'Прямые',soft:'Скруглённые',round:'Круглее'}],
+  rating:['Рейтинг на обложках',{auto:'Как в выбранном стиле интерфейса',hide:'Скрыть'},'Цвета оценок и значки сезонов настраиваются в разделе «Главная и каталог».'],
+  quality:['Качество на обложках',{auto:'Как в выбранном стиле интерфейса',show:'Показывать',hide:'Скрыть'},'Метка появится, если каталог передал качество.'],
+  header:['Фон верхней панели',{auto:'Как в выбранном стиле интерфейса',plain:'Как в Lampa',clear:'Прозрачный',dark:'Затемнённый'}],
+  dice:['Кубик в шапке',{auto:'Как в выбранном стиле интерфейса',first:'Перед поиском',last:'После остальных кнопок'},'Видимость кубика меняется в разделе «Подбор».'],
+  mobile:['Нижняя панель телефона',{auto:'Как в выбранном стиле интерфейса',native:'Как в Lampa',dock:'С кнопкой подбора'},'Крупные зоны касания. Кнопка подбора доступна, когда включён подбор.'],
+  motion:['Движение и нагрузка',{auto:'Как в выбранном стиле интерфейса',calm:'Без автосмены',smooth:'Плавно',lite:'Лёгкий режим'},'Лёгкий режим отключает фоновые видео, слайд-шоу и эффекты оформления.']
  };
  function lookValue(key) {
   var values = lookOptions[key][1], fallback = key === 'style' ? 'super' : 'auto';
@@ -3534,7 +3540,7 @@
     } else if (dice.next('.head__action').length) dice.parent().append(dice);
    }
    var nav = $('.navigation-bar__body').first(), item = nav.find('.sp-dock-picker');
-   var dock = lookValue('mobile')==='dock' && !root.hasClass('mobui');
+   var dock = lookValue('mobile')==='dock';
    root.toggleClass('sp-dock',dock);
    if (!dock || !get('mod_discover',true) || !get('discover_on',true) || !discoverModule) item.remove();
    else if (nav.length && !item.length) {
@@ -3554,10 +3560,12 @@
   }
   function backdrop(scope, data) {
    var start=scope.find('.full-start-new').not('.cardify').first(), m=data && data.movie;
-   if (!start.length || !m || m.adult || root.hasClass('mobui') || root.hasClass('card--no-cover')) return;
-   var mode=lookValue('background'), wide=lookValue('layout')==='wide';
+   if (!start.length || !m || m.adult || root.hasClass('card--no-cover')) return;
+   var layout=lookValue('layout'), panorama=layout==='panorama';
+   var mode=lookValue('background'), wide=layout==='wide' || panorama;
+   if (panorama && get('look_background','auto')==='auto') mode='still';
    if (mode==='native' && !wide) return;
-   if (mode==='native') {start.addClass('sp-wide');return;}
+   if (mode==='native') {start.addClass('sp-wide').toggleClass('sp-panorama',panorama);return;}
    var layer=$('<div class="sp-scene" aria-hidden="true"></div>').prependTo(start);
    var paths=[], i=0, next, key;
    function add(path) {
@@ -3575,7 +3583,7 @@
      layer.children('img').remove();
      layer.prepend(this);
      scope.addClass('sp-canvas');
-     start.addClass('sp-framed').toggleClass('sp-wide',wide);
+     start.addClass('sp-framed').toggleClass('sp-wide',wide).toggleClass('sp-panorama',panorama);
      next=null;
     }).one('error',function () {next=null;});
     next.attr('src',Lampa.Api.img(path,lookValue('motion')==='lite'?'w780':'w1280'));
@@ -3646,7 +3654,7 @@
    if (active && active.spLookScope) {
     var old=active.spLookScope;
     old.removeClass('sp-canvas').find('.sp-scene').remove();
-    old.find('.sp-framed,.sp-wide').removeClass('sp-framed sp-wide');
+    old.find('.sp-framed,.sp-wide,.sp-panorama').removeClass('sp-framed sp-wide sp-panorama');
    }
    active=null;
   }
