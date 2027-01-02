@@ -3232,6 +3232,70 @@
     if ((Lampa.Activity.active() || {}).activity === e.object.activity) attach(e);
    },120);
   });
+  // Не открываем модальное окно Torrent.open по устаревшему хешу.
+  // У Torserver.files ответ без file_stats может не вызвать ни один callback.
+  function resumeTorrent(r,m,activity,btn,fallback) {
+   var ts = Lampa.Torserver, p = profile(), done = false, timer;
+   if (!ts || !ts.files || !ts.stream || !ts.ip || !ts.ip()) return fallback('TorrServer не настроен');
+   var label = btn.find('span').first(), original = label.text();
+   label.text('Проверяем файл…');
+   function finish(file,reason,files) {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    btn.removeData('spCancelCheck');
+    label.text(original);
+    if (!reason && !file) return;
+    if (!document.body.contains(btn[0]) || $('body').hasClass('player--viewing')) return;
+    if (p !== profile() || !get('history_on',true) || (Lampa.Activity.active() || {}).activity !== activity) return;
+    if (!file) return fallback(reason);
+    try {
+     var data = {card:m, title:r.title, first_title:r.title,
+      id:file.id, path:file.path, torrent_hash:r.hash, season:r.season, episode:r.episode,
+      url:ts.stream(file.path,r.hash,file.id)};
+     if (!data.url) return fallback('Не удалось получить ссылку на файл');
+     if (ts.toPlayUrl) data.url = ts.toPlayUrl(data.url);
+     var playlist = [];
+     if (ts.parse && ts.clearFileName) {
+      try {
+       var videos = ts.clearFileName(files.filter(function (f) {
+        return f && f.id != null && typeof f.path === 'string' &&
+         (+f.id === r.file || /\.(mkv|mp4|avi|mov|webm|m4v|ts|m2ts|wmv)$/i.test(f.path));
+       }));
+       videos.sort(function (a,b) { return +a.id - +b.id; });
+       videos.forEach(function (f) {
+        var info = ts.parse({movie:m,files:videos,filename:f.path_human,path:f.path});
+        var entry = +f.id === r.file ? data : {card:m,first_title:r.title,id:f.id,path:f.path,
+         torrent_hash:r.hash,season:info.season,episode:info.episode,url:ts.stream(f.path,r.hash,f.id)};
+        entry.title = String(f.path_human || r.title).replace(/<[^>]*>/g,'');
+        if (info.hash && Lampa.Timeline && Lampa.Timeline.view) entry.timeline = Lampa.Timeline.view(info.hash);
+        playlist.push($.extend({},entry));
+       });
+      } catch (ignored) { playlist = []; }
+     }
+     seek(r,data,false);
+     if (playlist.length) data.playlist = playlist;
+     resume = {row:r,profile:p,until:Date.now()+180000};
+     Lampa.Player.play(data);
+     if (playlist.length && Lampa.Player.playlist) Lampa.Player.playlist(playlist);
+    } catch (err) {
+     resume = null;
+     return fallback('Не удалось запустить файл');
+    }
+   }
+   btn.data('spCancelCheck',function () { finish(); });
+   timer = setTimeout(function () { finish(null,'TorrServer не вернул файл за 6 секунд'); },6000);
+   try {
+    ts.files(r.hash,function (response) {
+     if (done) return;
+     var files = response && response.file_stats;
+     var file = Array.isArray(files) && files.filter(function (f) {
+      return f && f.id != null && +f.id === r.file && typeof f.path === 'string' && f.path;
+     })[0];
+     finish(file,'Сохранённого файла больше нет в раздаче',files);
+    },function () { finish(null,'Раздача недоступна в TorrServer'); });
+   } catch (err) { finish(null,'Не удалось проверить раздачу'); }
+  }
   function attach(e) {
    var m = e.data.movie, id = identity(m), p = profile(), body = e.object.activity.render();
    var row = body.find('.full-start-new__buttons').first();
@@ -3253,31 +3317,39 @@
       $('<span>').text('Продолжить · '+Math.floor(r.time/60)+' мин'+(r.episode ? ' · '+r.season+'×'+r.episode : '')).appendTo(btn);
       btn.on('hover:enter',function () {
        if (profile() !== p || !get('history_on',true)) return;
-       resume = {row:r,profile:p,until:Date.now()+90000};
-       if (r.hash && Lampa.Torrent && typeof Lampa.Torrent.open === 'function' && Lampa.Torserver &&
-           typeof Lampa.Torserver.ip === 'function' && Lampa.Torserver.ip()) {
-        try { return Lampa.Torrent.open(r.hash,m); }
-        catch (err) { resume = {row:r,profile:p,until:Date.now()+90000}; }
-       }
-       var choices = body.find(sourceSelector).not('.hide,.disabled,[disabled],[aria-disabled=true],.view--trailer').filter(function () {
-        return this.style.display !== 'none' && $(this).data('spSource') !== 'trailer';
-       });
-       var target = choices.filter(function () { return r.action && $(this).data('spSource') === r.action; });
-       if (target.length !== 1 && choices.length === 1) target = choices;
-       if (target.length === 1) {
+       var cancel = btn.data('spCancelCheck');
+       if (cancel) { cancel(); return Lampa.Noty.show('Проверка отменена'); }
+       resume = null;
+       function launch(target) {
+        if (profile() !== p || (Lampa.Activity.active() || {}).activity !== e.object.activity) return;
         var key = target.data('spSource') || '';
         remember(key);
-        if (!r.hash) resume.row = $.extend({},r,{action:key});
-        return target.trigger('hover:enter',[episodeContext(r)]);
+        var saved = key === 'torrent' || target.hasClass('view--torrent') ? r :
+         $.extend({},r,{action:key,hash:'',file:0});
+        resume = {row:saved,profile:p,until:Date.now()+90000};
+        target.trigger('hover:enter',[episodeContext(r)]);
        }
-       var play = row.find('.button--play').first();
-       if (!play.length || (play.hasClass('hide') && !choices.length)) {
-        resume = null;
-        return Lampa.Noty.show('Нет доступных источников для продолжения');
+       function choose(reason) {
+        var choices = body.find(sourceSelector).not('.hide,.disabled,[disabled],[aria-disabled=true],.view--trailer').filter(function () {
+         return this.style.display !== 'none' && $(this).data('spSource') !== 'trailer';
+        });
+        var target = choices.filter(function () { return r.action && $(this).data('spSource') === r.action; });
+        if (!reason && target.length === 1) return launch(target);
+        if (!reason && choices.length === 1) return launch(choices);
+        var items = [];
+        choices.each(function () {
+         var el = $(this);
+         items.push({title:esc(el.text().trim() || 'Источник '+(items.length+1)),el:el});
+        });
+        var play = row.find('.button--play').not('.hide,.disabled').first();
+        if (!items.length && play.length) items.push({title:'Смотреть через Lampa',el:play});
+        if (!items.length) return Lampa.Noty.show(reason || 'Нет доступных источников');
+        function back() { Lampa.Controller.toggle('content'); }
+        Lampa.Select.show({title:reason || 'Выберите источник для продолжения',items:items,
+         onBack:back,onSelect:function (item) { back(); launch(item.el); }});
        }
-       if (!r.hash) resume.row = $.extend({},r,{action:''});
-       Lampa.Noty.show('Выберите источник для продолжения');
-       play.trigger('hover:enter',[episodeContext(r)]);
+       if (r.hash) resumeTorrent(r,m,e.object.activity,btn,choose);
+       else choose();
       }).prependTo(row);
       var start = row.closest('.full-start-new'), focus = start.find('.focus').first();
       if (focus.length && Lampa.Controller.enabled().name === 'full_start') {
