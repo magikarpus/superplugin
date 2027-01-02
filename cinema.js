@@ -114,6 +114,7 @@ function autoplay(on){
 }
 function render(){
  const [title,hint,body,scene]=steps[index];
+ $('#video').href=['setup','picker','panorama','series'][demo]+(phone?'-phone.mp4':'-TV.mp4');
  $('#heading').textContent=title;$('#hint').textContent=hint;
  $('#label').textContent='Тренировка · '+(phone?'Телефон':'ПК и ТВ')+' · '+(index+1)+' / '+steps.length;
  $('progress').value=(index+1)/steps.length;

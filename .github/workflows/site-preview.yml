@@ -86,16 +86,21 @@ jobs:
               // Run the real UI offline. Do not fetch media or third-party plugins.
               const app=await browser.newPage({locale:'ru-RU',serviceWorkers:'block'});
               await app.route('**/*',r=>new URL(r.request().url()).origin==='http://127.0.0.1:8123'?r.continue():r.abort());
+              await app.addInitScript(()=>localStorage.setItem('language','ru'));
               await app.goto('http://127.0.0.1:8123/lampa-test/');
               await app.waitForFunction(()=>window.Lampa&&Lampa.SettingsApi);
               await app.addScriptTag({path:'superplugin.js'});
-              await app.waitForTimeout(3200);
+              await app.waitForFunction(()=>window.appready,null,{timeout:45000});
+              await app.waitForTimeout(2300);
               console.log('Lampa',await app.evaluate(()=>[Lampa.Manifest.app_version,window.appready,window.SuperPlugin?.version]));
               await app.screenshot({path:'previews/lampa.jpg'});
               if(await app.evaluate(()=>!!window.appready&&!!window.SuperPlugin)){
-                await app.evaluate(()=>SuperPlugin.wizard());
+                await app.keyboard.press("ArrowDown");
                 await app.waitForTimeout(550);
                 await app.screenshot({path:'previews/lampa-wizard.jpg'});
+                await app.keyboard.press('Enter');
+                await app.waitForTimeout(600);
+                await app.screenshot({path:'previews/lampa-online.jpg'});
               }
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exitCode=1});

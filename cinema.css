@@ -158,3 +158,5 @@ body:has(nav.compact) :focus-visible,.phone :focus-visible{scroll-margin-bottom:
  .hero p{line-height:1.32}
  body:before{height:365px}
 }
+#video{font-size:.87em;margin-left:auto;margin-right:1em;padding:.7em 0;white-space:nowrap}
+@media(max-width:510px){#label{max-width:45%;letter-spacing:.04em}#video{margin-right:.5em}}
