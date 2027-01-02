@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SuperPlugin 4.1 — один плагин для Lampa</title>
+<title>SuperPlugin 4.2 — один плагин для Lampa</title>
 <meta name="description" content="Единственный плагин для Lampa, который тебе нужен. Справится даже твоя бабушка. Одна ссылка, несколько нажатий на пульте — и можно выбирать кино.">
 <meta name="theme-color" content="#101113">
-<meta property="og:image" content="https://magikarpus.github.io/superplugin/screenshots/cinema-home.jpg">
-<meta property="og:title" content="SuperPlugin 4.1 для Lampa">
+<meta property="og:image" content="https://magikarpus.github.io/superplugin/screenshots/cinema.jpg">
+<meta property="og:title" content="SuperPlugin 4.2 для Lampa">
 <meta property="og:description" content="Одна ссылка, несколько нажатий на пульте — и можно выбирать кино.">
 <link rel="canonical" href="https://magikarpus.github.io/superplugin/">
 <style>
@@ -66,7 +66,7 @@ dialog{background:transparent;color:white;padding:0;border:none;max-width:96vw;o
 <main>
 <div class="hero">
 <div class="intro">
-<div class="eyebrow">SuperPlugin 4.1</div>
+<div class="eyebrow">SuperPlugin 4.2</div>
 <h1>Единственный плагин <span style="white-space:nowrap">для <em>Lampa,</em></span> который тебе нужен.</h1>
 <p class="tag">Справится даже твоя бабушка.</p>
 <p class="lead">Одна ссылка, несколько нажатий на пульте — и можно выбирать кино.</p>
@@ -74,8 +74,8 @@ dialog{background:transparent;color:white;padding:0;border:none;max-width:96vw;o
 <input class="address" aria-label="Адрес плагина для установки" readonly value="https://magikarpus.github.io/superplugin/superplugin.js">
 </div>
 <figure aria-label="Снимки интерфейса Lampa" tabindex="0">
-<button class="screen" aria-label="Увеличить скриншот"><img id="shot" src="screenshots/cinema-home.jpg" alt="Витрина на главной"><span class="zoom"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button>
-<figcaption class="controls"><div class="counter" aria-live="polite"><span id="num">01 / 08</span><b id="caption">Витрина на главной</b></div>
+<button class="screen" aria-label="Увеличить скриншот"><img id="shot" src="screenshots/cinema.jpg" alt="Кинематографический стиль"><span class="zoom"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button>
+<figcaption class="controls"><div class="counter" aria-live="polite"><span id="num">01 / 07</span><b id="caption">Кинематографический стиль</b></div>
 <div class="arrows"><button aria-label="Предыдущий снимок" id="prev"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4 6 10l6 6"/></svg></button><button aria-label="Следующий снимок" id="next"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 4 6 6-6 6"/></svg></button></div></figcaption>
 </figure>
 </div>
@@ -88,7 +88,7 @@ dialog{background:transparent;color:white;padding:0;border:none;max-width:96vw;o
 </ol>
 <p class="note">Если мастер не открылся, зайди в «Настройки» → «Суперплагин» → «Мастер настройки». Для ручного выбора расширений нажми «Настрою сам».</p>
 </section>
-<section id="features"><div class="side"><h2>Возможности</h2><p class="subtitle">Выбери раздел, чтобы узнать, где найти настройку и как ей пользоваться.</p><p><a href="#оформление">Новое в 4.1 · Как включить витрину ↓</a></p><a href="#authors">Авторы и исходные проекты ↓</a></div>
+<section id="features"><div class="side"><h2>Возможности</h2><p class="subtitle">Выбери раздел, чтобы узнать, где найти настройку и как ей пользоваться.</p><p><a href="#оформление">Новое в 4.2 · Оформление карточки ↓</a></p><a href="#authors">Авторы и исходные проекты ↓</a></div>
 <div class="guide">
 <details id="что-выберет-мастер"><summary>Что выберет мастер</summary><div class="body"><p>Вручную добавляешь только SuperPlugin. Мастер сам подключает выбранные внешние расширения. У них могут быть свои требования к аккаунту, подписке и устройству. Если Lampa уже настроена, выбери <strong>«Настрою сам»</strong> и проверь, какие расширения у тебя уже есть. Так проще избежать дублирующихся кнопок.</p>
 <p><img loading="lazy" src="./screenshots/wizard.jpg" alt="Выбор между готовой и ручной настройкой" /></p>
@@ -96,7 +96,7 @@ dialog{background:transparent;color:white;padding:0;border:none;max-width:96vw;o
 <p><strong>Настрою сам</strong> позволяет выбрать онлайн-источники, каталоги, торренты, оформление, подборки и телевидение. Для начала хватит одного-двух онлайн-источников. Внешние расширения загружаются со своих адресов. У отдельных сервисов могут быть свои требования к аккаунту, сети и устройству.</p>
 <p>Запустить мастер повторно можно в <strong>Настройки → Суперплагин → Мастер настройки</strong>. Снятие галочки в мастере оставляет уже установленное расширение на месте. Отключить его можно в разделе «Расширения» самой Lampa.</p>
 <p><strong>Обновление.</strong> Если адрес уже добавлен, перезапусти Lampa и проверь версию в настройках Суперплагина. Если осталась старая копия со ссылкой через <code>/lampa/</code>, отключи её.</p>
-<p>При обновлении проверь <strong>Диагностика и данные → Диагностика</strong>. Там должны отображаться версия 4.1 и версия самой Lampa. Если отображается старая версия, проверь адрес расширения, закрой приложение полностью и запусти снова. Не очищай данные приложения ради обновления скрипта.</p>
+<p>При обновлении проверь <strong>Данные и диагностика → Диагностика</strong>. Там должны отображаться версия 4.2 и версия самой Lampa. Если отображается старая версия, проверь адрес расширения, закрой приложение полностью и запусти снова. Не очищай данные приложения ради обновления скрипта.</p>
 </div></details>
 <details id="что-входит-в-superplugin"><summary>Что входит в SuperPlugin</summary><div class="body"><table>
 <thead>
@@ -217,17 +217,15 @@ dialog{background:transparent;color:white;padding:0;border:none;max-width:96vw;o
 </details>
 <p><strong>Комментарии Rezka</strong> собраны рядом с комментариями Lampa. Нажми «Ещё», чтобы читать отзывы. В разделе «Комментарии Rezka → Подключение» можно настроить зеркало и проверить загрузку. Не передавай cookie через чужой прокси.</p>
 </div></details>
-<details id="оформление"><summary>Оформление</summary><div class="body"><p>Попробуй <strong>Настройки → Суперплагин → Оформление → Стиль интерфейса → Кинематографический</strong>. Вернись на главную и открой фильм заново. Встроенные стили работают без Cardify и подписки CUB Premium. Если раньше включал внешний Cardify, отключи его в «Интерфейсе» и перезапусти Lampa, чтобы он не заменял карточку.</p>
+<details id="оформление"><summary>Оформление</summary><div class="body"><p>Попробуй <strong>Настройки → Суперплагин → Оформление → Стиль интерфейса → Кинематографический</strong>. Вернись на главную и открой фильм заново. Встроенные стили работают без Cardify и подписки CUB Premium. Если раньше включал внешний Cardify, отключи его в разделе «Карточка фильма и сериала» и перезапусти Lampa, чтобы он не заменял карточку.</p>
 <table>
 <thead>
 <tr>
-<th>Витрина на главной</th>
 <th>Карточка с широким кадром</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><img loading="lazy" src="./screenshots/cinema-home.jpg" alt="Витрина с управлением с пульта" /></td>
 <td><img loading="lazy" src="./screenshots/cinema.jpg" alt="Кинематографический стиль" /></td>
 </tr>
 </tbody>
@@ -235,32 +233,29 @@ dialog{background:transparent;color:white;padding:0;border:none;max-width:96vw;o
 <ul>
 <li><strong>SuperPlugin</strong> включён по умолчанию. Сохраняет привычные ряды на главной, постер и компактный заголовок с оценками.</li>
 <li><strong>Классический</strong> оставляет заголовок и оценки Lampa. Кнопки просмотра SuperPlugin продолжают работать.</li>
-<li><strong>Кинематографический</strong> добавляет витрину с рекомендациями, скругляет обложки и затемняет шапку. На большом экране название и кнопки располагаются на фоне кадра. На телефоне появляется кнопка «Подбор» в нижней панели, если включён сам подбор.</li>
+<li><strong>Кинематографический</strong> скругляет обложки и затемняет шапку. На большом экране название и кнопки располагаются на фоне кадра. На телефоне появляется кнопка «Подбор» в нижней панели, если включён сам подбор.</li>
 </ul>
-<p>Параметры <strong>«По стилю»</strong> меняются вместе со стилем. Например, можно оставить привычную карточку SuperPlugin и включить только витрину. Явный выбор сохранится при следующей смене стиля. Кнопка <strong>«Вернуть оформление SuperPlugin»</strong> сбрасывает только этот раздел.</p>
+<p>Параметры <strong>«По стилю»</strong> меняются вместе со стилем. Явный выбор сохранится при следующей смене стиля. Кнопка <strong>«Вернуть оформление SuperPlugin»</strong> сбрасывает только этот раздел.</p>
 <p><img loading="lazy" src="./screenshots/appearance.jpg" alt="Параметры оформления" /></p>
-<p><strong>Витрина.</strong> Выбери первый ряд или рекомендации из загруженных рядов главной. В витрине до шести фильмов и сериалов с широким кадром. При включённом умном подборе учитываются история и оценки. С пульта нажми ↑ из первого ряда, листай ← и →, открой фильм кнопкой OK. Кнопка ↓ возвращает в ряд. На телефоне листай свайпом и коснись «Подробнее».</p>
 <table>
 <thead>
 <tr>
-<th>Главная на телефоне</th>
 <th>Карточка и нижняя панель</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><img loading="lazy" src="./screenshots/cinema-mobile.jpg" alt="Витрина на телефоне" width="280"></td>
 <td><img loading="lazy" src="./screenshots/cinema-phone.jpg" alt="Подбор в нижней панели" width="280"></td>
 </tr>
 </tbody>
 </table>
 <p><strong>Фон.</strong> По умолчанию кинематографический стиль использует один кадр. Слайд-шоу может запросить дополнительные изображения у TMDB. «Трейлер без звука» загружает плеер YouTube, если включены трейлеры и каталог передал подходящий ролик. Воспроизведение зависит от устройства, сети и разрешения на автовоспроизведение. До начала ролика остаётся статичный кадр.</p>
-<p><strong>На слабом ТВ</strong> выбери «Движение и нагрузка → Лёгкий режим». Он отключает автоматическую смену фильмов и кадров, фоновое видео и анимации оформления. Витрину можно листать вручную. Системное ограничение анимации тоже отключает автосмену.</p>
+<p><strong>На слабом ТВ</strong> выбери «Движение и нагрузка → Лёгкий режим». Он отключает автоматическую смену кадров, фоновое видео и анимации оформления. Системное ограничение анимации тоже отключает автосмену.</p>
 </div></details>
 <details id="настройки"><summary>Настройки</summary><div class="body"><table>
 <thead>
 <tr>
-<th>Настройки SuperPlugin 4.1</th>
+<th>Настройки SuperPlugin 4.2</th>
 <th>Карточка и Cardify</th>
 </tr>
 </thead>
@@ -282,7 +277,7 @@ dialog{background:transparent;color:white;padding:0;border:none;max-width:96vw;o
 <tbody>
 <tr>
 <td>Оформление</td>
-<td>Выбрать стиль, витрину, фон и расположение информации, углы обложек, видимость рейтинга и качества, фон шапки, положение кубика, панель телефона и режим движения.</td>
+<td>Выбрать стиль, фон и расположение информации, углы обложек, видимость рейтинга и качества, фон шапки, положение кубика, панель телефона и режим движения.</td>
 </tr>
 <tr>
 <td>Интерфейс → Верхняя панель</td>
@@ -370,7 +365,7 @@ dialog{background:transparent;color:white;padding:0;border:none;max-width:96vw;o
 <li><a href="https://ngrch.github.io/iptv/ru.m3u">NGRCH</a> — русские каналы.</li>
 </ul>
 <p><img loading="lazy" src="./screenshots/iptv.jpg" alt="Плейлисты на последнем шаге мастера" /></p>
-<p>После перезапуска зайди в <strong>Диагностика и данные → Диагностика</strong>. Проверь вход в CUB, статус IPTV и ответ M3U для добавленного списка. Если плейлист доступен, открой IPTV и проверь несколько каналов. Список и сами потоки могут находиться на разных серверах.</p>
+<p>После перезапуска зайди в <strong>Данные и диагностика → Диагностика</strong>. Проверь вход в CUB, статус IPTV и ответ M3U для добавленного списка. Если плейлист доступен, открой IPTV и проверь несколько каналов. Список и сами потоки могут находиться на разных серверах.</p>
 <p><strong>Повторная настройка</strong> — мастер пропускает уже добавленные адреса в локальном списке IPTV. Снятие галочки сохраняет прежнюю запись. Плейлисты не входят в экспорт настроек. Состав каналов и доступность потоков зависят от источников.</p>
 </div></details>
 <details id="что-посмотреть"><summary>Что посмотреть</summary><div class="body"><p><img loading="lazy" src="./screenshots/picker.jpg" alt="Подбор фильмов по настроению" /></p>
@@ -423,7 +418,7 @@ dialog{background:transparent;color:white;padding:0;border:none;max-width:96vw;o
 <p><strong>Ограничения</strong> — перенос меню работает при русском языке на обоих устройствах. Локальные сторонние пункты сохраняются. Список расширений, учётные записи, адреса серверов, cookie, прокси, ключи, пути, плееры, навигация устройства и кеш не копируются. Скачивание и выбор файлов требуют поддержки со стороны устройства.</p>
 <p><strong>Восстановить копию</strong> — перед мастером, импортом или очисткой журнала создаётся одна локальная копия. Следующая операция заменяет её. При расширенном импорте копия включает прежние значения изменяемых параметров Lampa. Список установленных расширений остаётся прежним.</p>
 </div></details>
-<details id="если-что-то-не-работает"><summary>Если что-то не работает</summary><div class="body"><p><strong>Диагностика и данные → Диагностика</strong> — версия Lampa, состояние модулей, примерный объём localStorage, парсер, загрузка отзывов и наличие копии. Проверяются ответы TMDB, настроенного TorrServer и категорий включённого NUMParser.</p>
+<details id="если-что-то-не-работает"><summary>Если что-то не работает</summary><div class="body"><p><strong>Данные и диагностика → Диагностика</strong> — версия Lampa, состояние модулей, примерный объём localStorage, парсер, загрузка отзывов и наличие копии. Проверяются ответы TMDB, настроенного TorrServer и категорий включённого NUMParser.</p>
 <ul>
 <li><strong>Content row must have name and title</strong> — в проверенной версии IPTV от CUB канал главной регистрируется без имени и заголовка. Предупреждение воспроизводится и без SuperPlugin. Если стек указывает на другой файл, проверяй его отдельно.</li>
 <li><strong>Мастер остановился на резервной копии.</strong> Место могло закончиться внутри Lampa, даже если на диске его хватает. Проверь размер кеша значков сезонов в диагностике. Если мастер предложит очистить <code>seasonBadgeCache</code>, выбери «Очистить и продолжить». Вручную это можно сделать через <strong>Суперплагин → Расширения → Очистить кеш значков сезонов</strong>. История, избранное и настройки сохранятся. Если кеш быстро растёт снова, проверь, нет ли второго расширения для значков сезонов.</li>
@@ -635,7 +630,7 @@ dialog{background:transparent;color:white;padding:0;border:none;max-width:96vw;o
 </div></details>
 </div></section>
 </main>
-<footer><span>SuperPlugin 4.1 · <a href="https://github.com/magikarpus">magikarpus</a></span><a href="https://github.com/magikarpus/superplugin/issues">Сообщить об ошибке</a><a href="#top" class="toplink">Наверх ↑</a></footer>
+<footer><span>SuperPlugin 4.2 · <a href="https://github.com/magikarpus">magikarpus</a></span><a href="https://github.com/magikarpus/superplugin/issues">Сообщить об ошибке</a><a href="#top" class="toplink">Наверх ↑</a></footer>
 </div>
 <dialog aria-label="Увеличенный снимок"><button class="close" aria-label="Закрыть">✕</button><img alt=""></dialog>
 <div id="status" role="status"></div>
@@ -650,7 +645,7 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=async()=
  statusBox.textContent=ok?'Ссылка скопирована. Вставь её в Lampa.':'Адрес выделен. Выбери «Копировать».';
  clearTimeout(timeout);timeout=setTimeout(()=>statusBox.textContent='',3600)
 });
-const shots=[['cinema-home','Витрина на главной'],['picker','Подбор кино'],['cinema','Кинематографический стиль'],['film','Карточка фильма'],['wizard','Мастер настройки'],['settings','Настройки'],['votes','Реакции CUB'],['preload','Предзагрузка']];
+const shots=[['cinema','Кинематографический стиль'],['picker','Подбор кино'],['film','Карточка фильма'],['wizard','Мастер настройки'],['settings','Настройки'],['votes','Реакции CUB'],['preload','Предзагрузка']];
 let index=0;
 const modal=$('dialog'),shot=$('#shot');
 function show(n){

@@ -1,4 +1,4 @@
-/* SuperPlugin v4.1 — единый плагин Lampa. Автор: magikarpus.
+/* SuperPlugin v4.2 — единый плагин Lampa. Автор: magikarpus.
    Основано на: head_source (magikarpus), head_filter (@and7ey), no-mic (@pavelpikta),
    notrailer (llpp.in), etor/lgbt (CUB), cub-rating (@rootu), seasons/vote_colour/dorama/tmdb_mod (tvigl),
    rezka comments (@BDV_Burik), ts-preload (@rootu), pubtorr (LME), surs (Roman V),
@@ -8,6 +8,7 @@
  'use strict';
  if (window.__superplugin) return;
  window.__superplugin = true;
+ var VERSION = '4.2';
  var S = Lampa.Storage, NS = 'sp_';
  function get(k, d) { var v = S.get(NS + k, d); return v === '' && (d === null || d === false) ? d : v; }
  function set(k, v) { try { S.set(NS + k, v); } catch (e) { console.warn('[sp] storage:', k, e); } }
@@ -174,18 +175,8 @@
   '.sp-summary svg,.sp-summary img{display:block;width:1.18em;height:1.18em;margin-right:.35em;object-fit:contain}.sp-summary>div>*{pointer-events:none}.sp-positive{margin-right:.75em}' +
   '.sp-early{position:fixed;z-index:9999999;bottom:12%;left:50%;transform:translateX(-50%);background:#147442;color:white;border-radius:.6em;padding:.9em 1.3em;white-space:nowrap}' +
   '.sp-layout .sp-badges.sp-empty{display:none}.sp-layout:not(.sp-classic) .full-start-new__right>.full-start-new__details>span{font-size:1.2em}';
- CSS += ".sp-hero{position:relative;isolation:isolate;overflow:hidden;margin:0 1.5em 1.45em;border-radius:1.1em;height:15em;max-height:34vh;background:#13171c;color:#fff;cursor:pointer}" +
-  ".sp-hero>img,.sp-scene img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:60% 35%;pointer-events:none}" +
-  ".sp-hero:after,.sp-scene:after{content:\"\";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(8,11,15,.97),rgba(8,11,15,.65) 37%,rgba(8,11,15,.05) 78%),linear-gradient(0deg,rgba(8,11,15,.55),transparent 55%);pointer-events:none}" +
-  ".sp-hero-copy{position:absolute;z-index:1;top:0;bottom:0;left:2.4em;display:flex;flex-direction:column;justify-content:center;width:66%;align-items:flex-start}" +
-  ".sp-hero-label{color:#ffdb80;font-size:1em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.2}" +
-  ".sp-hero-title{font-size:2.65em;line-height:1.04;font-weight:600;margin:.22em 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}" +
-  ".sp-hero-meta{font-size:1.14em;line-height:1.3;color:#efefef;white-space:pre}" +
-  ".sp-hero-go{padding:.64em 1.2em;margin-top:1em;border-radius:.55em;background:rgba(255,255,255,.19);font-size:1.1em;font-weight:600}" +
-  ".sp-hero-go.focus,.sp-hero-go.hover{background:#fff;color:#15181b}" +
-  ".sp-hero-nav{display:flex;align-items:center;position:absolute;z-index:2;bottom:1.35em;right:1.7em;border-radius:3em;background:rgba(5,7,10,.65);font-variant-numeric:tabular-nums}" +
-  ".sp-hero-nav button{width:1.6em;height:1.6em;padding:0;background:none;border:0;cursor:pointer;color:#fff;font-size:2em;line-height:1;border-radius:50%}" +
-  ".sp-hero-nav button:hover{background:#ffffff32}" +
+ CSS += ".sp-scene img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:60% 35%;pointer-events:none}" +
+  ".sp-scene:after{content:\"\";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(8,11,15,.97),rgba(8,11,15,.65) 37%,rgba(8,11,15,.05) 78%),linear-gradient(0deg,rgba(8,11,15,.55),transparent 55%);pointer-events:none}" +
   "body[data-sp-corners=\"square\"] .card .card__view,body[data-sp-corners=\"square\"] .card .card__img,body[data-sp-corners=\"square\"] .card .card__view:after{border-radius:0}" +
   "body[data-sp-corners=\"soft\"] .card .card__view,body[data-sp-corners=\"soft\"] .card .card__img,body[data-sp-corners=\"soft\"] .card .card__view:after{border-radius:.8em}" +
   "body[data-sp-corners=\"round\"] .card .card__view,body[data-sp-corners=\"round\"] .card .card__img,body[data-sp-corners=\"round\"] .card .card__view:after{border-radius:1.6em}" +
@@ -215,24 +206,15 @@
   "body.sp-dock .navigation-bar__label{margin-top:.42em}" +
   "body.sp-dock .sp-dock-picker{color:#ffdb80}" +
   ".sp-dock-picker svg{width:100%;height:100%}" +
-  ".sp-smooth .sp-hero-go,.sp-smooth .navigation-bar__item{transition:background .18s,color .18s}" +
-  ".sp-smooth .sp-scene img,.sp-smooth .sp-hero img{animation:spFrame .5s ease-out}" +
+  ".sp-smooth .navigation-bar__item{transition:background .18s,color .18s}" +
+  ".sp-smooth .sp-scene img{animation:spFrame .5s ease-out}" +
   "@keyframes spFrame{from{opacity:.45}to{opacity:1}}" +
-  "body.sp-lite .sp-hero,body.sp-lite .navigation-bar__body,body.sp-lite .card__view,body.sp-lite .card__img,body.sp-lite .full-start__background{box-shadow:none!important;animation:none!important;transition:none!important;backdrop-filter:none!important}" +
+  "body.sp-lite .navigation-bar__body,body.sp-lite .card__view,body.sp-lite .card__img,body.sp-lite .full-start__background{box-shadow:none!important;animation:none!important;transition:none!important;backdrop-filter:none!important}" +
   "@media(max-width:580px){" +
-  ".sp-hero{margin:0 1em 1.4em;height:21em;max-height:none}" +
-  ".sp-hero-copy{left:1.35em;width:90%;justify-content:flex-end;padding-bottom:1.3em}" +
-  ".sp-hero:after{background:linear-gradient(0deg,#0d1116 3%,rgba(10,13,18,.76) 42%,transparent 94%)}" +
-  ".sp-hero-title{font-size:2.2em}" +
-  ".sp-hero-go{min-height:44px;display:flex;align-items:center}" +
-  ".sp-hero-nav{right:1em;bottom:1.3em}" +
-  ".sp-hero-nav button{min-height:44px;min-width:44px}" +
   ".sp-framed .full-start-new__left{visibility:hidden}" +
   ".sp-framed .sp-scene img{object-position:center 20%}" +
   ".sp-framed .sp-scene:after{background:linear-gradient(0deg,#101216,rgba(12,16,21,.55) 25%,transparent 64%)}" +
-  "}" +
-  "@media(max-height:510px) and (min-width:581px){.sp-hero{height:15em;max-height:none}.sp-hero-title{font-size:2em}}" +
-  "@media(max-width:355px){.sp-hero-nav button{min-width:38px}.sp-hero-go{padding:0 .8em}}";
+  "}";
  CSS += '.sp-layout:not(.sp-classic) .full-start-new__head>span{display:inline!important;margin:0!important;padding:0!important}' +
   '.sp-layout:not(.sp-classic) .full-start-new__head>span:before,.sp-layout:not(.sp-classic) .full-start-new__head>span:after{content:none!important}' +
   '.cardify.sp-layout:not(.sp-classic) .full-start-new__head{display:block!important;white-space:normal!important;line-height:1.4;height:auto;margin:.45em 0 .18em}' +
@@ -2939,7 +2921,7 @@
    field.component = id;
    api.addParam(field);
   }
-  title(root, 'Суперплагин 4.1');
+  title(root, 'Суперплагин '+VERSION);
   add(root, 'wizard');
   var groups = [
    ['appearance','Оформление'],
@@ -2954,7 +2936,7 @@
    ['data','Данные и диагностика']
   ];
   var sections = {
-   appearance:[['Общий вид','look_style look_motion'],['Панели','look_header look_mobile fluidity look_dice'],['Главная и обложки','look_hero look_corners look_rating look_quality'],['Фильмы и сериалы','look_layout look_background'],['Сброс','look_reset']],
+   appearance:[['Общий вид','look_style look_motion'],['Панели','look_header look_mobile fluidity look_dice'],['Главная и обложки','look_corners look_rating look_quality'],['Фильмы и сериалы','look_layout look_background'],['Сброс','look_reset']],
    ui:[['Быстрый доступ','header_open sleep'],['Меню и ввод','order_btn hide_np nomic'],['Внешний вид','plain_ui no_shots normalize']],
    home:[['Подборки','home_base home_ru home_stream home_dorama'],['Обложки','hide_seen cards_seasons cards_color tint_home'],['Фильтры','lgbt_flag']],
    film:[['Вид и оценки','card_vis_btn cardify season_fix cards_cub card_react_click'],['Кнопки','button_order_btn play_btn more_btn trailer'],['Комментарии Rezka','rezka_on rezka_menu rezka_status']],
@@ -3080,7 +3062,7 @@
       (xhr.status ? 'HTTP ' + xhr.status : 'Нет ответа с устройства'));
     }}));
   }
-  row('SuperPlugin 4.1', 'Lampa ' + ((Lampa.Manifest || {}).app_version || 'версия неизвестна'));
+  row('SuperPlugin '+VERSION, 'Lampa ' + ((Lampa.Manifest || {}).app_version || 'версия неизвестна'));
   var keys = Object.keys(localStorage), used = 0, mods = 0;
   keys.forEach(function (k) {
    var size = 2 * (k.length + (localStorage.getItem(k) || '').length);
@@ -3510,8 +3492,7 @@
  }
  /* Оформление. Выбор стиля задаёт только значения «По стилю». */
  var lookOptions = {
-  style:['Стиль интерфейса',{super:'SuperPlugin',classic:'Классический',cinema:'Кинематографический'},'Классический сохраняет заголовок Lampa. Кинематографический добавляет витрину и широкий кадр. Откройте фильм заново после смены стиля.'],
-  hero:['Витрина на главной',{auto:'По стилю',off:'Нет',line:'Из первого ряда',smart:'Рекомендации'},'До шести обложек из текущего каталога. Рекомендации учитывают историю и оценки подбора.'],
+  style:['Стиль интерфейса',{super:'SuperPlugin',classic:'Классический',cinema:'Кинематографический'},'Классический сохраняет заголовок Lampa. Кинематографический использует широкий кадр. Откройте фильм заново после смены стиля.'],
   background:['Фон фильма и сериала',{auto:'По стилю',native:'Как в Lampa',still:'Широкий кадр',slides:'Слайд-шоу',video:'Трейлер без звука'},'Слайд-шоу использует кадры TMDB. Трейлер загружается с YouTube. Если материала нет, останется кадр.'],
   layout:['Расположение информации',{auto:'По стилю',poster:'Рядом с постером',wide:'На фоне кадра'},'На телефоне информация остаётся под обложкой. Внешняя тема Cardify управляет своей раскладкой.'],
   corners:['Углы обложек',{auto:'По стилю',square:'Прямые',soft:'Скруглённые',round:'Круглее'}],
@@ -3520,7 +3501,7 @@
   header:['Фон верхней панели',{auto:'По стилю',plain:'Как в Lampa',clear:'Прозрачный',dark:'Затемнённый'}],
   dice:['Кубик в шапке',{auto:'По стилю',first:'Перед поиском',last:'После остальных кнопок'},'Видимость кубика меняется в разделе «Подбор».'],
   mobile:['Нижняя панель телефона',{auto:'По стилю',native:'Как в Lampa',dock:'С кнопкой подбора'},'Крупные зоны касания. Кнопка подбора доступна, когда включён подбор.'],
-  motion:['Движение и нагрузка',{auto:'По стилю',calm:'Без автосмены',smooth:'Плавно',lite:'Лёгкий режим'},'Лёгкий режим отключает фоновые видео, слайд-шоу, таймер витрины и эффекты оформления.']
+  motion:['Движение и нагрузка',{auto:'По стилю',calm:'Без автосмены',smooth:'Плавно',lite:'Лёгкий режим'},'Лёгкий режим отключает фоновые видео, слайд-шоу и эффекты оформления.']
  };
  function lookValue(key) {
   var values = lookOptions[key][1], fallback = key === 'style' ? 'super' : 'auto';
@@ -3528,12 +3509,12 @@
   if (!Object.prototype.hasOwnProperty.call(values,v)) v = fallback;
   if (v !== 'auto') return v;
   var cinema = get('look_style','super') === 'cinema';
-  return ({hero:cinema?'smart':'off', background:cinema?'still':'native', layout:cinema?'wide':'poster',
+  return ({background:cinema?'still':'native', layout:cinema?'wide':'poster',
    corners:cinema?'soft':'native',rating:'show',quality:'native',header:cinema?'dark':'plain',
    dice:'last',mobile:cinema?'dock':'native',motion:cinema?'smooth':'calm'})[key];
  }
  function appearance() {
-  var C = Lampa.Controller, root = $('body'), timer, work, active, hero, request, queue, playing = false;
+  var C = Lampa.Controller, root = $('body'), timer, active, request, queue, playing = false;
   var video, stopVideo;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   function motion() {
@@ -3570,95 +3551,6 @@
     if (q && view.length && !view.find('.card__quality').length)
      $('<div class="card__quality sp-added-quality"><div></div></div>').appendTo(view).children().text(qualityLabel(q));
    });
-  }
-  function openHero() {
-   if (!hero || !hero.current || !ready()) return;
-   var event=document.createEvent('Event');
-   event.initEvent('hover:enter',true,true);
-   hero.current.el.dispatchEvent(event);
-  }
-  function bindUp() {
-   var ctrl = C.enabled(), handler = ctrl.controller;
-   if (!hero || ctrl.name!=='items_line' || !handler || handler.spHeroBound) return;
-   var up=handler.up;
-   if (typeof up!=='function') return;
-   handler.spHeroBound=true;
-   handler.up=function () {
-    if (!hero || !hero.line.find('.card.focus').length || !ready()) return up.apply(this,arguments);
-
-    function down() { C.toggle('items_line'); }
-    C.add('sp_billboard',{
-     toggle:function () {
-      if (!hero) return down();
-      C.collectionSet(hero.box);
-      C.collectionFocus(hero.go,hero.box);
-     },
-     left:function () { if (hero) hero.step(-1); },
-     right:function () { if (hero) hero.step(1); },
-     down:down,back:down,up:function () { up.call(handler); }
-    });
-    C.toggle('sp_billboard');
-   };
-  }
-  function makeHero(scope) {
-   var mode=lookValue('hero');
-   if (mode==='off' || hero || root.hasClass('mobui')) return;
-   var line=scope.find('.items-line').first(), items=[], known={};
-   if (!line.length || !line.find('.card').length) return;
-   var smart=mode==='smart';
-   (smart ? scope.find('.items-line').slice(0,5) : line).find('.card').each(function () {
-    var m=this.card_data;
-    if (!m || !m.id || m.adult || m.gender!==undefined || !m.backdrop_path || !(m.title || m.name) || $(this).is('.hide,.sp-seen')) return;
-    var type=m.media_type || (m.first_air_date || m.name ? 'tv' : 'movie');
-    var key=type+':'+m.id;
-    if (known[key] || !/^(tv|movie)$/.test(type)) return;
-    known[key]=true;
-    items.push({el:this,m:m,type:type});
-   });
-   if (!items.length) return;
-   if (smart) {
-    var lists=['movie','tv'].map(function (type) {
-     var group=items.filter(function (x) { return x.type===type; });
-     return rankMovies(type,group.map(function (x) {return x.m;}),true).map(function (m) {
-      return group.filter(function (x) {return x.m===m;})[0];
-     });
-    });
-    items=[];
-    for (var j=0;j<6;j++) lists.forEach(function (list) { if (list[j]) items.push(list[j]); });
-   }
-   items=items.slice(0,6);
-   if (!items.length) return;
-   var box=$('<div class="sp-hero"><img alt=""><div class="sp-hero-copy"><div class="sp-hero-label"></div><div class="sp-hero-title"></div><div class="sp-hero-meta"></div><div class="sp-hero-go selector" role="button">Подробнее</div></div><div class="sp-hero-nav"><button aria-label="Предыдущий">‹</button><span></span><button aria-label="Следующий">›</button></div></div>');
-   var idx=0, go=box.find('.sp-hero-go'), touch=null;
-   hero={line:line, box:box,go:go,step:step};
-   function step(by) {
-    if (!hero || hero.box!==box) return;
-    idx=(idx+by+items.length)%items.length;
-    var it=items[idx], m=it.m, vote=coverRating(m), year=String(m.release_date || m.first_air_date || '').slice(0,4);
-    hero.current=it;
-    box.find('img').attr('src',Lampa.Api.img(m.backdrop_path,lookValue('motion')==='lite'?'w780':'w1280'));
-    box.find('.sp-hero-label').text(smart ? 'Рекомендуем' : line.find('.items-line__title').first().text() || 'Сейчас смотрят');
-    box.find('.sp-hero-title').text(m.title || m.name);
-    box.find('.sp-hero-meta').text([vote && '★ '+vote,it.type==='tv'?'Сериал':'Фильм',year].filter(Boolean).join('   ·   '));
-    box.find('.sp-hero-nav span').text((idx+1)+' / '+items.length);
-   }
-   if (items.length<2) box.find('.sp-hero-nav').hide();
-   box.find('button').on('click',function (e) {e.stopPropagation();step($(this).index()===0?-1:1);});
-   box.on('touchstart',function (e) {touch=e.originalEvent.touches[0];}).on('touchend',function (e) {
-    var end=e.originalEvent.changedTouches[0];
-    if (touch && Math.abs(end.clientX-touch.clientX)>45 && Math.abs(end.clientY-touch.clientY)<40) {
-     e.preventDefault(); step(end.clientX<touch.clientX?1:-1);
-    }
-    touch=null;
-   });
-   go.on('hover:enter',openHero);
-   box.on('click',function (e) {openHero();});
-   line.prepend(box);
-   step(0);
-   bindUp();
-   if (items.length>1 && motion()) timer=setInterval(function () {
-    if (rotating() && box[0].getBoundingClientRect().top>=0 && !box.is(':hover')) step(1);
-   },9000);
   }
   function backdrop(scope, data) {
    var start=scope.find('.full-start-new').not('.cardify').first(), m=data && data.movie;
@@ -3747,10 +3639,10 @@
   function clean() {
    if (stopVideo) stopVideo();
    if (observer) observer.disconnect();
-   clearTimeout(work); clearInterval(timer); clearTimeout(queue);
+   clearInterval(timer); clearTimeout(queue);
    if (request && request.clear) request.clear();
    request=null;
-   if (hero) {hero.box.remove();hero=null;} queue=null;
+   queue=null;
    if (active && active.spLookScope) {
     var old=active.spLookScope;
     old.removeClass('sp-canvas').find('.sp-scene').remove();
@@ -3769,15 +3661,6 @@
    if (observer && scope[0] && root.hasClass('sp-fill-quality')) observer.observe(scope[0],{childList:true,subtree:true});
    marks(scope);
    if (a.component==='full') backdrop(scope,active.spLookData);
-   if (a.component==='main' && lookValue('hero')!=='off') {
-    var tries=0;
-    function read() {
-     if (active!==a.activity || hero) return;
-     makeHero(scope);
-     if (!hero && ++tries<15) work=setTimeout(read,450);
-    }
-    work=setTimeout(read,150);
-   }
   }
   function apply() {
    var style=lookValue('style');
@@ -3813,7 +3696,6 @@
    }
   });
   if (C.listener) C.listener.follow('toggle',function () {
-   bindUp();
    if (video && !rotating()) stopVideo();
   });
   if (Lampa.Player && Lampa.Player.listener) {
@@ -3866,6 +3748,6 @@
  }
  if (window.appready) boot();
  else Lampa.Listener.follow('app', function (e) { if (e.type === 'ready') boot(); });
- window.SuperPlugin = {version:'4.1', author:'magikarpus', wizard:function(){ wizard(0); },
+ window.SuperPlugin = {version:VERSION, author:'magikarpus', wizard:function(){ wizard(0); },
   catalog:CATALOG, ensure:ensurePlugin, picker:function(){ if (discoverModule) discoverModule.openPicker('content'); }};
 })();
