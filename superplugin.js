@@ -895,7 +895,7 @@
    if (countries === undefined) {
     countries = head.clone().children('span').remove().end().text().replace(/^[,\s]+/, '').replace(/\s*\|\s*/g, ', ');
     if (!countries && Array.isArray(movie.production_countries))
-     countries = movie.production_countries.map(function (c) { return c.name; }).filter(Boolean).join(', ');
+     countries = movie.production_countries.map(function (c) { return c && c.name; }).filter(Boolean).join(', ');
     head.data('spCountries', countries);
    }
    var parts = [fmtDate(movie.release_date || movie.first_air_date), countries, movie.budget > 0 ? 'Бюджет '+money(movie.budget) : ''].filter(Boolean);
@@ -1353,6 +1353,14 @@
       e.link.spPending = false;
       if (Lampa.Activity.active().activity !== e.link.activity) return;
       var body = e.link.activity.render();
+      // Шапка может появиться до complite или пересоздаться после него.
+      var start = body.find('.full-start-new').first();
+      var data = e.data && e.data.movie ? e.data : e.link.data;
+      if (data && data.movie && start.length && !start.hasClass('sp-layout') &&
+          start.find('.full-start-new__title').length) {
+       layout(body, {object:e.link, data:data});
+       return;
+      }
       placeComments(body); applyVisibility(body);
      },0);
     }
