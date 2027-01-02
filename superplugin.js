@@ -116,7 +116,7 @@
   '.sp-layout:not(.sp-classic) .full-start-new__right>.full-start-new__details>span{position:relative;margin:0;line-height:1.35;max-width:100%;overflow-wrap:anywhere}' +
   '.sp-layout:not(.sp-classic) .full-start-new__right>.full-start-new__details{column-gap:1.55em;overflow:hidden}' +
   '.sp-layout:not(.sp-classic) .full-start-new__details .sp-unit{white-space:nowrap}' +
-  '.sp-layout:not(.sp-classic) .full-start-new__details>span+span:before{content:"·";opacity:.65;position:absolute;left:-.76em}' +
+  '.sp-layout:not(.sp-classic) .full-start-new__details>span+span:before{content:"•";opacity:1;position:absolute;left:-.76em}' +
   '.sp-layout .sp-off{display:none!important}' +
   '.sp-layout .full-start-new__reactions{flex-wrap:wrap;row-gap:.35em}' +
   '.sp-rev-initial{display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(127,127,127,.23);font-weight:600}' +
@@ -242,7 +242,7 @@
   '.cardify.sp-layout:not(.sp-classic) .full-start-new__details{display:block!important;margin:0!important;padding:0!important;line-height:1.4;height:auto;white-space:normal}' +
   '.cardify.sp-layout:not(.sp-classic) .full-start-new__details>span{display:inline!important;position:static;margin:0!important;padding:0!important;vertical-align:baseline}' +
   '.cardify.sp-layout:not(.sp-classic) .full-start-new__details>span:before,.cardify.sp-layout:not(.sp-classic) .full-start-new__details>span:after{content:none!important}' +
-  '.cardify.sp-layout:not(.sp-classic) .full-start-new__details>span+span:before{content:"·"!important;position:static!important;margin:0 .42em!important;opacity:1}' +
+  '.cardify.sp-layout:not(.sp-classic) .full-start-new__details>span+span:before{content:"•"!important;position:static!important;margin:0 .42em!important;opacity:1}' +
   '.cardify.sp-layout.sp-compact-rates:not(.sp-classic) .cardify__right .full-start-new__rate-line,.cardify.sp-layout.sp-compact-rates:not(.sp-classic) .cardify__right .full-start__rate{display:none!important}' +
   '.sp-cardify-comments-title{visibility:hidden!important}' +
   '.cardify.sp-layout .sp-badges{margin-bottom:.65em;font-size:.92em}' +
@@ -285,6 +285,14 @@
   });
   set('migrated', true);
  }
+ var integrations = [
+  {group:'ui',id:'fluidity',name:'Интерфейс телефона · Fluidity',url:'https://werpenart.github.io/Fluidity/fluidity.js',descr:'Мобильная навигация, главная и карточки. После перезапуска открой Настройки → Fluidity.'},
+  {group:'cards',id:'cardify',name:'Оформление карточки · Cardify',url:'https://cub.red/plugin/cardify',
+   mirrors:['https://bylampa.github.io/cardify.js','https://cub.best/plugin/cardify','https://cub.black/plugin/cardify'],descr:'Для режима ТВ с CUB Premium. На телефоне используй Fluidity.'},
+  {group:'cards',id:'season_fix',name:'Коррекция сезонов',url:'https://ipavlin98.github.io/lmp-plugins/season-fix.js'},
+  {group:'torrents',id:'tracks',name:'Выбор дорожек',url:'https://lampame.github.io/main/tracks.js'},
+  {group:'torrents',id:'ts_settings',name:'Настройки TorrServer',url:'https://lampaplugins.github.io/store/pavelpikta/torrserver-settings.js'}
+ ];
  var CATALOG = [
   {id:'modss',group:'online',name:"MODS's",author:'@modss_group',url:'http://modss.tv',mirrors:['http://lampa.stream/modss','http://n.modss.tv'],badges:['free','vip','bot'],descr:'Озвучки и сезоны одним экраном, скип интро, пуши о сериях, ТВ+радио. VIP=4K.',def:'primary'},
   {id:'bwa',group:'online',name:'BWA RC',author:'@bwa',url:'https://bwa.ad/rc',mirrors:[],badges:['free'],descr:'Rezka, VideoCDN, HDVB, Filmix и др. Авто-зеркала.',def:'backup'},
@@ -304,7 +312,7 @@
   {id:'iptv',group:'core',name:'IPTV',author:'CUB/Lampa',url:'https://cub.best/plugin/iptv',mirrors:['https://cub.black/plugin/iptv'],badges:['official','account'],descr:'m3u, EPG, архив, избранное.',def:'on'},
   {id:'collections',group:'core',name:'Коллекции',author:'CUB/Lampa',url:'https://cub.best/plugin/collections',mirrors:['https://cub.black/plugin/collections'],badges:['official','account'],descr:'Подборки сообщества CUB.',def:'on'},
   {id:'hub',group:'core',name:'Хаб расширений',author:'sanprojects',url:'https://sanprojects.github.io/lampa-hub/lampa-hub.js',mirrors:[],badges:['trusted'],descr:'Единый магазин + проверка кода.',def:'on'}
- ];
+ ].concat(integrations);
  // Метки сканера Lampa Hub от 30.12.2026 не являются заключением о безопасности.
  var notes = {
   modss:'Хаб предупреждает об HTTP и eval. Доступность не подтверждена.',
@@ -396,6 +404,11 @@
    return {t:p.name,v:p.id,descr:'Бесплатный плейлист · ' + p.url + ' · Для просмотра включите IPTV от CUB'};
   }))}
  ];
+ STEPS.forEach(function (step) {
+  integrations.forEach(function (ext) {
+   if (step.id === ext.group) step.items.push({id:ext.id,name:ext.name,descr:(ext.descr || '')+' · '+ext.url});
+  });
+ });
  function canAmedia() {
   try {
    if (!Lampa.Platform.is('android') || !window.AndroidJS || !AndroidJS.appVersion) return false;
@@ -499,6 +512,10 @@
   var chosen = [];
   var selected = PLAYLISTS.filter(function (p) { return tvIds.indexOf(p.id) >= 0; });
   CATALOG.forEach(function (e) {
+   if (integrations.indexOf(e) >= 0) {
+    if ((a[e.group] || []).indexOf(e.id) >= 0) chosen.push(e);
+    return;
+   }
    if (e.id === 'hub') return;
    if (e.id === 'tmdb_proxy') { chosen.push(e); return; }
    if (e.group === 'online') { if (onlineIds.indexOf(e.id) >= 0) chosen.push(e); return; }
@@ -692,26 +709,25 @@
     if (key === 'bwa_fovea' && api.fovea && typeof api.fovea.main === 'function') return;
     var num = key.toLowerCase() === 'numparser';
     var name = num ? S.get('numparser_source_name','NUMParser') :
-     (src === api.LNUM ? S.get('lnum_settings_cat_name','LNUM') : labels[key] || (key === 'bwa_fovea' ? 'Fovea' : key.toUpperCase()));
+     (labels[key] || (key === 'bwa_fovea' ? 'Fovea' : key.toUpperCase()));
     var route = typeof src.main === 'function' ? 'main' : '';
-    if (typeof src.category === 'function' && (num || src === api.LNUM || !route)) route = 'category';
+    if (typeof src.category === 'function' && (num || !route)) route = 'category';
     if (!route && key === 'bwa_fovea' && $('.menu [data-action="bwa_fovea"]').length) route = 'menu';
     if (!route) return;
     seen.push(src);
-    list.push({key:key,name:String(name),route:route,source:src === api.LNUM ? "LNUM" : num && api[name] === src ? name : key});
+    list.push({key:key,name:String(name),route:route,source:num && api[name] === src ? name : key});
    });
    return list;
   }
   function currentSource() {
    var page = Lampa.Activity.active() || {}, api = Lampa.Api.sources || {};
    var key = /^(main|category|category_full)$/.test(page.component) && page.source || S.field('source');
-   if (api.LNUM && api[key] === api.LNUM) return 'num';
    if (api.numparser && api[key] === api.numparser) return 'numparser';
    return key === 'bwa_fovea' && api.fovea ? 'fovea' : key;
   }
   function refresh() { if (!btn) return;
    var cur = currentSource(), names = (Lampa.Params.values || {}).source || {};
-   var title = cur === 'num' && Lampa.Api.sources.LNUM ? S.get('lnum_settings_cat_name','LNUM') : cur === 'numparser' ? S.get('numparser_source_name','NUMParser') :
+   var title = cur === 'numparser' ? S.get('numparser_source_name','NUMParser') :
     (names[cur] || (cur === 'bwa_fovea' ? 'Fovea' : cur));
    btn.find('.sp-head-source__name').text(title || 'TMDB');
    btn.find('.sp-head-source__arrow').each(function () { this.style.setProperty('display',get('head_arrow',true) ? 'block' : 'none','important'); });
@@ -743,7 +759,7 @@
     onBack: function () { try { Lampa.Controller.toggle('head'); } catch (e) { Lampa.Controller.toggle('content'); } }}); }
   // Версия 3.0 могла сохранить служебный каталог вместо главной.
   var savedSource = S.get('source','tmdb'), available = Lampa.Api.sources || {};
-  if (/^(numparser|bwa_fovea|lnum|num)$/i.test(savedSource) && !(available[savedSource] && typeof available[savedSource].main === 'function') &&
+  if (/^(numparser|bwa_fovea)$/i.test(savedSource) && !(available[savedSource] && typeof available[savedSource].main === 'function') &&
       available.tmdb && typeof available.tmdb.main === 'function') S.set('source','tmdb');
   function addButton() {
    // В старой оболочке у нового значка меню иногда нет стилей и SVG занимает 300×150.
@@ -926,6 +942,56 @@
    });
    return img.attr('src',url);
   }
+  var sendingVote = {};
+  function guardVotes(start,e) {
+   var btn = findReactionButton(start), movie = e.data.movie;
+   if (!btn.length || !movie) return;
+   var key = (movie.name ? 'tv_' : 'movie_') + movie.id;
+   function locked() {
+    var votes = S.get('mine_reactions',{})[key];
+    return sendingVote[key] || (votes && votes.length) || start.find('.reaction--voted').length;
+   }
+   firstHandler(btn,'hover:enter','vote',function (event) {
+    if (future(e.data.movie)) { event.stopImmediatePropagation(); early(); return; }
+    var original = Lampa.Select.show;
+    Lampa.Select.show = function (menu) {
+     var v = counters(e);
+     if (!menu || !Array.isArray(menu.items) || !menu.items.length ||
+         !menu.items.every(function (it) { return it && Object.prototype.hasOwnProperty.call(v,it.type); }))
+      return original.apply(this,arguments);
+     var blocked = locked(), select = menu.onSelect;
+     menu.items = menu.items.map(function (it) {
+      if (blocked) it = $.extend({},it,{ghost:true,noenter:true});
+      it.title = Lampa.Lang.translate('reactions_'+it.type)+' · '+v[it.type];
+      return it;
+     });
+     // Lampa сохраняет голос только после ответа CUB.
+     menu.onSelect = function () {
+      if (locked()) return Lampa.Controller.toggle('content');
+      var cub = Lampa.Api.sources.cub, add = cub && cub.reactionsAdd;
+      if (!add) return select.apply(this,arguments);
+      cub.reactionsAdd = function (data,ok,fail) {
+       var id = data.method+'_'+data.id;
+       if (sendingVote[id]) return;
+       sendingVote[id] = true;
+       function done(callback) {
+        return function () {
+         delete sendingVote[id];
+         if (callback) return callback.apply(this,arguments);
+        };
+       }
+       try { return add.call(this,data,done(ok),done(fail)); }
+       catch (err) { delete sendingVote[id]; throw err; }
+      };
+      try { return select.apply(this,arguments); }
+      finally { cub.reactionsAdd = add; }
+     };
+     return original.apply(this,arguments);
+    };
+    try { event.stopImmediatePropagation(); btn.data('sp-vote-running',true); btn.triggerHandler('hover:enter'); }
+    finally { btn.removeData('sp-vote-running'); Lampa.Select.show = original; }
+   });
+  }
   function compact(start,e) {
    var line = start.find('.full-start-new__rate-line').first(), row = findReactionsRow(start), btn = findReactionButton(start);
    if (!line.length || !e.data || !e.data.movie) return;
@@ -975,19 +1041,6 @@
    refresh();
    if (!btn.length) return;
    btn.toggleClass('hide',get('card_react_click',true) || !get('card_reactions',true));
-   firstHandler(btn,'hover:enter','vote',function (event) {
-    if (future(e.data.movie)) { event.stopImmediatePropagation(); early(); return; }
-    var original = Lampa.Select.show;
-    Lampa.Select.show = function (menu) {
-     var v = counters(e);
-     if (menu && Array.isArray(menu.items)) menu.items.forEach(function (it) {
-      if (Object.prototype.hasOwnProperty.call(v,it.type)) it.title = Lampa.Lang.translate('reactions_'+it.type)+' · '+v[it.type];
-     });
-     return original.apply(this,arguments);
-    };
-    try { event.stopImmediatePropagation(); btn.data('sp-vote-running',true); btn.triggerHandler('hover:enter'); }
-    finally { btn.removeData('sp-vote-running'); Lampa.Select.show = original; }
-   });
   }
   // Сохраняем исходные обработчики Lampa, включая закрепление источника.
   function firstHandler(el,type,key,fn) {
@@ -1015,7 +1068,7 @@
    if (head.data('spParts') !== JSON.stringify(parts)) {
     head.empty().data('spParts', JSON.stringify(parts));
     parts.forEach(function (part,i) {
-     if (i) head.append(document.createTextNode(' · '));
+     if (i) head.append(document.createTextNode(' • '));
      $('<span>').text(part).appendTo(head);
     });
    }
@@ -1397,6 +1450,7 @@
    var nativeHead=body.find('.full-start-new').first();
    if (nativeHead.data('spClassic')===undefined) nativeHead.data('spClassic',lookValue('style')==='classic');
    nativeHead.toggleClass('sp-classic',!!nativeHead.data('spClassic'));
+   if (movie) guardVotes(nativeHead,e);
    if (!nativeHead.data('spClassic')) {
     buildHeadline(body, movie, e.object.activity.spCover);
     var details = body.find('.full-start-new__details').first();
@@ -2602,43 +2656,6 @@
   });
   registerSetting({component:'superplugin',param:{name:'sp_sleep',type:'button'},field:{name:'Таймер сна',description:'Поставит встроенный плеер на паузу'},
    onChange:function () { openSleep('settings_component'); }});
-  function toggleExtension(ext) {
-   var inst = findInstalled(ext), disable = inst && inst.status;
-   var address = inst ? inst.url : ext.url;
-   var message = disable ? 'Выключить '+ext.name+' после перезапуска?' :
-    'Включить '+ext.name+' после перезапуска? Lampa будет загружать сторонний код с '+address;
-   if (ext === cardify && !disable && Lampa.Platform && typeof Lampa.Platform.screen === 'function' && !Lampa.Platform.screen('tv'))
-    message = 'Сейчас Lampa в мобильном режиме. Cardify меняет карточку только в режиме ТВ. '+message;
-   confirmAction(message,disable ? 'Выключить' : 'Включить',function () {
-    var result;
-    if (disable) {
-     var list = pluginsList();
-     list.forEach(function (p) { if (p && p.url === address) p.status = 0; });
-     result = savePlugins(list,'disabled');
-    } else result = ensurePlugin(ext);
-    Lampa.Noty.show(result === 'failed' ? 'Не удалось сохранить' : 'Перезапустите Lampa');
-   });
-  }
-  var cardify = {name:'Cardify',url:'https://cub.red/plugin/cardify',
-   mirrors:['https://bylampa.github.io/cardify.js','https://cub.best/plugin/cardify','https://cub.black/plugin/cardify']};
-  registerSetting({component:'superplugin',param:{name:'sp_cardify',type:'button'},
-   field:{name:'Оформление карточки · Cardify',description:'Только для режима ТВ с CUB Premium. В мобильном режиме карточка не изменится. После переключения перезапусти Lampa.'},
-   onChange:function () { toggleExtension(cardify); }});
-  registerSetting({component:'superplugin',param:{name:'sp_optional',type:'button'},
-   field:{name:'Дополнительные расширения',description:'LNUM, дорожки, настройки TorrServer и коррекция сезонов'},
-   onChange:function () {
-    var opts = [
-     ['LNUM','https://levende.github.io/lampa-plugins/lnum.js'],
-     ['Выбор дорожек','https://lampame.github.io/main/tracks.js'],
-     ['Настройки TorrServer','https://lampaplugins.github.io/store/pavelpikta/torrserver-settings.js'],
-     ['Коррекция сезонов','https://ipavlin98.github.io/lmp-plugins/season-fix.js']
-    ];
-    Lampa.Select.show({title:'Сторонние расширения',items:opts.map(function (entry) {
-     var ext = {name:entry[0],url:entry[1]}, inst = findInstalled(ext);
-     return {title:entry[0],subtitle:(inst && inst.status ? 'Выключить' : 'Включить')+' · '+ext.url,ext:ext};
-    }),onSelect:function (a) { toggleExtension(a.ext); },
-    onBack:function () { Lampa.Controller.toggle('settings_component'); }});
-   }});
   function refocus(el) { try { var $kb = $(el), $inp = $kb.find('.simple-keyboard-input').first();
    Lampa.Controller.collectionSet($kb);
    if ($inp.length) { Lampa.Controller.collectionFocus($inp, $kb); try { $inp[0].focus(); } catch (e) {} }
@@ -2932,17 +2949,17 @@
    ['picker','Подбор','discover_open discover_on ai_on journal'],
    ['history','История просмотра'],
    ['torrent','Торренты'],
-   ['plugins','Расширения','ext_btn optional check'],
+   ['plugins','Расширения','ext_btn check'],
    ['modules','Модули суперплагина',MODULES.map(function (m) { return 'mod_' + m.id; }).join(' ')],
    ['data','Данные и диагностика']
   ];
   var sections = {
-   appearance:[['Общий вид','look_style look_motion'],['Панели','look_header look_mobile look_dice'],['Главная и обложки','look_hero look_corners look_rating look_quality'],['Фильмы и сериалы','look_layout look_background'],['Сброс','look_reset']],
+   appearance:[['Общий вид','look_style look_motion'],['Панели','look_header look_mobile fluidity look_dice'],['Главная и обложки','look_hero look_corners look_rating look_quality'],['Фильмы и сериалы','look_layout look_background'],['Сброс','look_reset']],
    ui:[['Быстрый доступ','header_open sleep'],['Меню и ввод','order_btn hide_np nomic'],['Внешний вид','plain_ui no_shots normalize']],
    home:[['Подборки','home_base home_ru home_stream home_dorama'],['Обложки','hide_seen cards_seasons cards_color tint_home'],['Фильтры','lgbt_flag']],
-   film:[['Вид и оценки','card_vis_btn cardify cards_cub card_react_click'],['Кнопки','button_order_btn play_btn more_btn trailer'],['Комментарии Rezka','rezka_on rezka_menu rezka_status']],
+   film:[['Вид и оценки','card_vis_btn cardify season_fix cards_cub card_react_click'],['Кнопки','button_order_btn play_btn more_btn trailer'],['Комментарии Rezka','rezka_on rezka_menu rezka_status']],
    history:[['Просмотры','history_list history_on'],['Резервные копии','history_export history_import history_restore']],
-   torrent:[['Поиск','torrents_use parsers_btn dual parse_in_search'],['Список раздач','torr_hidebd torr_color tint_torrent'],['Воспроизведение','one_video ts_preload']],
+   torrent:[['Поиск','torrents_use parsers_btn dual parse_in_search'],['Список раздач','torr_hidebd torr_color tint_torrent'],['Воспроизведение','one_video ts_preload tracks ts_settings']],
    data:[['Поддержка','diagnose github'],['Резервные копии','export export_full import restore'],['Очистка кеша','season_clean mods_clean']]
   };
   groups.forEach(function (group) {
@@ -2970,7 +2987,37 @@
     this.innerHTML = ICON_BOLT;
   });
  }
+  function toggleExtension(ext) {
+   var inst = findInstalled(ext), disable = inst && inst.status;
+   var address = inst ? inst.url : ext.url;
+   var message = disable ? 'Выключить '+ext.name+' после перезапуска?' :
+    'Включить '+ext.name+' после перезапуска? Lampa будет загружать сторонний код с '+address;
+   if (ext.id === 'cardify' && !disable && Lampa.Platform && typeof Lampa.Platform.screen === 'function' && !Lampa.Platform.screen('tv'))
+    message = 'Сейчас Lampa в мобильном режиме. Cardify меняет карточку только в режиме ТВ. '+message;
+   confirmAction(message,disable ? 'Выключить' : 'Включить',function () {
+    var result;
+    if (disable) {
+     var list = pluginsList();
+     list.forEach(function (p) { if (p && p.url === address) p.status = 0; });
+     result = savePlugins(list,'disabled');
+    } else result = ensurePlugin(ext);
+    if (result !== 'failed') {
+     var answers = get('wizard_answers', {});
+     if (Array.isArray(answers[ext.group])) {
+      answers[ext.group] = answers[ext.group].filter(function (id) { return id !== ext.id; });
+      if (!disable) answers[ext.group].push(ext.id);
+      set('wizard_answers',answers);
+     }
+    }
+    Lampa.Noty.show(result === 'failed' ? 'Не удалось сохранить' : 'Перезапустите Lampa');
+   });
+  }
  function addSettings() {
+  integrations.forEach(function (ext) {
+   registerSetting({component:'superplugin',param:{name:'sp_'+ext.id,type:'button'},
+    field:{name:ext.name,description:ext.descr || 'Включить или выключить после перезапуска Lampa'},
+    onChange:function () { toggleExtension(ext); }});
+  });
   var listener = Lampa.Settings && Lampa.Settings.listener;
   if (listener && listener.follow) listener.follow('open', function (e) {
    if (!e || !e.body) return;
