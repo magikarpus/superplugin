@@ -120,7 +120,7 @@ function render(){
  screenBox.style.backgroundImage='linear-gradient(#0003,#0008),url(scene'+(scene??demo)+'.webp)';
  screenBox.innerHTML=typeof body==='function'?body():body;
  const input=$('[type=url]');
- if(input){input.value=playing?url:draft;input.oninput=()=>{draft=input.value;autoplay(false)}}
+ if(input){input.value=playing&&!draft?url:draft;input.oninput=()=>{draft=input.value;autoplay(false)}}
  $('#prev').disabled=!index;
  const last=index===steps.length-1;
  $('#next').textContent=last?'Готово':'Далее';
@@ -131,6 +131,14 @@ function render(){
 function move(delta,automatic=false){
  if(!automatic)autoplay(false);
  if(delta<0&&!index)return;
+ const address=$('#screen input[type=url]');
+ if(delta>0&&address){
+  if(!address.value.trim())draft=address.value=url;
+  else if(address.value.trim()!==url){
+   autoplay(false);$('#hint').textContent='Проверь адрес или нажми «Вставить пример». '+url;
+   address.focus();return;
+  }
+ }
  if(index+delta===steps.length)return modal.close();
  if(delta>0&&demo===0&&index===6){manual=false;steps=install()}
  index+=delta;render();
@@ -161,7 +169,7 @@ screenBox.onclick=e=>{
  move(1);
 };
 $('#auto').onclick=()=>{
- if(!playing&&index===steps.length-1)index=0;
+ if(!playing&&index===steps.length-1){start(demo);autoplay(true);return}
  autoplay(!playing);if(playing)render();
 };
 $('#next').onclick=()=>move(1);
@@ -277,6 +285,9 @@ document.addEventListener('keydown',e=>{
   return ahead>5?ahead+Math.abs(side?b-y:a-x)*2:Infinity;
  };
  const next=items.includes(active)?items.filter(el=>isFinite(score(el))).sort((a,b)=>score(a)-score(b))[0]:$('#copy');
+ if(!side&&active.tagName==='SUMMARY'&&active.parentElement.open&&delta===1&&active.parentElement.getBoundingClientRect().bottom>innerHeight){
+  window.scrollBy(0,innerHeight*.6);return;
+ }
  if(next){next.focus({preventScroll:true});next.scrollIntoView({block:'nearest',inline:'nearest'})}
  else if(!side)window.scrollBy(0,innerHeight*.6*delta);
 });

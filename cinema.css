@@ -116,3 +116,33 @@ footer{flex-wrap:wrap}
 #hint{font-size:.94em}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+#screen .focus:focus-visible{outline-offset:1px}
+#screen .options label:focus-within{background:#ffffff20}
+#screen .panel{min-height:0}
+#screen .panel:has(input[type=url]){overflow:auto}
+#screen input[type=url]{min-height:2.6em}
+#screen .options input{height:1.15em;width:1.15em;vertical-align:middle}
+#screen .options label{min-height:44px}
+#screen .panel span{color:#c4c9cc}
+body:has(nav.compact) :focus-visible,.phone :focus-visible{scroll-margin-bottom:90px}
+@media(max-width:900px){
+ .tv #rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tv .tile{font-size:.94em}
+ .controls{gap:.4em;padding:.6em}
+ .controls button{padding:.75em .55em;min-height:44px}
+}
+@media(max-width:410px){
+ .controls{display:grid;grid-template-columns:1fr 1fr}
+ .controls button{width:100%}
+ #reset:after{content:'Сначала'}
+ #screen{height:max(245px,34dvh)}
+ .panel{padding:.7em}
+ .panel button{padding:.6em}
+}
+@media(max-height:690px){
+ .bar,.caption{padding:.45em .7em}
+ .controls{position:sticky;bottom:0;background:#1d2124}
+ #screen{height:255px}
+}

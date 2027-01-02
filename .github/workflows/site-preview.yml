@@ -1,0 +1,68 @@
+name: Site previews
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/site-preview.yml']
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check layouts and capture demonstrations
+        run: |
+          npm install --prefix "$RUNNER_TEMP/preview" --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          export NODE_PATH="$RUNNER_TEMP/preview/node_modules"
+          mkdir -p previews
+          python3 -m http.server 8123 --bind 127.0.0.1 > /dev/null 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright-core');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome'});
+            try{
+              for(const [width,height] of [[1440,960],[390,844],[320,640],[768,1024],[1920,1080]]){
+                const p=await browser.newPage({viewport:{width,height}});
+                const errors=[];
+                p.on('pageerror',err=>errors.push(err.message));
+                const check=async()=>{
+                  assert.deepEqual(errors,[]);
+                  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+                    [...document.querySelectorAll('dialog[open],.controls,.switch')].every(e=>e.scrollWidth<=e.clientWidth+1)), 'Overflow at '+width);
+                };
+                const snap=async name=>{
+                  await p.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished)));
+                  await p.screenshot({path:'previews/'+width+'-'+name+'.jpg',quality:90});
+                };
+                await p.goto('http://127.0.0.1:8123/');
+                await check();
+                await snap('home');
+                await p.click('.hero [data-demo]');
+                for(let i=0;i<10;i++){
+                  await check();
+                  if(i===5)await p.click('[data-action=fill]');
+                  if(i===6)await snap('wizard');
+                  await p.click('#screen .focus');
+                }
+                assert.equal(await p.innerText('#heading'),'Теперь повтори в Lampa');
+                await p.click('#close');
+                await p.click('[data-demo="2"]');
+                await p.click('#auto');
+                for(let i=0;i<4;i++)await p.click('#next');
+                await snap('panorama');
+                await check();
+                await p.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-previews
+          path: previews/
