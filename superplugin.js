@@ -89,7 +89,7 @@
  function moreKey(title) {
   return 'more_' + String(title || '').toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_').replace(/^_+|_+$/g, '');
  }
- var CSS = ".head .sp-head-hidden{display:none!important}.sp-panel{background:rgba(0,0,0,.3);border-radius:1em;padding:1em}.sp-title{font-size:1.4em;font-weight:600;line-height:1.3}.sp-muted{opacity:.6}.sp-headline{font-size:1.1em;margin-bottom:.4em}.sp-meta{font-size:1.1em;margin-top:.4em}.sp-btn{display:inline-flex;align-items:center;padding:.8em 1.4em;border-radius:.3em;background:rgba(255,255,255,.1);font-size:1.1em;font-weight:600}.sp-btn.focus{background:#fff;color:#1d1f20}.sp-head-source{display:inline-flex;align-items:center;padding:.4em .8em;border-radius:.3em;font-size:1.1em;font-weight:600}.sp-head-source.focus{background:#fff;color:#1d1f20}.sp-head-source__arrow{width:1em;height:1em;margin-left:.3em}.head .sp-head-picker svg{width:1.75em;height:1.75em;flex:none}.sp-react-row{cursor:pointer;border-radius:1em}.sp-react-row.focus{box-shadow:0 0 0 .3em #fff}.sp-more-btn svg{width:1.4em;height:1.4em;flex-shrink:0}.sp-season{position:absolute;left:0;bottom:.5em;z-index:12;padding:.3em .5em;border-radius:0 .8em .8em 0;background:rgba(0,0,0,.6);color:#fff;font-weight:600;font-size:1em;line-height:1}.sp-phead{padding:1em 1.5em 1.1em}.sp-pgrid{display:flex;flex-wrap:wrap;padding:0 .9em}.sp-pitem{box-sizing:border-box;width:16.6666%;padding:0 .6em 1.4em}.sp-pitem .card{width:100%;margin:0;padding:0}.sp-pitem .card__title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:1.25em;line-height:1.25}.sp-pitem .card__age{margin-top:.18em;line-height:1.25;min-height:1.25em} .sp-pitem{position:relative;margin-bottom:1.55em}.sp-pitem .sp-refresh{position:absolute;top:.55em;right:1.15em;z-index:2;display:flex;align-items:center;justify-content:center;width:2.6em;height:2.6em;border-radius:50%;background:rgba(12,16,22,.80);color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.24);cursor:pointer}.sp-refresh svg{width:1.5em;height:1.5em;pointer-events:none}.sp-pitem .sp-refresh.focus,.sp-pitem .sp-refresh.hover{background:#fff;color:#16191d;box-shadow:0 0 0 .22em #21252b}.sp-pitem .sp-pcard{z-index:0}@media(max-aspect-ratio:6/5){.sp-pitem{width:33.333%}}@media(max-aspect-ratio:3/4){.sp-pitem{width:50%}}.sp-ptools{display:flex;flex-wrap:wrap;padding:0 1.5em 1.1em}.sp-ptools .full-start__button{font-size:1.1em;padding:0 1.15em;margin:0 .6em .6em 0;justify-content:center}.sp-ptools .full-start__button:last-child{margin-right:0}@media(max-width:480px){body.sp-picker-open .head__title{visibility:hidden}}@media(max-width:580px){.sp-ptools .full-start__button{padding:0 .55em;flex-grow:1;margin-right:.35em}.sp-pitem .sp-refresh{width:3.5em;height:3.5em}.sp-ptools .full-start__button{font-size:1.08em;min-height:3em}}body.sp-normalize .pkr-btn,body.sp-normalize .random-movie-rate{font-family:inherit;border-radius:.3em}body.sp-normalize .pkr-btn--primary{background:rgba(255,255,255,.1);color:#fff}body.sp-normalize .pkr-btn.focus{background:#fff;color:#1d1f20}";
+ var CSS = ".head .sp-head-sleep.sp-sleep-active svg path{fill:currentColor}.head .sp-head-hidden{display:none!important}.sp-panel{background:rgba(0,0,0,.3);border-radius:1em;padding:1em}.sp-title{font-size:1.4em;font-weight:600;line-height:1.3}.sp-muted{opacity:.6}.sp-headline{font-size:1.1em;margin-bottom:.4em}.sp-meta{font-size:1.1em;margin-top:.4em}.sp-btn{display:inline-flex;align-items:center;padding:.8em 1.4em;border-radius:.3em;background:rgba(255,255,255,.1);font-size:1.1em;font-weight:600}.sp-btn.focus{background:#fff;color:#1d1f20}.sp-head-source{display:inline-flex;align-items:center;padding:.4em .8em;border-radius:.3em;font-size:1.1em;font-weight:600}.sp-head-source.focus{background:#fff;color:#1d1f20}.sp-head-source__arrow{width:1em;height:1em;margin-left:.3em}.head .sp-head-picker svg{width:1.75em;height:1.75em;flex:none}.sp-react-row{cursor:pointer;border-radius:1em}.sp-react-row.focus{box-shadow:0 0 0 .3em #fff}.sp-more-btn svg{width:1.4em;height:1.4em;flex-shrink:0}.sp-season{position:absolute;left:0;bottom:.5em;z-index:12;padding:.3em .5em;border-radius:0 .8em .8em 0;background:rgba(0,0,0,.6);color:#fff;font-weight:600;font-size:1em;line-height:1}.sp-phead{padding:1em 1.5em 1.1em}.sp-pgrid{display:flex;flex-wrap:wrap;padding:0 .9em}.sp-pitem{box-sizing:border-box;width:16.6666%;padding:0 .6em 1.4em}.sp-pitem .card{width:100%;margin:0;padding:0}.sp-pitem .card__title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:1.25em;line-height:1.25}.sp-pitem .card__age{margin-top:.18em;line-height:1.25;min-height:1.25em} .sp-pitem{position:relative;margin-bottom:1.55em}.sp-pitem .sp-refresh{position:absolute;top:.55em;right:1.15em;z-index:2;display:flex;align-items:center;justify-content:center;width:2.6em;height:2.6em;border-radius:50%;background:rgba(12,16,22,.80);color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.24);cursor:pointer}.sp-refresh svg{width:1.5em;height:1.5em;pointer-events:none}.sp-pitem .sp-refresh.focus,.sp-pitem .sp-refresh.hover{background:#fff;color:#16191d;box-shadow:0 0 0 .22em #21252b}.sp-pitem .sp-pcard{z-index:0}@media(max-aspect-ratio:6/5){.sp-pitem{width:33.333%}}@media(max-aspect-ratio:3/4){.sp-pitem{width:50%}}.sp-ptools{display:flex;flex-wrap:wrap;padding:0 1.5em 1.1em}.sp-ptools .full-start__button{font-size:1.1em;padding:0 1.15em;margin:0 .6em .6em 0;justify-content:center}.sp-ptools .full-start__button:last-child{margin-right:0}@media(max-width:480px){body.sp-picker-open .head__title{visibility:hidden}}@media(max-width:580px){.sp-ptools .full-start__button{padding:0 .55em;flex-grow:1;margin-right:.35em}.sp-pitem .sp-refresh{width:3.5em;height:3.5em}.sp-ptools .full-start__button{font-size:1.08em;min-height:3em}}body.sp-normalize .pkr-btn,body.sp-normalize .random-movie-rate{font-family:inherit;border-radius:.3em}body.sp-normalize .pkr-btn--primary{background:rgba(255,255,255,.1);color:#fff}body.sp-normalize .pkr-btn.focus{background:#fff;color:#1d1f20}";
  // Отступы ограничены стартовым блоком.
  CSS += '.sp-layout:not(.sp-classic) .full-start-new__right>.full-start-new__title{margin:0;line-height:1.12}' +
   '.sp-layout .full-start-new__right>.full-start-new__tagline{margin:.35em 0 0;line-height:1.3}' +
@@ -581,6 +581,40 @@
   setTimeout(apply, 0);
  }
  /* ── Шапка ── */
+ var clock, until = 0;
+ function markSleep() {
+  $('.sp-head-sleep').toggleClass('sp-sleep-active',until > Date.now());
+ }
+ function openSleep(back) {
+    Lampa.Select.show({title:until > Date.now() ? 'Осталось минут — '+Math.ceil((until-Date.now())/60000) : 'Таймер сна',
+     items:[15,30,45,60,90,0].map(function (n) { return {title:n ? n+' мин' : 'Отменить таймер',n:n}; }),
+     onSelect:function (item) {
+      clearTimeout(clock); until = 0;
+      if (item.n) {
+       until = Date.now()+60000*item.n;
+       clock = setTimeout(function () {
+        until = 0;
+        markSleep();
+        var player = Lampa.PlayerVideo;
+        if (player && player.pause && $('body').hasClass('player--viewing')) player.pause();
+        Lampa.Noty.show('Таймер сна завершён');
+       },60000*item.n);
+      }
+      markSleep();
+      Lampa.Controller.toggle(back);
+      Lampa.Noty.show(item.n ? 'Таймер на '+item.n+' мин' : 'Таймер отменён');
+     },onBack:function () { Lampa.Controller.toggle(back); }});
+ }
+ function addSleep() {
+  var holder = $('.head .head__actions').first();
+  if (!holder.length) holder = $('.head').first();
+  if (!holder.length || $('.head .sp-head-sleep').length) return;
+  var moon = $('<div class="head__action selector sp-head-sleep" title="Таймер сна" aria-label="Таймер сна">' +
+   '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></div>');
+  moon.on('hover:enter',function () { openSleep('head'); });
+  holder.append(moon);
+  markSleep();
+ }
  function uiHeaderModule() {
   var HEAD = [
    ['search','Поиск','.open--search'], ['settings','Настройки','.open--settings'],
@@ -589,10 +623,11 @@
    ['feed','Лента','.open--feed'], ['notice','Уведомления','.notice--icon'],
    ['broadcast','Трансляции','.open--broadcast'], ['fullscreen','Полный экран','.full--screen, .full-screen'],
    ['reload','Перезагрузка','.m-reload-screen'], ['blackfriday','Акции','.black-friday__button'],
+   ['sleep','Таймер сна','.sp-head-sleep'],
    ['split','Разделитель','.head__split'], ['time','Часы','.head__time']
   ];
   var btn = null;
-  function applyHead() { HEAD.forEach(function (h) {
+  function applyHead() { addSleep(); HEAD.forEach(function (h) {
    $('.head').find(h[2]).toggleClass('sp-head-hidden', !get('head_show_' + h[0], true)); }); }
   // Не каждый API каталога реализует главную страницу Lampa.
   function sources() {
@@ -723,11 +758,31 @@
   var lastBody = null, lastEvent = null;
   // После загрузки подробностей Lampa заменяет object.card на data.movie.
   Lampa.Listener.follow('activity',function (e) {
+   if (e.type === 'start') checkFullPage();
    if (e.type !== 'init' || e.component !== 'full') return;
    var o = e.object, c = o.card;
    if (c && (!c.id || !o.id || String(c.id) === String(o.id)))
     o.activity.spCover = {rating:coverRating(c),quality:c.quality || c.release_quality};
   });
+  // Запуск страницы не зависит от событий full.build и full.complite.
+  function checkFullPage() {
+   var page = Lampa.Activity.active();
+   if (!page || page.component !== 'full' || !page.activity) return;
+   var activity = page.activity;
+   [500, 1800, 4500, 9000].forEach(function (delay) {
+    setTimeout(function () {
+     var current = Lampa.Activity.active();
+     if (!current || current.activity !== activity || !activity.render) return;
+     var body = $(activity.render()), start = body.find('.full-start-new').first();
+     if (!start.length || !start.find('.full-start-new__title').length) return;
+     if (start.hasClass('sp-layout') && (start.hasClass('sp-classic') || start.find('.sp-badges').length)) return;
+     var data = activity.spLookData || current.data;
+     var movie = (data && data.movie) || current.card;
+     if (!movie || (!movie.number_of_seasons && !movie.runtime && !Array.isArray(movie.genres)) || (movie.id && current.id && String(movie.id) !== String(current.id))) return;
+     layout(body, {object:current, data:{movie:movie}});
+    },delay);
+   });
+  }
   // На ТВ Navigator иногда пропускает строку за высоким названием.
   function badgeNavigation() {
    var active = Lampa.Controller.enabled(), ctrl = active.controller;
@@ -2384,7 +2439,7 @@
     if (get('nomic', true) && p.nomic !== false) p.nomic = true;
     return orig.call(this, p, cb); };
    Lampa.Input.edit.__sp = true; }
-  var clock, until = 0;
+
   function styleOptions() {
    $('body').toggleClass('sp-no-np',get('hide_np',false) && get('mod_ui_header',true) && get('head_source',true))
     .toggleClass('sp-plain',get('plain_ui',false)).toggleClass('sp-no-shots',get('no_shots',false));
@@ -2397,24 +2452,7 @@
     field:{name:it[1],description:it[2]},onChange:styleOptions});
   });
   registerSetting({component:'superplugin',param:{name:'sp_sleep',type:'button'},field:{name:'Таймер сна',description:'Поставит встроенный плеер на паузу'},
-   onChange:function () {
-    Lampa.Select.show({title:until ? 'Осталось минут — '+Math.ceil((until-Date.now())/60000) : 'Таймер сна',
-     items:[15,30,45,60,90,0].map(function (n) { return {title:n ? n+' мин' : 'Отменить таймер',n:n}; }),
-     onSelect:function (item) {
-      clearTimeout(clock); until = 0;
-      if (item.n) {
-       until = Date.now()+60000*item.n;
-       clock = setTimeout(function () {
-        until = 0;
-        var player = Lampa.PlayerVideo;
-        if (player && player.pause && $('body').hasClass('player--viewing')) player.pause();
-        Lampa.Noty.show('Таймер сна завершён');
-       },60000*item.n);
-      }
-      Lampa.Controller.toggle('settings_component');
-      Lampa.Noty.show(item.n ? 'Таймер на '+item.n+' мин' : 'Таймер отменён');
-     },onBack:function () { Lampa.Controller.toggle('settings_component'); }});
-   }});
+   onChange:function () { openSleep('settings_component'); }});
   function toggleExtension(ext) {
    var inst = findInstalled(ext), disable = inst && inst.status;
    var address = inst ? inst.url : ext.url;
